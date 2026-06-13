@@ -1,25 +1,30 @@
 """Rich table rendering for comparison results."""
 
-from whiskycompare.models.whiskey import ComparisonResult, Currency, PricePoint
+from whiskycompare.models.whiskey import ComparisonResult, PricePoint
 
 from rich.table import Table
-from rich.text import Text
+
+
+def _shorten(name: str, max_len: int = 42) -> str:
+    """Truncate a long product name for table display."""
+    if len(name) <= max_len:
+        return name
+    return name[:max_len - 1] + "…"
 
 
 def _fmt_price(price: PricePoint | None) -> str:
-    """Format a price for table display: '$123.45 CAD' or '-' if missing."""
+    """Format a price for table display."""
     if price is None:
         return "-"
     c = price.currency.value
     if c == "CNY":
-        local = f"¥{price.price_local:,.0f}"
+        return f"¥{price.price_local:,.0f}"
     elif c == "GBP":
-        local = f"£{price.price_local:,.2f}"
+        return f"£{price.price_local:,.2f}"
     elif c == "EUR":
-        local = f"€{price.price_local:,.2f}"
+        return f"€{price.price_local:,.2f}"
     else:
-        local = f"${price.price_local:,.2f}"
-    return local
+        return f"${price.price_local:,.2f}"
 
 
 def _fmt_cad(price: PricePoint | None) -> str:
@@ -32,41 +37,49 @@ def _fmt_cad(price: PricePoint | None) -> str:
 def build_comparison_table(result: ComparisonResult) -> Table:
     """Build a Rich Table from a ComparisonResult.
 
-    Columns: Product | LCBO (CAD) | 京东 | 淘宝 | Whisky Exchange | Master of Malt
-    Each provider cell shows local price + CAD-equivalent per 750ml.
+    Shows brand/name (with age), then price per provider.
+    Local price + normalized CAD price in each cell.
+    Cheapest price highlighted in green.
     """
-    table = Table(title="Whisky Price Comparison (CAD per 750ml equivalent)", safe_box=True)
-    table.add_column("Product", style="bold", no_wrap=True)
-    table.add_column("LCBO\n(local / CAD)", justify="right")
-    table.add_column("京东 JD\n(CNY / CAD)", justify="right")
-    table.add_column("淘宝 Taobao\n(CNY / CAD)", justify="right")
-    table.add_column("Whisky Exch.\n(GBP / CAD)", justify="right")
-    table.add_column("M. of Malt\n(GBP / CAD)", justify="right")
+    table = Table(
+        title="Whisky Price Comparison (CAD per 750ml equivalent)",
+        safe_box=True,
+        highlight=True,
+    )
+
+    table.add_column("Product", style="bold", overflow="fold", min_width=25, max_width=40)
+    table.add_column("LCBO", justify="right", min_width=14, max_width=18)
+    table.add_column("京东", justify="right", min_width=14, max_width=18)
+    table.add_column("淘宝", justify="right", min_width=14, max_width=18)
+    table.add_column("Whisky\nExchange", justify="right", min_width=14, max_width=18)
+    table.add_column("Master of\nMalt", justify="right", min_width=14, max_width=18)
 
     for row in result.rows:
-        product_label = f"{row.product.brand}\n{row.product.name}"
+        # Build product label: brand + shortened name + age
+        name = _shorten(row.product.name)
+        product_label = f"{row.product.brand} {name}"
         if row.product.age_years:
             product_label += f" ({row.product.age_years}yr)"
 
         cheapest = row.cheapest
 
-        def cell_with_highlight(price: PricePoint | None) -> str:
+        def cell(price: PricePoint | None) -> str:
             if price is None:
                 return "-"
             local = _fmt_price(price)
             cad = _fmt_cad(price)
-            cell = f"{local}\n{cad} CAD"
+            text = f"{local}\n{cad}"
             if cheapest is not None and price is cheapest:
-                cell = f"[green]▼ {cell}[/green]"
-            return cell
+                text = f"[green]▼ {text}[/green]"
+            return text
 
         table.add_row(
             product_label,
-            cell_with_highlight(row.lcbo_price),
-            cell_with_highlight(row.jd_best),
-            cell_with_highlight(row.taobao_best),
-            cell_with_highlight(row.whisky_exchange),
-            cell_with_highlight(row.master_of_malt),
+            cell(row.lcbo_price),
+            cell(row.jd_best),
+            cell(row.taobao_best),
+            cell(row.whisky_exchange),
+            cell(row.master_of_malt),
         )
 
     return table
