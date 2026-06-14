@@ -12,15 +12,6 @@ def _shorten(name: str, max_len: int = 42) -> str:
     return name[:max_len - 1] + "…"
 
 
-def _shorten_url(url: str | None, max_len: int = 36) -> str:
-    """Truncate a long URL for table display."""
-    if url is None:
-        return ""
-    if len(url) <= max_len:
-        return url
-    return url[:max_len - 1] + "…"
-
-
 def _fmt_price(price: PricePoint | None) -> str:
     """Format a price for table display."""
     if price is None:

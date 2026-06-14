@@ -7,6 +7,7 @@ from whiskycompare.config.settings import Settings
 from whiskycompare.models.whiskey import ComparisonResult, ComparisonRow, Provider, WhiskyProduct
 from whiskycompare.providers.base import BaseProvider, SearchResult
 from whiskycompare.providers.registry import ProviderRegistry
+from whiskycompare.services.matcher import best_match
 from whiskycompare.services.normalizer import normalize_price
 
 
@@ -67,7 +68,7 @@ async def run_comparison(
                 if isinstance(result, Exception):
                     row.lcbo_url = provider.build_search_url(product)
                     continue
-                _assign_price(row, provider, result)
+                _assign_price(row, provider, result, product)
 
         # Slow providers — run sequentially with human-paced delays
         for provider in slow:
@@ -87,22 +88,39 @@ async def run_comparison(
     return ComparisonResult(rows=rows)
 
 
-def _assign_price(row: ComparisonRow, provider: BaseProvider, result: SearchResult) -> None:
-    """Assign the best price from a provider result to the comparison row."""
+def _assign_price(
+    row: ComparisonRow,
+    provider: BaseProvider,
+    result: SearchResult,
+    product: WhiskyProduct,
+) -> None:
+    """Assign the best-matching price from a provider result to the comparison row.
+
+    For LCBO, the SKU lookup is exact — take the first result.
+    For other providers, use the matcher to find the best candidate.
+    """
     if not result.prices:
         return
-    # Take the first price (matcher will refine this in later phases)
+
+    if provider.provider == Provider.LCBO:
+        price = result.prices[0]
+    else:
+        price = best_match(product, result.prices)
+
+    if price is None:
+        return
+
     match provider.provider:
         case Provider.LCBO:
-            row.lcbo_price = result.prices[0]
+            row.lcbo_price = price
         case Provider.JD:
-            row.jd_best = result.prices[0]
+            row.jd_best = price
         case Provider.TAOBAO:
-            row.taobao_best = result.prices[0]
+            row.taobao_best = price
         case Provider.WHISKY_EXCHANGE:
-            row.whisky_exchange = result.prices[0]
+            row.whisky_exchange = price
         case Provider.MASTER_OF_MALT:
-            row.master_of_malt = result.prices[0]
+            row.master_of_malt = price
 
 
 def _set_search_url(row: ComparisonRow, provider: BaseProvider, product: WhiskyProduct) -> None:
