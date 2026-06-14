@@ -36,6 +36,11 @@ class BaseProvider(ABC):
         ...
 
     @abstractmethod
+    def build_search_url(self, product: WhiskyProduct) -> str:
+        """Build a human-usable search URL for a product on this provider's site."""
+        ...
+
+    @abstractmethod
     async def search(self, product: WhiskyProduct) -> SearchResult:
         """Search for a whisky product and return matching price points.
 

@@ -76,6 +76,13 @@ class ComparisonRow(BaseModel):
     whisky_exchange: Optional[PricePoint] = None
     master_of_malt: Optional[PricePoint] = None
 
+    # Search URLs for each provider (shown when price lookup fails)
+    lcbo_url: Optional[str] = None
+    jd_url: Optional[str] = None
+    taobao_url: Optional[str] = None
+    tw_url: Optional[str] = None
+    mom_url: Optional[str] = None
+
     @property
     def cheapest(self) -> Optional[PricePoint]:
         """Return the cheapest price across all providers."""

@@ -12,6 +12,15 @@ def _shorten(name: str, max_len: int = 42) -> str:
     return name[:max_len - 1] + "…"
 
 
+def _shorten_url(url: str | None, max_len: int = 36) -> str:
+    """Truncate a long URL for table display."""
+    if url is None:
+        return ""
+    if len(url) <= max_len:
+        return url
+    return url[:max_len - 1] + "…"
+
+
 def _fmt_price(price: PricePoint | None) -> str:
     """Format a price for table display."""
     if price is None:
@@ -34,11 +43,27 @@ def _fmt_cad(price: PricePoint | None) -> str:
     return f"${price.price_cad_per_750ml:,.2f}"
 
 
+def _cell_or_link(price: PricePoint | None, url: str | None, cheapest: PricePoint | None) -> str:
+    """Build a table cell: price if available, search link if not, '-' if neither."""
+    if price is not None:
+        local = _fmt_price(price)
+        cad = _fmt_cad(price)
+        text = f"{local}\n{cad}"
+        if cheapest is not None and price is cheapest:
+            text = f"[green]▼ {text}[/green]"
+        return text
+
+    if url:
+        return f"[link={url}]🔗 View[/link]"
+
+    return "-"
+
+
 def build_comparison_table(result: ComparisonResult) -> Table:
     """Build a Rich Table from a ComparisonResult.
 
     Shows brand/name (with age), then price per provider.
-    Local price + normalized CAD price in each cell.
+    If a provider's price is unavailable, shows a search link instead.
     Cheapest price highlighted in green.
     """
     table = Table(
@@ -55,7 +80,6 @@ def build_comparison_table(result: ComparisonResult) -> Table:
     table.add_column("Master of\nMalt", justify="right", min_width=14, max_width=18)
 
     for row in result.rows:
-        # Build product label: brand + shortened name + age
         name = _shorten(row.product.name)
         product_label = f"{row.product.brand} {name}"
         if row.product.age_years:
@@ -63,23 +87,13 @@ def build_comparison_table(result: ComparisonResult) -> Table:
 
         cheapest = row.cheapest
 
-        def cell(price: PricePoint | None) -> str:
-            if price is None:
-                return "-"
-            local = _fmt_price(price)
-            cad = _fmt_cad(price)
-            text = f"{local}\n{cad}"
-            if cheapest is not None and price is cheapest:
-                text = f"[green]▼ {text}[/green]"
-            return text
-
         table.add_row(
             product_label,
-            cell(row.lcbo_price),
-            cell(row.jd_best),
-            cell(row.taobao_best),
-            cell(row.whisky_exchange),
-            cell(row.master_of_malt),
+            _cell_or_link(row.lcbo_price, row.lcbo_url, cheapest),
+            _cell_or_link(row.jd_best, row.jd_url, cheapest),
+            _cell_or_link(row.taobao_best, row.taobao_url, cheapest),
+            _cell_or_link(row.whisky_exchange, row.tw_url, cheapest),
+            _cell_or_link(row.master_of_malt, row.mom_url, cheapest),
         )
 
     return table

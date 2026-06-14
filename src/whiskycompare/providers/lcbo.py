@@ -23,6 +23,9 @@ class LcboProvider(BaseProvider):
     def currency(self) -> str:
         return "CAD"
 
+    def build_search_url(self, product: WhiskyProduct) -> str:
+        return f"https://www.lcbo.com/en/search?q={product.sku}"
+
     async def search(self, product: WhiskyProduct) -> SearchResult:
         """Fetch LCBO price for a specific SKU."""
         query = """
