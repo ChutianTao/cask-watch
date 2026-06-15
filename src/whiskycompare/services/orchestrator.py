@@ -4,9 +4,10 @@ import asyncio
 from typing import Optional
 
 from whiskycompare.config.settings import Settings
-from whiskycompare.models.whiskey import ComparisonResult, ComparisonRow, Provider, WhiskyProduct
+from whiskycompare.models.whiskey import ComparisonResult, ComparisonRow, PricePoint, Provider, WhiskyProduct
 from whiskycompare.providers.base import BaseProvider, SearchResult
 from whiskycompare.providers.registry import ProviderRegistry
+from whiskycompare.services.cache import PriceCache
 from whiskycompare.services.matcher import best_match
 from whiskycompare.services.normalizer import normalize_price
 
@@ -30,11 +31,15 @@ async def run_comparison(
     products: list[WhiskyProduct],
     providers: list[Provider] | None = None,
     settings: Settings | None = None,
+    use_cache: bool = True,
 ) -> ComparisonResult:
     """Run a full comparison: for each product, query all selected providers.
 
     LCBO runs concurrently (fast API), overseas providers run sequentially
     with human-paced delays to avoid triggering rate limits / blocks.
+
+    When use_cache is True, cached results (within TTL) are reused and
+    fresh results are stored back to the cache.
     """
     if settings is None:
         settings = Settings()
@@ -49,7 +54,8 @@ async def run_comparison(
     if not provider_instances:
         raise ValueError("No providers available")
 
-    # Separate fast (LCBO) from human-paced (overseas, Chinese) providers
+    cache = PriceCache(settings) if use_cache else None
+
     fast = [p for p in provider_instances if p.provider == Provider.LCBO]
     slow = [p for p in provider_instances if p.provider != Provider.LCBO]
 
@@ -58,38 +64,72 @@ async def run_comparison(
     for product in products:
         row = ComparisonRow(product=product)
 
-        # Fast providers — run concurrently (LCBO API)
-        if fast:
-            fast_results = await asyncio.gather(
-                *[_search_provider(p, product, settings) for p in fast],
-                return_exceptions=True,
-            )
-            for provider, result in zip(fast, fast_results):
-                if isinstance(result, Exception):
-                    row.lcbo_url = provider.build_search_url(product)
-                    continue
+        # ---- Fast providers (LCBO, concurrent) ----
+        for provider in fast:
+            cached = _cache_get(cache, product.sku, provider.provider)
+            if cached is not None:
+                normalize_price(cached, settings)
+                _assign_price_direct(row, provider.provider, cached)
+            else:
+                # Only LCBO runs here currently, so it's a single gather
+                result = await _search_provider(provider, product, settings)
                 _assign_price(row, provider, result, product)
+                _cache_put(cache, product.sku, provider.provider, result)
 
-        # Slow providers — run sequentially with human-paced delays
+            _set_search_url(row, provider, product)
+
+        # ---- Slow providers (sequential, human-paced) ----
         for provider in slow:
             from whiskycompare.providers._scraping_utils import human_delay
 
-            result = await _search_provider(provider, product, settings)
-            _assign_price(row, provider, result, product)
+            cached = _cache_get(cache, product.sku, provider.provider)
+            if cached is not None:
+                normalize_price(cached, settings)
+                _assign_price_direct(row, provider.provider, cached)
+            else:
+                result = await _search_provider(provider, product, settings)
+                _assign_price(row, provider, result, product)
+                _cache_put(cache, product.sku, provider.provider, result)
+                # Delay only on actual network calls
+                await human_delay()
 
-            # Always set the search URL (shown when price lookup fails)
             _set_search_url(row, provider, product)
-
-            # Human-paced delay between searches
-            await human_delay()
 
         rows.append(row)
 
-    # Clean up Playwright browser before event loop closes
     from whiskycompare.providers._scraping_utils import close_browser
     await close_browser()
 
     return ComparisonResult(rows=rows)
+
+
+def _cache_get(cache: PriceCache | None, sku: str, provider: Provider) -> PricePoint | None:
+    """Get a cached price point, or None."""
+    if cache is None:
+        return None
+    return cache.get(sku, provider)
+
+
+def _cache_put(cache: PriceCache | None, sku: str, provider: Provider, result: SearchResult) -> None:
+    """Store the first price from a search result in cache (if any)."""
+    if cache is None or not result.prices:
+        return
+    cache.set(sku, provider, result.prices[0])
+
+
+def _assign_price_direct(row: ComparisonRow, provider: Provider, price: PricePoint) -> None:
+    """Assign a price directly to a row (no matching needed — from cache or exact lookup)."""
+    match provider:
+        case Provider.LCBO:
+            row.lcbo_price = price
+        case Provider.JD:
+            row.jd_best = price
+        case Provider.TAOBAO:
+            row.taobao_best = price
+        case Provider.WHISKY_EXCHANGE:
+            row.whisky_exchange = price
+        case Provider.MASTER_OF_MALT:
+            row.master_of_malt = price
 
 
 def _assign_price(
@@ -98,11 +138,7 @@ def _assign_price(
     result: SearchResult,
     product: WhiskyProduct,
 ) -> None:
-    """Assign the best-matching price from a provider result to the comparison row.
-
-    For LCBO, the SKU lookup is exact — take the first result.
-    For other providers, use the matcher to find the best candidate.
-    """
+    """Assign the best-matching price from a provider result to the comparison row."""
     if not result.prices:
         return
 
@@ -114,17 +150,7 @@ def _assign_price(
     if price is None:
         return
 
-    match provider.provider:
-        case Provider.LCBO:
-            row.lcbo_price = price
-        case Provider.JD:
-            row.jd_best = price
-        case Provider.TAOBAO:
-            row.taobao_best = price
-        case Provider.WHISKY_EXCHANGE:
-            row.whisky_exchange = price
-        case Provider.MASTER_OF_MALT:
-            row.master_of_malt = price
+    _assign_price_direct(row, provider.provider, price)
 
 
 def _set_search_url(row: ComparisonRow, provider: BaseProvider, product: WhiskyProduct) -> None:

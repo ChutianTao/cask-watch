@@ -70,6 +70,11 @@ def compare(
         "-o",
         help="Export results to a JSON file.",
     ),
+    no_cache: bool = typer.Option(
+        False,
+        "--no-cache",
+        help="Bypass the price cache and force fresh queries.",
+    ),
     no_color: bool = typer.Option(
         False,
         "--no-color",
@@ -99,7 +104,7 @@ def compare(
     with console.status(f"[bold]Querying {len(products)} products across providers...[/bold]"):
         import asyncio
         result = asyncio.run(
-                run_comparison(products=products, providers=provider_filter)
+                run_comparison(products=products, providers=provider_filter, use_cache=not no_cache)
             )
 
     table = build_comparison_table(result)
@@ -167,8 +172,29 @@ def show(
         raise typer.Exit(code=1)
 
     import asyncio
-    with _quiet_playwright_cleanup():
-        result = asyncio.run(run_comparison(products=[match]))
+    result = asyncio.run(run_comparison(products=[match]))
 
     table = build_comparison_table(result)
     console.print(table)
+
+
+@app.command()
+def cache_stats() -> None:
+    """Show price cache statistics."""
+    from whiskycompare.services.cache import PriceCache
+    cache = PriceCache()
+    stats = cache.stats()
+    console.print(f"[bold]Price Cache[/bold]")
+    console.print(f"  Total entries: {stats['total']}")
+    console.print(f"  Fresh (<1h):   {stats['fresh']}")
+    console.print(f"  Expired:       {stats['expired']}")
+    console.print(f"  Location:      {cache._db_path}")
+
+
+@app.command()
+def cache_clear() -> None:
+    """Clear all cached prices."""
+    from whiskycompare.services.cache import PriceCache
+    cache = PriceCache()
+    cache.clear()
+    console.print("[green]Cache cleared[/green]")
