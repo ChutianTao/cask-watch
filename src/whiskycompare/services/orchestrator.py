@@ -75,7 +75,7 @@ async def run_comparison(
             from whiskycompare.providers._scraping_utils import human_delay
 
             result = await _search_provider(provider, product, settings)
-            _assign_price(row, provider, result)
+            _assign_price(row, provider, result, product)
 
             # Always set the search URL (shown when price lookup fails)
             _set_search_url(row, provider, product)
@@ -84,6 +84,10 @@ async def run_comparison(
             await human_delay()
 
         rows.append(row)
+
+    # Clean up Playwright browser before event loop closes
+    from whiskycompare.providers._scraping_utils import close_browser
+    await close_browser()
 
     return ComparisonResult(rows=rows)
 

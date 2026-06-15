@@ -14,6 +14,8 @@ from whiskycompare.output.table import build_comparison_table
 from whiskycompare.providers.lcbo import LcboProvider
 from whiskycompare.providers.whisky_exchange import WhiskyExchangeProvider
 from whiskycompare.providers.master_of_malt import MasterOfMaltProvider
+from whiskycompare.providers.jd import JdProvider
+from whiskycompare.providers.taobao import TaobaoProvider
 from whiskycompare.providers.registry import ProviderRegistry
 from whiskycompare.services.orchestrator import run_comparison
 
@@ -44,6 +46,8 @@ def _register_providers() -> None:
     ProviderRegistry.register(LcboProvider())
     ProviderRegistry.register(WhiskyExchangeProvider())
     ProviderRegistry.register(MasterOfMaltProvider())
+    ProviderRegistry.register(JdProvider())
+    ProviderRegistry.register(TaobaoProvider())
 
 
 @app.command()
@@ -95,8 +99,8 @@ def compare(
     with console.status(f"[bold]Querying {len(products)} products across providers...[/bold]"):
         import asyncio
         result = asyncio.run(
-            run_comparison(products=products, providers=provider_filter)
-        )
+                run_comparison(products=products, providers=provider_filter)
+            )
 
     table = build_comparison_table(result)
     console.print(table)
@@ -163,7 +167,8 @@ def show(
         raise typer.Exit(code=1)
 
     import asyncio
-    result = asyncio.run(run_comparison(products=[match]))
+    with _quiet_playwright_cleanup():
+        result = asyncio.run(run_comparison(products=[match]))
 
     table = build_comparison_table(result)
     console.print(table)

@@ -6,14 +6,14 @@ If a site blocks us, we skip it gracefully.
 
 import asyncio
 import random
-from contextlib import asynccontextmanager
+from contextlib import asynccontextmanager, suppress
 from pathlib import Path
 from typing import AsyncIterator
 
-from playwright.async_api import Browser, BrowserContext, Page, async_playwright
+from playwright.async_api import Browser, BrowserContext, Page, Playwright, async_playwright
 
+_playwright: Playwright | None = None
 _browser: Browser | None = None
-_lock = asyncio.Lock()
 
 USER_AGENTS = [
     "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36",
@@ -25,10 +25,10 @@ BLOCKED_KEYWORDS = ["cloudflare", "captcha", "challenge", "are you a robot", "bl
 
 
 async def _get_browser() -> Browser:
-    global _browser
+    global _playwright, _browser
     if _browser is None or not _browser.is_connected():
-        p = await async_playwright().__aenter__()
-        _browser = await p.chromium.launch(
+        _playwright = await async_playwright().__aenter__()
+        _browser = await _playwright.chromium.launch(
             headless=True,
             args=["--disable-dev-shm-usage", "--no-sandbox"],
         )
@@ -36,10 +36,20 @@ async def _get_browser() -> Browser:
 
 
 async def close_browser() -> None:
-    global _browser
+    """Safely close the browser and stop Playwright.
+
+    Must be called before the event loop closes to avoid subprocess
+    transport cleanup errors on Python 3.12+.
+    """
+    global _playwright, _browser
     if _browser is not None:
-        await _browser.close()
+        with suppress(Exception):
+            await _browser.close()
         _browser = None
+    if _playwright is not None:
+        with suppress(Exception):
+            await _playwright.stop()
+        _playwright = None
 
 
 @asynccontextmanager
@@ -66,7 +76,8 @@ async def human_page(
     try:
         yield page
     finally:
-        await context.close()
+        with suppress(Exception):
+            await context.close()
 
 
 async def human_delay() -> None:
