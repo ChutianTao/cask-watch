@@ -6,5 +6,8 @@ dist/
 wheels/
 *.egg-info
 
+# Generated output
+/output/
+
 # Virtual environments
 .venv
