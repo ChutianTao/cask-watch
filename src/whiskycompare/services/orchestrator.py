@@ -61,8 +61,15 @@ async def run_comparison(
 
     rows: list[ComparisonRow] = []
 
+    # Always generate search links for all registered providers
+    all_providers = ProviderRegistry.all()
+
     for product in products:
         row = ComparisonRow(product=product)
+
+        # Set search URLs for all providers (even those not queried)
+        for p in all_providers:
+            _set_search_url(row, p, product)
 
         # ---- Fast providers (LCBO, concurrent) ----
         for provider in fast:
@@ -75,8 +82,6 @@ async def run_comparison(
                 result = await _search_provider(provider, product, settings)
                 _assign_price(row, provider, result, product)
                 _cache_put(cache, product.sku, provider.provider, result)
-
-            _set_search_url(row, provider, product)
 
         # ---- Slow providers (sequential, human-paced) ----
         for provider in slow:
@@ -92,8 +97,6 @@ async def run_comparison(
                 _cache_put(cache, product.sku, provider.provider, result)
                 # Delay only on actual network calls
                 await human_delay()
-
-            _set_search_url(row, provider, product)
 
         rows.append(row)
 
