@@ -12,10 +12,7 @@ from whiskycompare.config.settings import Settings
 from whiskycompare.models.whiskey import WhiskyProduct, WhiskyCategory, Provider, ComparisonResult
 from whiskycompare.output.table import build_comparison_table
 from whiskycompare.providers.lcbo import LcboProvider
-from whiskycompare.providers.whisky_exchange import WhiskyExchangeProvider
-from whiskycompare.providers.master_of_malt import MasterOfMaltProvider
-from whiskycompare.providers.jd import JdProvider
-from whiskycompare.providers.taobao import TaobaoProvider
+from whiskycompare.providers.links import jd, taobao, whisky_exchange, master_of_malt
 from whiskycompare.providers.registry import ProviderRegistry
 from whiskycompare.services.orchestrator import run_comparison
 
@@ -44,10 +41,10 @@ def _load_products(file_path: Path | None = None) -> list[WhiskyProduct]:
 def _register_providers() -> None:
     """Register all available providers."""
     ProviderRegistry.register(LcboProvider())
-    ProviderRegistry.register(WhiskyExchangeProvider())
-    ProviderRegistry.register(MasterOfMaltProvider())
-    ProviderRegistry.register(JdProvider())
-    ProviderRegistry.register(TaobaoProvider())
+    ProviderRegistry.register(jd)
+    ProviderRegistry.register(taobao)
+    ProviderRegistry.register(whisky_exchange)
+    ProviderRegistry.register(master_of_malt)
 
 
 @app.command()
