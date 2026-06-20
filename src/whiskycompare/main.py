@@ -65,7 +65,7 @@ def compare(
         None,
         "--output",
         "-o",
-        help="Export results to a file. Format auto-detected from extension (.json, .md, .txt).",
+        help="Export results. Default markdown; .json for JSON.",
     ),
     no_cache: bool = typer.Option(
         False,
@@ -115,17 +115,12 @@ def compare(
     console.print(f"\n[dim]{prices_found}/{len(result.rows)} products have pricing data[/dim]")
 
     if output:
-        suffix = output.suffix.lower()
-        if suffix == ".md":
-            from whiskycompare.output.export import to_markdown
+        from whiskycompare.output.export import to_markdown
+        # Default to .md if no recognized extension
+        if output.suffix.lower() not in (".md", ".json"):
+            output = output.with_suffix(".md")
+        if output.suffix.lower() == ".md":
             output.write_text(to_markdown(result), encoding="utf-8")
-        elif suffix == ".txt":
-            from io import StringIO
-            buf = StringIO()
-            c2 = Console(file=buf, width=80, force_terminal=False)
-            c2.print(table)
-            c2.print(f"\n{prices_found}/{len(result.rows)} products have pricing data")
-            output.write_text(buf.getvalue(), encoding="utf-8")
         else:
             output.write_text(result.model_dump_json(indent=2), encoding="utf-8")
         console.print(f"[green]Results saved to {output}[/green]")
