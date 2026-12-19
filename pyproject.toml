@@ -1,5 +1,5 @@
 [project]
-name = "whiskycompare"
+name = "cask-watch"
 version = "0.1.0"
 description = "Multi-region whiskey price comparison CLI"
 readme = "README.md"
@@ -16,7 +16,7 @@ dependencies = [
 ]
 
 [project.scripts]
-whiskycompare = "whiskycompare.main:app"
+cask-watch = "cask_watch.main:app"
 
 [build-system]
 requires = ["uv_build>=0.11.18,<0.12.0"]

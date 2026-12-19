@@ -8,6 +8,7 @@ wheels/
 
 # Generated output
 /output/
+*report*.html
 
 # Virtual environments
 .venv

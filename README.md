@@ -1,6 +1,6 @@
-# WhiskyCompare
+# CaskWatch
 
-Multi-region whisky price comparison CLI. Compares **LCBO (Ontario)** prices against Chinese e-commerce and overseas liquor sites.
+Multi-region whisky price comparison CLI & interactive report generator. Compares **LCBO (Ontario)** real-time retail prices against **Chinese actual street/deal transaction prices** (京东自营 / 天猫 / 拼多多近期好价中位数) and overseas liquor sites.
 
 ## Install
 
@@ -8,80 +8,50 @@ Multi-region whisky price comparison CLI. Compares **LCBO (Ontario)** prices aga
 uv sync
 ```
 
-## Usage
+## Quick Start
 
 ```bash
-# Compare all 26 tracked hot SKUs (LCBO prices + search links)
-uv run whiskycompare compare
+# Run full comparison & generate an interactive HTML report (cask_watch_report.html)
+uv run cask-watch
 
-# Export to markdown
-uv run whiskycompare compare --output comparison.md
+# Generate and automatically open in your default browser
+uv run cask-watch compare --open
 
-# List all tracked SKUs
-uv run whiskycompare list
+# Choose from 3 distinct HTML report styles (or generate all 3 at once)
+uv run cask-watch compare --style amber      # Dark connoisseur lounge
+uv run cask-watch compare --style editorial  # Bloomberg/FT buyer's arbitrage matrix
+uv run cask-watch compare --style bento      # Visual bottle showcase card grid
+uv run cask-watch compare --style all -o output/report.html
 
-# Show a single SKU
-uv run whiskycompare show 12385
+# Export to Markdown or JSON
+uv run cask-watch compare --output comparison.md
+uv run cask-watch compare --output comparison.json
+
+# List tracked SKUs or inspect a single SKU
+uv run cask-watch list
+uv run cask-watch show 12385
 
 # Cache management
-uv run whiskycompare cache-stats
-uv run whiskycompare cache-clear
+uv run cask-watch cache-stats
+uv run cask-watch cache-clear
 ```
-
-## Output
-
-```
-╭─────────────────────────────────────────────────┬─────────╮
-│Product                                          │     LCBO│
-├─────────────────────────────────────────────────┼─────────┤
-│Glenfiddich 12 Year Old 12yr                     │   $79.95│
-│Ardbeg 10 Year Old Islay 10yr                    │  $120.25│
-│...                                              │         │
-╰─────────────────────────────────────────────────┴─────────╯
-```
-
-Each product row includes LCBO price (CAD) and 🔗 search links to JD.com, Taobao, The Whisky Exchange, and Master of Malt for manual price checking.
-
-## Why only LCBO prices?
-
-LCBO provides a **public GraphQL API** (`lcbo.dev`) that returns real-time prices without authentication or anti-bot challenges. This is the only source we can query programmatically.
-
-The other four providers — **JD.com (京东)**, **Taobao (淘宝)**, **The Whisky Exchange**, and **Master of Malt** — all employ aggressive anti-automation measures:
-
-| Site | Protection | Result |
-|------|-----------|--------|
-| JD.com (京东) | CAPTCHA, JS challenges | Blocked |
-| Taobao (淘宝) | Login wall, CAPTCHA | Blocked |
-| The Whisky Exchange | Cloudflare | 403 |
-| Master of Malt | Rate limiting | 429 |
-
-Our approach: **don't fight anti-bot systems**. Instead, we generate clickable search links for each blocked site, so you can manually look up prices in your browser — the same way you would normally shop.
-
-## SKU Selection
-
-The 26 tracked whiskies are curated from three signals:
-
-- **LCBO sales & ratings** (Ontario demand)
-- **Chinese social media** — 小红书, 抖音, B站, 知乎 discussion volume
-- **English social media** — Reddit (r/Scotch, r/whiskey), YouTube reviewers
-
-All SKUs are verified as currently available at LCBO, in the $50–135 CAD range per 750ml.
 
 ## How It Works
 
+```text
+hot_skus.json ──→ Concurrent Orchestrator ──┬──→ LCBO GraphQL API (api.lcbo.dev) ──→ Retail CAD + Stock + Bottle Image
+                                            ├──→ Bank of Canada Valet API ─────────→ Live FX Rates (CNY/GBP/EUR/USD → CAD)
+                                            ├──→ CN Market Provider ───────────────→ Actual Deal Median (CNY/700ml → CAD/750ml)
+                                            └──→ Link Providers ───────────────────→ Encoded Search URLs (JD/TB/SMZDM/TWE/MoM)
 ```
-hot_skus.json ──→ Orchestrator ──→ LCBO API (GraphQL) ──→ Prices
-                      │
-                      └──→ Link Providers ──→ Search URLs (JD/TB/TWE/MoM)
-                                     │
-                                     └──→ 🔗 Clickable links in output
+
+- **LCBO**: Queries `api.lcbo.dev` GraphQL endpoint by SKU for real-time tax-in CAD prices, bottle volume, stock status, and bottle thumbnails.
+- **Chinese Actual Transaction Prices (`cn_market`)**: Rather than using inflated flagship MSRP, aggregates recent verified buyer deal prices across JD Self-Operated, Tmall, and Pinduoduo via public SSR deal feeds (`guangdiu.com`), automatically normalizing multi-bottle bundles & bottle volumes (`500ml` / `700ml` / `1L`), filtering out miniatures & outliers via IQR, and computing the **median 700ml transaction price**.
+- **Live Exchange Rates**: Automatically fetches official daily CAD exchange rates from the Bank of Canada Valet API (12h cache, offline fallback, plus live slider/input adjustment inside the HTML report).
+- **Interactive HTML Reports**: Self-contained single-file `.html` reports featuring bottle photos, automatic 700ml break-even lines (`国内打平线` / `英淘打平线`), expandable deal evidence drawers, community buzz notes (`小红书` / `Reddit` / `知乎`), and `localStorage`-persisted manual price overrides.
+
+## Development & Testing
+
+```bash
+uv run pytest
 ```
-
-- **LCBO**: Queries `api.lcbo.dev` GraphQL endpoint by SKU
-- **Link providers**: Generate search URLs from product names (Chinese names for JD/Taobao, English for TWE/MoM)
-- **Cache**: SQLite-backed, 1-hour TTL. Speeds up repeated runs.
-- **Output**: Rich terminal table + optional markdown/JSON export
-
-## Tech
-
-Python 3.12+, [typer](https://typer.tiangolo.com/), [rich](https://rich.readthedocs.io/), [httpx](https://www.python-httpx.org/), [pydantic](https://docs.pydantic.dev/).
