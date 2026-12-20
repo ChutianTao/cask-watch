@@ -5,14 +5,35 @@
     "name": "12 Year Old Single Malt Scotch Whisky",
     "name_cn": "格兰菲迪12年单一麦芽威士忌",
     "cn_query": "格兰菲迪 12年",
-    "cn_must": [["格兰菲迪", "glenfiddich"]],
-    "cn_exclude": ["天使雪莉", "15年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰菲迪",
+        "glenfiddich"
+      ]
+    ],
+    "cn_exclude": [
+      "天使雪莉",
+      "15年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "bilibili", "reddit-r/Scotch"],
-    "buzz_notes": "单一麦芽全球销量冠军；B站和小红书入门推荐常客；抖音送礼高频出镜"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "bilibili",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "斯佩塞波本桶与欧洲雪莉桶双熟成，40%ABV。入口以清爽青苹果、西洋梨与淡奶油橡木甜香为主，酒体轻盈顺口。 新手公认最稳的单一麦芽入门砖，纯饮、加冰或做Highball都不出错。 进阶酒友普遍觉得40%酒体略淡、层次偏单薄，更适合轻松畅饮而非细品。",
+    "tasting_notes": "斯佩塞波本桶与欧洲雪莉桶双熟成，40%ABV。入口以清爽青苹果、西洋梨与淡奶油橡木甜香为主，酒体轻盈顺口。",
+    "community_reviews": [
+      "新手公认最稳的单一麦芽入门砖，纯饮、加冰或做Highball都不出错。",
+      "进阶酒友普遍觉得40%酒体略淡、层次偏单薄，更适合轻松畅饮而非细品。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "605972",
@@ -20,14 +41,33 @@
     "name": "15 Year Old Single Malt Scotch Whisky",
     "name_cn": "格兰菲迪15年单一麦芽威士忌",
     "cn_query": "格兰菲迪 15年",
-    "cn_must": [["格兰菲迪", "glenfiddich"]],
-    "cn_exclude": ["12年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰菲迪",
+        "glenfiddich"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 15,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "xiaohongshu"],
-    "buzz_notes": "Solera Vat工艺独树一帜；小红书进阶推荐；r/Scotch上12vs15对比帖经久不衰"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "buzz_notes": "采用标志性Solera Vat大桶混酿工艺，融合雪莉桶、波本桶与新橡木桶原液。风味偏向蜂蜜、无花果干、肉桂与杏仁糖甜香，圆润饱满。 小红书与r/Scotch口碑一致认为比12年顺口厚实一大截，是高频进阶口粮。 甜润度讨喜、几乎无辛辣感，但追求高酒精度和强爆发力的老饕仍会觉得偏温和。",
+    "tasting_notes": "采用标志性Solera Vat大桶混酿工艺，融合雪莉桶、波本桶与新橡木桶原液。风味偏向蜂蜜、无花果干、肉桂与杏仁糖甜香，圆润饱满。",
+    "community_reviews": [
+      "小红书与r/Scotch口碑一致认为比12年顺口厚实一大截，是高频进阶口粮。",
+      "甜润度讨喜、几乎无辛辣感，但追求高酒精度和强爆发力的老饕仍会觉得偏温和。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "21097",
@@ -35,14 +75,33 @@
     "name": "12 Year Old Single Malt Scotch Whisky",
     "name_cn": "格兰威特12年单一麦芽威士忌",
     "cn_query": "格兰威特 12年",
-    "cn_must": [["格兰威特", "glenlivet"]],
-    "cn_exclude": ["15年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰威特",
+        "glenlivet"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "与格兰菲迪12并称斯佩塞双雄；小红书横向对比帖高频出现"
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "高颈蒸馏器赋予极度纯净的花果香调，美国与欧洲橡木桶熟成12年。充满菠萝、蜜桃、香草与柔和麦芽清甜。 与格兰菲迪12并称斯佩塞双雄，小红书盲品帖常夸对女生和新手最友好。 酒评普遍指出香气优雅易饮，但尾韵偏短、复杂度略逊于同价位43%以上酒款。",
+    "tasting_notes": "高颈蒸馏器赋予极度纯净的花果香调，美国与欧洲橡木桶熟成12年。充满菠萝、蜜桃、香草与柔和麦芽清甜。",
+    "community_reviews": [
+      "与格兰菲迪12并称斯佩塞双雄，小红书盲品帖常夸对女生和新手最友好。",
+      "酒评普遍指出香气优雅易饮，但尾韵偏短、复杂度略逊于同价位43%以上酒款。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "387316",
@@ -50,14 +109,36 @@
     "name": "12 Year Old Doublewood Scotch Whisky",
     "name_cn": "百富12年双桶单一麦芽威士忌",
     "cn_query": "百富 12年 双桶",
-    "cn_must": [["百富", "balvenie"]],
-    "cn_exclude": ["14年", "16年", "21年", "故事", "单桶"],
+    "cn_must": [
+      [
+        "百富",
+        "balvenie"
+      ]
+    ],
+    "cn_exclude": [
+      "14年",
+      "16年",
+      "21年",
+      "故事",
+      "单桶"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "youtube", "reddit-r/Scotch"],
-    "buzz_notes": "雪莉桶过桶标杆；小红书送礼高频推荐；抖音Beckham效应强力带货"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "传统波本桶陈年后转入欧洲Oloroso雪莉桶过桶熟成。酒体圆润温厚，融合蜂蜜、香草、烤坚果与柔和肉桂香料。 知乎与小红书公认“盲买送礼最不会出错”的斯佩塞双桶标杆，几乎零差评。 常见小槽点是40%酒精度偏克制，老饕喝惯高酒精度后会觉得略欠冲击力。",
+    "tasting_notes": "传统波本桶陈年后转入欧洲Oloroso雪莉桶过桶熟成。酒体圆润温厚，融合蜂蜜、香草、烤坚果与柔和肉桂香料。",
+    "community_reviews": [
+      "知乎与小红书公认“盲买送礼最不会出错”的斯佩塞双桶标杆，几乎零差评。",
+      "常见小槽点是40%酒精度偏克制，老饕喝惯高酒精度后会觉得略欠冲击力。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "560474",
@@ -65,14 +146,40 @@
     "name": "10 Year Old Islay Scotch Whisky",
     "name_cn": "阿贝10年艾雷岛单一麦芽威士忌",
     "cn_query": "阿贝 10年",
-    "cn_must": [["阿贝", "雅柏", "雅伯", "ardbeg"]],
-    "cn_exclude": ["5年", "小怪兽", "小野兽", "乌干达", "奥特", "漩涡", "科里"],
+    "cn_must": [
+      [
+        "阿贝",
+        "雅柏",
+        "雅伯",
+        "ardbeg"
+      ]
+    ],
+    "cn_exclude": [
+      "5年",
+      "小怪兽",
+      "小野兽",
+      "乌干达",
+      "奥特",
+      "漩涡",
+      "科里"
+    ],
     "category": "Single Malt",
     "age_years": 10,
     "volume_ml": 750,
     "abv": 46.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "zhihu", "bilibili"],
-    "buzz_notes": "泥煤党入门神作；46%不加水冷凝；Reddit威士忌圈meme之王；B站泥煤品鉴必选"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu",
+      "bilibili"
+    ],
+    "buzz_notes": "艾雷岛重泥煤代表，46%ABV非冷凝过滤保留丰厚油脂。篝火烟熏、焦油海风与青柠柑橘、香草奶油交织出强烈反差。 Reddit与B站泥煤圈一致封神的入门必喝款，层次感和平衡度在10年段极难替代。 社区常提醒对不习惯烟熏消毒水味的新手冲击力过强，建议先试小样再入整瓶。",
+    "tasting_notes": "艾雷岛重泥煤代表，46%ABV非冷凝过滤保留丰厚油脂。篝火烟熏、焦油海风与青柠柑橘、香草奶油交织出强烈反差。",
+    "community_reviews": [
+      "Reddit与B站泥煤圈一致封神的入门必喝款，层次感和平衡度在10年段极难替代。",
+      "社区常提醒对不习惯烟熏消毒水味的新手冲击力过强，建议先试小样再入整瓶。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "19158",
@@ -80,14 +187,40 @@
     "name": "Quarter Cask Islay Single Malt Scotch Whisky",
     "name_cn": "拉弗格四分之一桶艾雷岛单一麦芽威士忌",
     "cn_query": "拉弗格 四分之一",
-    "cn_must": [["拉弗格", "拉佛格", "laphroaig"], ["四分之一", "1/4", "夸特", "quarter"]],
-    "cn_exclude": ["10年", "雪莉", "传奇"],
+    "cn_must": [
+      [
+        "拉弗格",
+        "拉佛格",
+        "laphroaig"
+      ],
+      [
+        "四分之一",
+        "1/4",
+        "夸特",
+        "quarter"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "雪莉",
+      "传奇"
+    ],
     "category": "Single Malt",
     "age_years": null,
     "volume_ml": 750,
     "abv": 48.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "zhihu"],
-    "buzz_notes": "小桶熟成赋予更深泥煤冲击；r/Scotch常年'最佳性价比Islay'票选前三"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "波本桶陈年后再转入容量更小的四分之一桶加速熟成，48%ABV非冷凝过滤。呈现浓烈药香碘酒、泥煤烟熏与焦糖椰子甜感。 r/Scotch常年票选“最值得买的艾雷岛口粮”前三，酒友普遍评价比常规10年更有劲道。 小桶带来明显木质单宁与干爽收尾，喜欢甜润雪莉风格的人可能会觉得偏硬朗。",
+    "tasting_notes": "波本桶陈年后再转入容量更小的四分之一桶加速熟成，48%ABV非冷凝过滤。呈现浓烈药香碘酒、泥煤烟熏与焦糖椰子甜感。",
+    "community_reviews": [
+      "r/Scotch常年票选“最值得买的艾雷岛口粮”前三，酒友普遍评价比常规10年更有劲道。",
+      "小桶带来明显木质单宁与干爽收尾，喜欢甜润雪莉风格的人可能会觉得偏硬朗。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "23091",
@@ -95,17 +228,55 @@
     "name": "10 Year Old Sherry Oak Single Malt Scotch Whisky",
     "name_cn": "拉弗格10年雪莉桶单一麦芽威士忌",
     "cn_query": "拉弗格 10年 雪莉",
-    "cn_fallback_queries": ["拉佛格 雪莉", "拉弗格 雪莉桶"],
-    "cn_must": [["拉弗格", "拉佛格", "laphroaig"], ["10年"], ["雪莉", "sherry"]],
-    "cn_exclude": ["px", "四分之一", "夸特", "传奇", "1000ml", "1l", "卡迪斯", "cairdeas"],
+    "cn_fallback_queries": [
+      "拉佛格 雪莉",
+      "拉弗格 雪莉桶"
+    ],
+    "cn_must": [
+      [
+        "拉弗格",
+        "拉佛格",
+        "laphroaig"
+      ],
+      [
+        "10年"
+      ],
+      [
+        "雪莉",
+        "sherry"
+      ]
+    ],
+    "cn_exclude": [
+      "px",
+      "四分之一",
+      "夸特",
+      "传奇",
+      "1000ml",
+      "1l",
+      "卡迪斯",
+      "cairdeas"
+    ],
     "cn_ref_cny": 465,
-    "cn_ref_range_cny": [420, 520],
+    "cn_ref_range_cny": [
+      420,
+      520
+    ],
     "category": "Single Malt",
     "age_years": 10,
     "volume_ml": 750,
     "abv": 48.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "zhihu"],
-    "buzz_notes": "泥煤+雪莉双修标杆；r/Scotch上争议与赞美齐飞；知乎品鉴帖长期热门"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "在经典拉弗格10年波本桶原液基础上过Oloroso雪莉桶收尾，48%ABV。重药香泥煤与红果干、枫糖、黑巧克力激烈碰撞。 知乎与r/Scotch好评率极高，不少爱好者称其为“泥煤雪莉双修毕业级口粮”。 部分老派拉弗格粉丝觉得雪莉甜感略微柔化了标志性的生猛正露丸药味。",
+    "tasting_notes": "在经典拉弗格10年波本桶原液基础上过Oloroso雪莉桶收尾，48%ABV。重药香泥煤与红果干、枫糖、黑巧克力激烈碰撞。",
+    "community_reviews": [
+      "知乎与r/Scotch好评率极高，不少爱好者称其为“泥煤雪莉双修毕业级口粮”。",
+      "部分老派拉弗格粉丝觉得雪莉甜感略微柔化了标志性的生猛正露丸药味。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "37267",
@@ -113,14 +284,35 @@
     "name": "12-Year-Old Islay Single Malt Scotch Whisky",
     "name_cn": "布纳哈本12年艾雷岛单一麦芽威士忌",
     "cn_query": "布纳哈本 12年",
-    "cn_must": [["布纳哈本", "bunnahabhain"]],
-    "cn_exclude": ["桶强", "18年", "25年", "托奇亚", "斯图瑞"],
+    "cn_must": [
+      [
+        "布纳哈本",
+        "bunnahabhain"
+      ]
+    ],
+    "cn_exclude": [
+      "桶强",
+      "18年",
+      "25年",
+      "托奇亚",
+      "斯图瑞"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 46.3,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "zhihu"],
-    "buzz_notes": "无泥煤艾雷岛的独特存在；雪莉+海洋风格深受r/Scotch青睐；国内爱好者圈口碑飙升"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "艾雷岛罕见的无泥煤单一麦芽，46.3%ABV非冷凝过滤、自然酒色。波本桶与雪莉桶交融出烤坚果、太妃糖、红浆果与海盐咸鲜。 知乎与r/Scotch老饕圈口碑极炸裂，被誉为“12年常规款里工艺最良心的一瓶”。 大众知名度不如麦卡伦或格兰菲迪，送礼辨识度一般，但自饮复购率极高。",
+    "tasting_notes": "艾雷岛罕见的无泥煤单一麦芽，46.3%ABV非冷凝过滤、自然酒色。波本桶与雪莉桶交融出烤坚果、太妃糖、红浆果与海盐咸鲜。",
+    "community_reviews": [
+      "知乎与r/Scotch老饕圈口碑极炸裂，被誉为“12年常规款里工艺最良心的一瓶”。",
+      "大众知名度不如麦卡伦或格兰菲迪，送礼辨识度一般，但自饮复购率极高。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "204560",
@@ -128,14 +320,34 @@
     "name": "Viking Honour 12 Year Old Single Malt Scotch Whisky",
     "name_cn": "高原骑士12年维京荣耀单一麦芽威士忌",
     "cn_query": "高原骑士 12年",
-    "cn_must": [["高原骑士", "highland park"]],
-    "cn_exclude": ["10年", "15年", "18年", "桶强"],
+    "cn_must": [
+      [
+        "高原骑士",
+        "highland park"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "15年",
+      "18年",
+      "桶强"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "zhihu"],
-    "buzz_notes": "奥克尼岛石楠泥煤；'威士忌中的瑞士军刀'；各平台均衡派首席代表"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "产自苏格兰最北端奥克尼群岛，当地石楠花泥煤烘烤麦芽并在雪莉润桶熟化。兼具柔和烟熏、石楠蜂蜜、柑橘与淡淡海风咸意。 各平台公认的“威士忌瑞士军刀”，花果、雪莉与轻泥煤平衡极佳，几乎适合所有场合。 老玩家常吐槽现行40%版本相比早期43%略显清淡，但作为均衡口粮依旧很能打。",
+    "tasting_notes": "产自苏格兰最北端奥克尼群岛，当地石楠花泥煤烘烤麦芽并在雪莉润桶熟化。兼具柔和烟熏、石楠蜂蜜、柑橘与淡淡海风咸意。",
+    "community_reviews": [
+      "各平台公认的“威士忌瑞士军刀”，花果、雪莉与轻泥煤平衡极佳，几乎适合所有场合。",
+      "老玩家常吐槽现行40%版本相比早期43%略显清淡，但作为均衡口粮依旧很能打。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "503649",
@@ -143,14 +355,32 @@
     "name": "15 Year Old Single Malt Scotch Whisky",
     "name_cn": "波摩15年单一麦芽威士忌",
     "cn_query": "波摩 15年",
-    "cn_must": [["波摩", "bowmore"]],
-    "cn_exclude": ["12年", "18年"],
+    "cn_must": [
+      [
+        "波摩",
+        "bowmore"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年"
+    ],
     "category": "Single Malt",
     "age_years": 15,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "xiaohongshu"],
-    "buzz_notes": "艾雷岛中泥煤+雪莉收尾；小红书种草近半年增长明显；Ins视觉系拍照常客"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "buzz_notes": "12年波本桶陈年后再转入3年Oloroso雪莉桶深层过桶，43%ABV。中等泥煤烟熏裹挟黑巧克力、葡萄干与雪松木香气，酒体深邃。 小红书口碑普遍夸比12年高级圆润许多，非常适合夜晚配黑巧或甜点慢酌。 重度泥煤党常嫌烟熏感偏内敛，且含焦糖调色在极客圈偶有争议。",
+    "tasting_notes": "12年波本桶陈年后再转入3年Oloroso雪莉桶深层过桶，43%ABV。中等泥煤烟熏裹挟黑巧克力、葡萄干与雪松木香气，酒体深邃。",
+    "community_reviews": [
+      "小红书口碑普遍夸比12年高级圆润许多，非常适合夜晚配黑巧或甜点慢酌。",
+      "重度泥煤党常嫌烟熏感偏内敛，且含焦糖调色在极客圈偶有争议。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "414334",
@@ -158,14 +388,33 @@
     "name": "Blended Malt Scotch Whisky",
     "name_cn": "三只猴子调和麦芽威士忌",
     "cn_query": "三只猴子 威士忌",
-    "cn_must": [["三只猴子", "猴子肩膀", "monkey shoulder"]],
-    "cn_exclude": ["烟熏"],
+    "cn_must": [
+      [
+        "三只猴子",
+        "猴子肩膀",
+        "monkey shoulder"
+      ]
+    ],
+    "cn_exclude": [
+      "烟熏"
+    ],
     "category": "Blended Malt",
     "age_years": null,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["reddit-r/whiskey", "youtube", "bilibili", "douyin"],
-    "buzz_notes": "调酒师圈子宠儿；B站和抖音鸡尾酒文化推手；Reddit新手推荐清单永驻"
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "bilibili",
+      "douyin"
+    ],
+    "buzz_notes": "由三家斯佩塞单一麦芽调和而成的纯麦威士忌（不含谷物原酒），40%ABV。主打烤麦芽、香草布丁、柑橘皮与奶油太妃糖甜香。 B站与Reddit调酒圈公认的“入门万能神酒”，纯饮顺滑不呛，调鸡尾酒表现更是王炸。 风味偏直白甜美，喝习惯高年份单一麦芽的进阶酒友会觉得层次深度有限。",
+    "tasting_notes": "由三家斯佩塞单一麦芽调和而成的纯麦威士忌（不含谷物原酒），40%ABV。主打烤麦芽、香草布丁、柑橘皮与奶油太妃糖甜香。",
+    "community_reviews": [
+      "B站与Reddit调酒圈公认的“入门万能神酒”，纯饮顺滑不呛，调鸡尾酒表现更是王炸。",
+      "风味偏直白甜美，喝习惯高年份单一麦芽的进阶酒友会觉得层次深度有限。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "636845",
@@ -173,14 +422,37 @@
     "name": "12 Year Old Irish Whiskey",
     "name_cn": "知更鸟12年单一壶式爱尔兰威士忌",
     "cn_query": "知更鸟 12年",
-    "cn_must": [["知更鸟", "redbreast"]],
-    "cn_exclude": ["桶强", "15年", "21年", "27年", "lustau", "卢世涛"],
+    "cn_must": [
+      [
+        "知更鸟",
+        "redbreast"
+      ]
+    ],
+    "cn_exclude": [
+      "桶强",
+      "15年",
+      "21年",
+      "27年",
+      "lustau",
+      "卢世涛"
+    ],
     "category": "Irish",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["reddit-r/whiskey", "youtube", "zhihu", "xiaohongshu"],
-    "buzz_notes": "爱尔兰单一壶式蒸馏金标准；全平台零差评神话；小红书近半年搜索量暴增"
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "zhihu",
+      "xiaohongshu"
+    ],
+    "buzz_notes": "爱尔兰单一壶式蒸馏（Single Pot Still）金标准，混合发芽与未发芽大麦三次蒸馏，波本与Oloroso雪莉桶熟化12年。口感如黄油酥饼般丝滑，带热带水果与肉豆蔻香。 Reddit与知乎几乎一边倒盛赞“全网零差评爱尔兰神酒”，顺滑度与香气讨喜度极高。 唯一遗憾是40%酒精度偏柔和，重口老饕通常会直接升级去买知更鸟12年桶强。",
+    "tasting_notes": "爱尔兰单一壶式蒸馏（Single Pot Still）金标准，混合发芽与未发芽大麦三次蒸馏，波本与Oloroso雪莉桶熟化12年。口感如黄油酥饼般丝滑，带热带水果与肉豆蔻香。",
+    "community_reviews": [
+      "Reddit与知乎几乎一边倒盛赞“全网零差评爱尔兰神酒”，顺滑度与香气讨喜度极高。",
+      "唯一遗憾是40%酒精度偏柔和，重口老饕通常会直接升级去买知更鸟12年桶强。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "20220",
@@ -188,17 +460,44 @@
     "name": "Miyagikyo Single Malt Whisky",
     "name_cn": "一甲宫城峡单一麦芽威士忌",
     "cn_query": "宫城峡",
-    "cn_fallback_queries": ["一甲 宫城峡", "Nikka 宫城峡"],
-    "cn_must": [["宫城峡", "miyagikyo"]],
-    "cn_exclude": ["套装", "组合", "双瓶", "三瓶", "2瓶"],
+    "cn_fallback_queries": [
+      "一甲 宫城峡",
+      "Nikka 宫城峡"
+    ],
+    "cn_must": [
+      [
+        "宫城峡",
+        "miyagikyo"
+      ]
+    ],
+    "cn_exclude": [
+      "套装",
+      "组合",
+      "双瓶",
+      "三瓶",
+      "2瓶"
+    ],
     "cn_ref_cny": 455,
-    "cn_ref_range_cny": [430, 485],
+    "cn_ref_range_cny": [
+      430,
+      485
+    ],
     "category": "Japanese",
     "age_years": null,
     "volume_ml": 700,
     "abv": 45.0,
-    "buzz_sources": ["reddit-r/whiskey", "youtube", "zhihu"],
-    "buzz_notes": "日威性价比之王；r/whisky上日威入门高频推荐；与竹鹤/余市形成完美对比三角"
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "来自日本仙台山谷的宫城峡蒸馏所，蒸汽间接加热蒸馏，45%ABV。雪莉桶占比高，呈现青苹果、西洋梨、白花与清雅果干甜香，几乎无泥煤。 知乎与r/whisky常拿它和余市配对推荐，评价柔美细腻、在日威里溢价相对克制。 因属无年份（NAS）装瓶，极少数挑剔酒友会觉得年轻酒精感在刚开瓶时略有显现。",
+    "tasting_notes": "来自日本仙台山谷的宫城峡蒸馏所，蒸汽间接加热蒸馏，45%ABV。雪莉桶占比高，呈现青苹果、西洋梨、白花与清雅果干甜香，几乎无泥煤。",
+    "community_reviews": [
+      "知乎与r/whisky常拿它和余市配对推荐，评价柔美细腻、在日威里溢价相对克制。",
+      "因属无年份（NAS）装瓶，极少数挑剔酒友会觉得年轻酒精感在刚开瓶时略有显现。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "481226",
@@ -206,14 +505,41 @@
     "name": "Harmony Blended Japanese Whisky",
     "name_cn": "响和风醇韵调和威士忌",
     "cn_query": "响 和风醇韵",
-    "cn_must": [["响", "響", "hibiki"], ["和风", "harmony"]],
-    "cn_exclude": ["17年", "21年", "30年", "大师精选", "master"],
+    "cn_must": [
+      [
+        "响",
+        "響",
+        "hibiki"
+      ],
+      [
+        "和风",
+        "harmony"
+      ]
+    ],
+    "cn_exclude": [
+      "17年",
+      "21年",
+      "30年",
+      "大师精选",
+      "master"
+    ],
     "category": "Japanese",
     "age_years": null,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "youtube", "reddit-r/whiskey"],
-    "buzz_notes": "日威颜值天花板；小红书晒瓶狂潮；抖音豪宅酒柜标配；全球热度仅次于山崎"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "youtube",
+      "reddit-r/whiskey"
+    ],
+    "buzz_notes": "三得利融合山崎、白州麦芽与知多谷物原酒的调和杰作，43%ABV，24切面瓶身象征二十四节气。带水楢木檀香、玫瑰、荔枝、蜂蜜与白巧克力余韵。 小红书公认的“日威颜值与送礼天花板”，摆柜和聚会开瓶的仪式感拉满。 理性酒评普遍指出纯论风味复杂度，相当一部分买单的是品牌稀缺度与高颜值瓶身。",
+    "tasting_notes": "三得利融合山崎、白州麦芽与知多谷物原酒的调和杰作，43%ABV，24切面瓶身象征二十四节气。带水楢木檀香、玫瑰、荔枝、蜂蜜与白巧克力余韵。",
+    "community_reviews": [
+      "小红书公认的“日威颜值与送礼天花板”，摆柜和聚会开瓶的仪式感拉满。",
+      "理性酒评普遍指出纯论风味复杂度，相当一部分买单的是品牌稀缺度与高颜值瓶身。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "10831",
@@ -221,14 +547,34 @@
     "name": "14 Year Old Bourbon Barrel Reserve Single Malt Scotch Whisky",
     "name_cn": "格兰菲迪14年波本桶单一麦芽威士忌",
     "cn_query": "格兰菲迪 14年",
-    "cn_must": [["格兰菲迪", "glenfiddich"]],
-    "cn_exclude": ["12年", "15年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰菲迪",
+        "glenfiddich"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 14,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["reddit-r/Scotch", "youtube", "xiaohongshu"],
-    "buzz_notes": "北美主打波本桶过新烤橡木桶；LCBO常年比国内便宜三成以上，北美买极香"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "buzz_notes": "北美主打款，全程美国波本桶熟成14年后再过新烤美国橡木桶，43%ABV。浓郁香草、太妃糖、烤椰子与焦糖木质甜香，顺滑易饮。 Reddit口碑普遍评价“比常规12年甜感更足、木质香更饱满”，适合喜欢波本甜香的酒友。 国内渠道相对冷门、讨论度不如12年和15年，但在北美市场认可度很高。",
+    "tasting_notes": "北美主打款，全程美国波本桶熟成14年后再过新烤美国橡木桶，43%ABV。浓郁香草、太妃糖、烤椰子与焦糖木质甜香，顺滑易饮。",
+    "community_reviews": [
+      "Reddit口碑普遍评价“比常规12年甜感更足、木质香更饱满”，适合喜欢波本甜香的酒友。",
+      "国内渠道相对冷门、讨论度不如12年和15年，但在北美市场认可度很高。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "479980",
@@ -236,14 +582,39 @@
     "name": "Double Cask 12 Year Old Single Malt Scotch Whisky",
     "name_cn": "麦卡伦12年双桶单一麦芽威士忌",
     "cn_query": "麦卡伦 12年 双桶",
-    "cn_must": [["麦卡伦", "macallan"], ["双桶", "double"]],
-    "cn_exclude": ["15年", "18年", "蓝钻", "雪莉桶"],
+    "cn_must": [
+      [
+        "麦卡伦",
+        "macallan"
+      ],
+      [
+        "双桶",
+        "double"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "蓝钻",
+      "雪莉桶"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "zhihu", "reddit-r/Scotch"],
-    "buzz_notes": "麦卡伦最畅销主力款；小红书与送礼硬通货；美欧双雪莉桶蜂蜜太妃糖风格"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "zhihu",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "美国橡木雪莉桶与欧洲橡木雪莉桶黄金配比熟化12年，40%ABV。融合美国桶的香草太妃、蜂蜜蛋糕甜润与欧洲桶的干果、生姜微辛。 小红书与商务送礼公认的“硬通货主力款”，品牌认知度高且口感大众接受度极广。 知乎老饕普遍认为品牌溢价明显，单纯追求雪莉浓度时往往会转向格兰多纳或纳里奇。",
+    "tasting_notes": "美国橡木雪莉桶与欧洲橡木雪莉桶黄金配比熟化12年，40%ABV。融合美国桶的香草太妃、蜂蜜蛋糕甜润与欧洲桶的干果、生姜微辛。",
+    "community_reviews": [
+      "小红书与商务送礼公认的“硬通货主力款”，品牌认知度高且口感大众接受度极广。",
+      "知乎老饕普遍认为品牌溢价明显，单纯追求雪莉浓度时往往会转向格兰多纳或纳里奇。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "15516",
@@ -251,17 +622,47 @@
     "name": "Sherry Oak 12 Year Old Single Malt Scotch Whisky",
     "name_cn": "麦卡伦12年雪莉桶单一麦芽威士忌",
     "cn_query": "麦卡伦 12年 雪莉",
-    "cn_fallback_queries": ["麦卡伦 雪莉桶 12年"],
-    "cn_must": [["麦卡伦", "macallan"], ["雪莉", "sherry"]],
-    "cn_exclude": ["双桶", "double", "15年", "18年"],
+    "cn_fallback_queries": [
+      "麦卡伦 雪莉桶 12年"
+    ],
+    "cn_must": [
+      [
+        "麦卡伦",
+        "macallan"
+      ],
+      [
+        "雪莉",
+        "sherry"
+      ]
+    ],
+    "cn_exclude": [
+      "双桶",
+      "double",
+      "15年",
+      "18年"
+    ],
     "cn_ref_cny": 638,
-    "cn_ref_range_cny": [590, 690],
+    "cn_ref_range_cny": [
+      590,
+      690
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "zhihu", "reddit-r/Scotch"],
-    "buzz_notes": "纯欧洲雪莉桶经典代表；国内社交硬通货；LCBO促销期差价可控"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "zhihu",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "全程西班牙欧洲橡木Oloroso雪莉桶陈年12年，40%ABV。浓郁葡萄干、烘烤香料、柑橘皮与优雅橡木余韵，酒体比双桶更醇厚深邃。 酒友圈公认“真正代表麦卡伦经典风格的正统12年”，比双桶更受老饕认可。 同样存在40%略显克制与品牌溢价高的讨论，但送礼与自饮兼顾度极佳。",
+    "tasting_notes": "全程西班牙欧洲橡木Oloroso雪莉桶陈年12年，40%ABV。浓郁葡萄干、烘烤香料、柑橘皮与优雅橡木余韵，酒体比双桶更醇厚深邃。",
+    "community_reviews": [
+      "酒友圈公认“真正代表麦卡伦经典风格的正统12年”，比双桶更受老饕认可。",
+      "同样存在40%略显克制与品牌溢价高的讨论，但送礼与自饮兼顾度极佳。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "601872",
@@ -269,14 +670,34 @@
     "name": "12 Year Old Original Highland Single Malt Scotch Whisky",
     "name_cn": "格兰多纳12年单一麦芽威士忌",
     "cn_query": "格兰多纳 12年",
-    "cn_must": [["格兰多纳", "glendronach"]],
-    "cn_exclude": ["15年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰多纳",
+        "glendronach"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["zhihu", "xiaohongshu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "传统重雪莉入门标杆；PX与Oloroso双雪莉桶；知乎和小红书雪莉派必推"
+    "buzz_sources": [
+      "zhihu",
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "高地传统重雪莉代表，全程西班牙PX与Oloroso双雪莉桶熟化12年、自然酒色，43%ABV。充满葡萄干、黑巧克力、樱桃果酱与暖姜橡木气息。 知乎与小红书雪莉党公认的“入门重雪莉标杆”，酒体扎实、甜润解腻。 极少数批次带有轻微火柴/硫味，对硫味敏感的酒友建议留意评价或先试饮。",
+    "tasting_notes": "高地传统重雪莉代表，全程西班牙PX与Oloroso双雪莉桶熟化12年、自然酒色，43%ABV。充满葡萄干、黑巧克力、樱桃果酱与暖姜橡木气息。",
+    "community_reviews": [
+      "知乎与小红书雪莉党公认的“入门重雪莉标杆”，酒体扎实、甜润解腻。",
+      "极少数批次带有轻微火柴/硫味，对硫味敏感的酒友建议留意评价或先试饮。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "25559",
@@ -284,14 +705,33 @@
     "name": "15 Year Old Revival Highland Single Malt Scotch Whisky",
     "name_cn": "格兰多纳15年复兴单一麦芽威士忌",
     "cn_query": "格兰多纳 15年",
-    "cn_must": [["格兰多纳", "glendronach"]],
-    "cn_exclude": ["12年", "18年", "21年"],
+    "cn_must": [
+      [
+        "格兰多纳",
+        "glendronach"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年",
+      "21年"
+    ],
     "category": "Single Malt",
     "age_years": 15,
     "volume_ml": 700,
     "abv": 46.0,
-    "buzz_sources": ["zhihu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "重雪莉进阶巅峰口粮；46%非冷凝；国内老饕囤货常客且LCBO倍率仅~1.25x"
+    "buzz_sources": [
+      "zhihu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "高地重雪莉进阶款，西班牙Oloroso与PX雪莉桶熟化15年，46%ABV非冷凝过滤。呈现浓稠黑巧克力、浓缩咖啡、无花果干与烤坚果层次。 知乎与r/Scotch一致将其视为“15年重雪莉天花板之一”，口碑认为比12年提升跨度极大。 甜度与木质单宁都很浓郁，适合慢酌品鉴，不建议大口冰饮或调酒。",
+    "tasting_notes": "高地重雪莉进阶款，西班牙Oloroso与PX雪莉桶熟化15年，46%ABV非冷凝过滤。呈现浓稠黑巧克力、浓缩咖啡、无花果干与烤坚果层次。",
+    "community_reviews": [
+      "知乎与r/Scotch一致将其视为“15年重雪莉天花板之一”，口碑认为比12年提升跨度极大。",
+      "甜度与木质单宁都很浓郁，适合慢酌品鉴，不建议大口冰饮或调酒。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "35979",
@@ -299,15 +739,38 @@
     "name": "12 Year Old Speyside Single Malt Scotch Whisky",
     "name_cn": "格兰纳里奇12年单一麦芽威士忌",
     "cn_query": "格兰纳里奇 12年",
-    "cn_fallback_queries": ["格兰艾乐奇 12年"],
-    "cn_must": [["格兰纳里奇", "格兰艾乐奇", "glenallachie"]],
-    "cn_exclude": ["10年", "15年", "18年"],
+    "cn_fallback_queries": [
+      "格兰艾乐奇 12年"
+    ],
+    "cn_must": [
+      [
+        "格兰纳里奇",
+        "格兰艾乐奇",
+        "glenallachie"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "15年",
+      "18年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 700,
     "abv": 46.0,
-    "buzz_sources": ["zhihu", "xiaohongshu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "Billy Walker操刀崛起的重雪莉新贵；46%高质感；国内威士忌圈近年爆红"
+    "buzz_sources": [
+      "zhihu",
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "传奇调酒大师Billy Walker操刀的斯佩塞重雪莉新贵，46%ABV非冷凝、自然酒色。融合PX、Oloroso雪莉桶与新橡木桶，散发蜂蜜、黑巧、无花果干与橙皮甜香。 近年国内威士忌圈热度飙升，知乎常拿它与格兰多纳12横向对比，夸其“果香更奔放现代”。 新橡木桶带来的香料与单宁感比传统雪莉略重，刚开瓶稍显紧绷，醒酒后更甜润。",
+    "tasting_notes": "传奇调酒大师Billy Walker操刀的斯佩塞重雪莉新贵，46%ABV非冷凝、自然酒色。融合PX、Oloroso雪莉桶与新橡木桶，散发蜂蜜、黑巧、无花果干与橙皮甜香。",
+    "community_reviews": [
+      "近年国内威士忌圈热度飙升，知乎常拿它与格兰多纳12横向对比，夸其“果香更奔放现代”。",
+      "新橡木桶带来的香料与单宁感比传统雪莉略重，刚开瓶稍显紧绷，醒酒后更甜润。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "22147",
@@ -315,15 +778,37 @@
     "name": "15 Year Old Speyside Single Malt Scotch Whisky",
     "name_cn": "格兰纳里奇15年单一麦芽威士忌",
     "cn_query": "格兰纳里奇 15年",
-    "cn_fallback_queries": ["格兰艾乐奇 15年"],
-    "cn_must": [["格兰纳里奇", "格兰艾乐奇", "glenallachie"]],
-    "cn_exclude": ["10年", "12年", "18年"],
+    "cn_fallback_queries": [
+      "格兰艾乐奇 15年"
+    ],
+    "cn_must": [
+      [
+        "格兰纳里奇",
+        "格兰艾乐奇",
+        "glenallachie"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "12年",
+      "18年"
+    ],
     "category": "Single Malt",
     "age_years": 15,
     "volume_ml": 700,
     "abv": 46.0,
-    "buzz_sources": ["zhihu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "雪莉风味全开的进阶神酒；国内大促高频抢购款；LCBO差价约1.33x"
+    "buzz_sources": [
+      "zhihu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "Billy Walker掌舵的15年重雪莉核心款，46%ABV自然酒色非冷凝。浓稠葡萄干、可可粉、太妃糖、红糖与丁香香料层层递进。 国内老饕与大促抢购群评价极高，公认“15年段里风味最扎实浓烈的现代重雪莉代表”。 重桶风味压得较满，偏好清新花果或优雅淡雅风格的人可能会觉得过于厚重甜腻。",
+    "tasting_notes": "Billy Walker掌舵的15年重雪莉核心款，46%ABV自然酒色非冷凝。浓稠葡萄干、可可粉、太妃糖、红糖与丁香香料层层递进。",
+    "community_reviews": [
+      "国内老饕与大促抢购群评价极高，公认“15年段里风味最扎实浓烈的现代重雪莉代表”。",
+      "重桶风味压得较满，偏好清新花果或优雅淡雅风格的人可能会觉得过于厚重甜腻。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "573352",
@@ -331,17 +816,49 @@
     "name": "A'Bunadh Speyside Single Malt Scotch Whisky",
     "name_cn": "亚伯乐首桶原酒单一麦芽威士忌",
     "cn_query": "亚伯乐 原酒",
-    "cn_fallback_queries": ["亚伯乐 首桶", "Aberlour Abunadh"],
-    "cn_must": [["亚伯乐", "aberlour"], ["原酒", "首桶", "abunadh", "a'bunadh"]],
-    "cn_exclude": ["12年", "14年", "16年", "18年"],
+    "cn_fallback_queries": [
+      "亚伯乐 首桶",
+      "Aberlour Abunadh"
+    ],
+    "cn_must": [
+      [
+        "亚伯乐",
+        "aberlour"
+      ],
+      [
+        "原酒",
+        "首桶",
+        "abunadh",
+        "a'bunadh"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "14年",
+      "16年",
+      "18年"
+    ],
     "cn_ref_cny": 580,
-    "cn_ref_range_cny": [520, 650],
+    "cn_ref_range_cny": [
+      520,
+      650
+    ],
     "category": "Single Malt",
     "age_years": null,
     "volume_ml": 750,
     "abv": 60.0,
-    "buzz_sources": ["reddit-r/Scotch", "zhihu", "youtube"],
-    "buzz_notes": "60%上下初填Oloroso雪莉桶强标杆；老饕必囤口粮；LCBO与国内几乎同价"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "zhihu",
+      "youtube"
+    ],
+    "buzz_notes": "初填西班牙Oloroso雪莉桶原酒（Cask Strength），约60%ABV手工批次装瓶、非冷凝过滤。爆棚果干、黑巧、肉桂与炙热橡木冲击力拉满。 r/Scotch与知乎老饕一致推崇为“雪莉桶强必囤标杆”，滴几滴纯水后香气层次会明显绽放。 高酒精度灼热感强、新手慎直接大口纯饮，且近年不同批次间风味稳定性偶有争议。",
+    "tasting_notes": "初填西班牙Oloroso雪莉桶原酒（Cask Strength），约60%ABV手工批次装瓶、非冷凝过滤。爆棚果干、黑巧、肉桂与炙热橡木冲击力拉满。",
+    "community_reviews": [
+      "r/Scotch与知乎老饕一致推崇为“雪莉桶强必囤标杆”，滴几滴纯水后香气层次会明显绽放。",
+      "高酒精度灼热感强、新手慎直接大口纯饮，且近年不同批次间风味稳定性偶有争议。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "38901",
@@ -349,14 +866,35 @@
     "name": "12 Year Old Highland Single Malt Scotch Whisky",
     "name_cn": "大摩12年高地单一麦芽威士忌",
     "cn_query": "大摩 12年",
-    "cn_must": [["大摩", "dalmore"]],
-    "cn_exclude": ["15年", "18年", "雪莉", "sherry", "雪茄"],
+    "cn_must": [
+      [
+        "大摩",
+        "dalmore"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "雪莉",
+      "sherry",
+      "雪茄"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "douyin", "zhihu"],
-    "buzz_notes": "鹿头标杆颜值与送礼爆款；柑橘巧克力雪莉风格；LCBO促销期倍率低至1.22x"
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "zhihu"
+    ],
+    "buzz_notes": "标志性银鹿头瓶身，美国白橡木波本桶陈年后再转入Oloroso雪莉桶过桶，40%ABV。主打甜橙、牛奶巧克力、咖啡与温和木质香。 小红书与抖音公认“送礼颜值顶流”，酒瓶极具气场且口感甜润顺口，宴请很讨喜。 资深酒友多吐槽其40%加水且加焦糖调色，偏重外观与商业化，深度品鉴略显单薄。",
+    "tasting_notes": "标志性银鹿头瓶身，美国白橡木波本桶陈年后再转入Oloroso雪莉桶过桶，40%ABV。主打甜橙、牛奶巧克力、咖啡与温和木质香。",
+    "community_reviews": [
+      "小红书与抖音公认“送礼颜值顶流”，酒瓶极具气场且口感甜润顺口，宴请很讨喜。",
+      "资深酒友多吐槽其40%加水且加焦糖调色，偏重外观与商业化，深度品鉴略显单薄。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "250357",
@@ -364,15 +902,37 @@
     "name": "14 Year Old Highland Single Malt Scotch Whisky",
     "name_cn": "克里尼利基14年(小猫)单一麦芽威士忌",
     "cn_query": "小猫 14年",
-    "cn_fallback_queries": ["克里尼利基 14年"],
-    "cn_must": [["克里尼利基", "小猫", "clynelish"]],
-    "cn_exclude": ["桶强", "原酒"],
+    "cn_fallback_queries": [
+      "克里尼利基 14年"
+    ],
+    "cn_must": [
+      [
+        "克里尼利基",
+        "小猫",
+        "clynelish"
+      ]
+    ],
+    "cn_exclude": [
+      "桶强",
+      "原酒"
+    ],
     "category": "Single Malt",
     "age_years": 14,
     "volume_ml": 750,
     "abv": 46.0,
-    "buzz_sources": ["reddit-r/Scotch", "zhihu", "youtube", "bilibili"],
-    "buzz_notes": "独特蜂蜡与海盐果香；知乎与r/Scotch一致封神的高地遗珠；46%高水准口粮"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "zhihu",
+      "youtube",
+      "bilibili"
+    ],
+    "buzz_notes": "高地“小猫”酒厂核心代表作，也是尊尼获加蓝牌的重要基酒来源，46%ABV。以独特蜂蜡油润质感、黄桃热带果香、柑橘花蜜与一缕海岸咸香著称。 知乎与r/Scotch老饕一致封神的宝藏口粮，常被评价“一旦喝懂蜂蜡感就彻底上头”。 风格偏独特内敛而非直给的雪莉甜或重泥煤，新手第一次喝未必立刻惊艳。",
+    "tasting_notes": "高地“小猫”酒厂核心代表作，也是尊尼获加蓝牌的重要基酒来源，46%ABV。以独特蜂蜡油润质感、黄桃热带果香、柑橘花蜜与一缕海岸咸香著称。",
+    "community_reviews": [
+      "知乎与r/Scotch老饕一致封神的宝藏口粮，常被评价“一旦喝懂蜂蜡感就彻底上头”。",
+      "风格偏独特内敛而非直给的雪莉甜或重泥煤，新手第一次喝未必立刻惊艳。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "330803",
@@ -380,14 +940,32 @@
     "name": "12 Year Old Islay Single Malt Scotch Whisky",
     "name_cn": "波摩12年艾雷岛单一麦芽威士忌",
     "cn_query": "波摩 12年",
-    "cn_must": [["波摩", "bowmore"]],
-    "cn_exclude": ["15年", "18年"],
+    "cn_must": [
+      [
+        "波摩",
+        "bowmore"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
-    "buzz_sources": ["xiaohongshu", "zhihu", "reddit-r/Scotch"],
-    "buzz_notes": "艾雷岛最温和易饮的泥煤入门口粮；LCBO频繁立减$10性价比突出"
+    "buzz_sources": [
+      "xiaohongshu",
+      "zhihu",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "艾雷岛历史最悠久的酒厂入门款，波本桶与雪莉桶熟化12年，40%ABV。温和泥煤烟熏搭配柠檬皮、蜂蜜甜感与淡淡海风。 社区公认“艾雷岛最温和友好的泥煤入门砖”，没有刺鼻消毒水味，新手接受度很高。 进阶泥煤党常嫌40%酒体过于轻描淡写、烟熏不过瘾，更推荐预算够直接看15年或阿贝。",
+    "tasting_notes": "艾雷岛历史最悠久的酒厂入门款，波本桶与雪莉桶熟化12年，40%ABV。温和泥煤烟熏搭配柠檬皮、蜂蜜甜感与淡淡海风。",
+    "community_reviews": [
+      "社区公认“艾雷岛最温和友好的泥煤入门砖”，没有刺鼻消毒水味，新手接受度很高。",
+      "进阶泥煤党常嫌40%酒体过于轻描淡写、烟熏不过瘾，更推荐预算够直接看15年或阿贝。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "602029",
@@ -395,15 +973,36 @@
     "name": "12 Year Old Islay Single Malt Scotch Whisky",
     "name_cn": "卡尔里拉12年艾雷岛单一麦芽威士忌",
     "cn_query": "卡尔里拉 12年",
-    "cn_fallback_queries": ["卡奥伊拉 12年"],
-    "cn_must": [["卡尔里拉", "卡奥伊拉", "caol ila"]],
-    "cn_exclude": ["18年", "25年"],
+    "cn_fallback_queries": [
+      "卡奥伊拉 12年"
+    ],
+    "cn_must": [
+      [
+        "卡尔里拉",
+        "卡奥伊拉",
+        "caol ila"
+      ]
+    ],
+    "cn_exclude": [
+      "18年",
+      "25年"
+    ],
     "category": "Single Malt",
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["xiaohongshu", "zhihu", "reddit-r/Scotch"],
-    "buzz_notes": "轻泥煤清甜花果海风风格；小红书与知乎公认的艾雷岛新手破冰首选"
+    "buzz_sources": [
+      "xiaohongshu",
+      "zhihu",
+      "reddit-r/Scotch"
+    ],
+    "buzz_notes": "艾雷岛产量最大的酒厂核心款，43%ABV。在细腻轻泥煤烟熏与海藻咸鲜之间穿插着青苹果、柑橘与麦芽清甜，风格清澈利落。 小红书与知乎新手攻略高频上榜，公认“艾雷岛破冰第一瓶”，不少老饕也当清爽夏日口粮。 酒体偏干净纤细，追求厚重雪莉泥煤或篝火炸弹口感的玩家会觉得不够过瘾。",
+    "tasting_notes": "艾雷岛产量最大的酒厂核心款，43%ABV。在细腻轻泥煤烟熏与海藻咸鲜之间穿插着青苹果、柑橘与麦芽清甜，风格清澈利落。",
+    "community_reviews": [
+      "小红书与知乎新手攻略高频上榜，公认“艾雷岛破冰第一瓶”，不少老饕也当清爽夏日口粮。",
+      "酒体偏干净纤细，追求厚重雪莉泥煤或篝火炸弹口感的玩家会觉得不够过瘾。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "207126",
@@ -411,15 +1010,37 @@
     "name": "16 Year Old Islay Single Malt Scotch Whisky",
     "name_cn": "乐加维林16年艾雷岛单一麦芽威士忌",
     "cn_query": "乐加维林 16年",
-    "cn_fallback_queries": ["拉加维林 16年"],
-    "cn_must": [["乐加维林", "拉加维林", "lagavulin"]],
-    "cn_exclude": ["8年", "12年"],
+    "cn_fallback_queries": [
+      "拉加维林 16年"
+    ],
+    "cn_must": [
+      [
+        "乐加维林",
+        "拉加维林",
+        "lagavulin"
+      ]
+    ],
+    "cn_exclude": [
+      "8年",
+      "12年"
+    ],
     "category": "Single Malt",
     "age_years": 16,
     "volume_ml": 750,
     "abv": 43.0,
-    "buzz_sources": ["reddit-r/Scotch", "zhihu", "youtube", "bilibili"],
-    "buzz_notes": "艾雷岛泥煤+雪莉神坛级经典；Ron Swanson同款；比8年在LCBO划算得多"
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "zhihu",
+      "youtube",
+      "bilibili"
+    ],
+    "buzz_notes": "艾雷岛泥煤与雪莉结合的殿堂级经典，16年慢熟，43%ABV。呈现深沉篝火烟熏、海盐、红茶、干果与焦糖甜润，余韵极长。 全球社区几乎零差评，美剧Ron Swanson同款加持，被无数酒友奉为“人生必喝泥煤教科书”。 唯一小遗憾是43%酒精度略克制、略加焦糖调色，但整体平衡度依然难以撼动。",
+    "tasting_notes": "艾雷岛泥煤与雪莉结合的殿堂级经典，16年慢熟，43%ABV。呈现深沉篝火烟熏、海盐、红茶、干果与焦糖甜润，余韵极长。",
+    "community_reviews": [
+      "全球社区几乎零差评，美剧Ron Swanson同款加持，被无数酒友奉为“人生必喝泥煤教科书”。",
+      "唯一小遗憾是43%酒精度略克制、略加焦糖调色，但整体平衡度依然难以撼动。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "387423",
@@ -427,17 +1048,44 @@
     "name": "The Classic Laddie Scottish Barley Single Malt Scotch Whisky",
     "name_cn": "布莱迪经典莱迪单一麦芽威士忌",
     "cn_query": "布莱迪 经典",
-    "cn_fallback_queries": ["布赫拉迪 经典莱迪", "布莱迪 冰蓝"],
-    "cn_must": [["布莱迪", "布赫拉迪", "bruichladdich"]],
-    "cn_exclude": ["波夏", "八代", "10年", "18年"],
+    "cn_fallback_queries": [
+      "布赫拉迪 经典莱迪",
+      "布莱迪 冰蓝"
+    ],
+    "cn_must": [
+      [
+        "布莱迪",
+        "布赫拉迪",
+        "bruichladdich"
+      ]
+    ],
+    "cn_exclude": [
+      "波夏",
+      "八代",
+      "10年",
+      "18年"
+    ],
     "cn_ref_cny": 325,
-    "cn_ref_range_cny": [295, 360],
+    "cn_ref_range_cny": [
+      295,
+      360
+    ],
     "category": "Single Malt",
     "age_years": null,
     "volume_ml": 750,
     "abv": 50.0,
-    "buzz_sources": ["xiaohongshu", "reddit-r/Scotch", "youtube"],
-    "buzz_notes": "小红书颜值顶流冰蓝瓶；50%高酒精度无泥煤艾雷岛纯净麦芽风味；LCBO仅~1.15x"
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "buzz_notes": "艾雷岛100%苏格兰大麦无泥煤单一麦芽，50%ABV非冷凝过滤、自然酒色，标志性冰蓝磨砂瓶身。突出纯净麦芽甜香、柑橘白花与海风咸鲜。 小红书颜值顶流冰蓝瓶，r/Scotch与知乎盛赞其“原料透明、50%酒体扎实有劲”。 因为酒精度高且无年份，刚开瓶入口略显冲烈，酒友普遍建议倒杯醒酒10分钟再喝。",
+    "tasting_notes": "艾雷岛100%苏格兰大麦无泥煤单一麦芽，50%ABV非冷凝过滤、自然酒色，标志性冰蓝磨砂瓶身。突出纯净麦芽甜香、柑橘白花与海风咸鲜。",
+    "community_reviews": [
+      "小红书颜值顶流冰蓝瓶，r/Scotch与知乎盛赞其“原料透明、50%酒体扎实有劲”。",
+      "因为酒精度高且无年份，刚开瓶入口略显冲烈，酒友普遍建议倒杯醒酒10分钟再喝。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "21082",
@@ -445,17 +1093,45 @@
     "name": "Yoichi Single Malt Japanese Whisky",
     "name_cn": "一甲余市单一麦芽威士忌",
     "cn_query": "余市 威士忌",
-    "cn_fallback_queries": ["一甲 余市", "Nikka 余市"],
-    "cn_must": [["余市", "yoichi"]],
-    "cn_exclude": ["10年", "12年", "15年", "宫城峡", "套装"],
+    "cn_fallback_queries": [
+      "一甲 余市",
+      "Nikka 余市"
+    ],
+    "cn_must": [
+      [
+        "余市",
+        "yoichi"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "12年",
+      "15年",
+      "宫城峡",
+      "套装"
+    ],
     "cn_ref_cny": 490,
-    "cn_ref_range_cny": [450, 550],
+    "cn_ref_range_cny": [
+      450,
+      550
+    ],
     "category": "Japanese",
     "age_years": null,
     "volume_ml": 700,
     "abv": 45.0,
-    "buzz_sources": ["xiaohongshu", "zhihu", "reddit-r/whiskey", "youtube"],
-    "buzz_notes": "石炭直火蒸馏带温和泥煤与海风；日威热门硬通货；LCBO价格甚至低于国内"
+    "buzz_sources": [
+      "xiaohongshu",
+      "zhihu",
+      "reddit-r/whiskey",
+      "youtube"
+    ],
+    "buzz_notes": "北海道余市蒸馏所坚持传统石炭直火加热，45%ABV。呈现温和泥煤烟熏、海风咸味、烤苹果果香与干净麦芽回甘，风格刚劲利落。 知乎与r/whisky普遍评价“比同档三得利更有个性与骨气”，虽是无年份但完成度口碑很稳。 相比宫城峡口感更偏硬朗烟熏，不喜泥煤的日威粉丝建议优先选宫城峡或响。",
+    "tasting_notes": "北海道余市蒸馏所坚持传统石炭直火加热，45%ABV。呈现温和泥煤烟熏、海风咸味、烤苹果果香与干净麦芽回甘，风格刚劲利落。",
+    "community_reviews": [
+      "知乎与r/whisky普遍评价“比同档三得利更有个性与骨气”，虽是无年份但完成度口碑很稳。",
+      "相比宫城峡口感更偏硬朗烟熏，不喜泥煤的日威粉丝建议优先选宫城峡或响。"
+    ],
+    "tier": "core"
   },
   {
     "sku": "10226",
@@ -463,16 +1139,2321 @@
     "name": "From The Barrel Blended Japanese Whisky",
     "name_cn": "一甲桶强(小方瓶)威士忌",
     "cn_query": "一甲 桶强",
-    "cn_fallback_queries": ["一甲 小方瓶", "Nikka From The Barrel"],
-    "cn_must": [["一甲", "nikka"], ["桶强", "小方瓶", "barrel"]],
-    "cn_exclude": ["余市", "宫城峡", "咖啡"],
+    "cn_fallback_queries": [
+      "一甲 小方瓶",
+      "Nikka From The Barrel"
+    ],
+    "cn_must": [
+      [
+        "一甲",
+        "nikka"
+      ],
+      [
+        "桶强",
+        "小方瓶",
+        "barrel"
+      ]
+    ],
+    "cn_exclude": [
+      "余市",
+      "宫城峡",
+      "咖啡"
+    ],
     "cn_ref_cny": 465,
-    "cn_ref_range_cny": [420, 510],
+    "cn_ref_range_cny": [
+      420,
+      510
+    ],
     "category": "Japanese",
     "age_years": null,
     "volume_ml": 500,
     "abv": 51.4,
-    "buzz_sources": ["xiaohongshu", "reddit-r/whiskey", "youtube", "zhihu"],
-    "buzz_notes": "51.4%桶强小方瓶神作；小红书和r/whisky常年霸榜；LCBO约$65/500ml与国内持平"
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/whiskey",
+      "youtube",
+      "zhihu"
+    ],
+    "buzz_notes": "51.4%ABV桶强小方瓶，融合余市、宫城峡麦芽与谷物原酒并在木桶二次熟成。浓郁焦糖、橙皮、肉桂香料与淡淡烟熏爆发力十足。 小红书与r/whisky常年霸榜的日威神作，公认“风味密度极高、几乎盲买不踩雷”。 方瓶短颈倒酒容易滴漏是全网经典吐槽点，且500ml容量较常规750ml喝起来很快见底。",
+    "tasting_notes": "51.4%ABV桶强小方瓶，融合余市、宫城峡麦芽与谷物原酒并在木桶二次熟成。浓郁焦糖、橙皮、肉桂香料与淡淡烟熏爆发力十足。",
+    "community_reviews": [
+      "小红书与r/whisky常年霸榜的日威神作，公认“风味密度极高、几乎盲买不踩雷”。",
+      "方瓶短颈倒酒容易滴漏是全网经典吐槽点，且500ml容量较常规750ml喝起来很快见底。"
+    ],
+    "tier": "core"
+  },
+  {
+    "sku": "38971",
+    "brand": "Glenmorangie",
+    "name": "The Original 10 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "格兰杰10年经典单一麦芽威士忌",
+    "cn_query": "格兰杰 10年",
+    "cn_must": [
+      [
+        "格兰杰",
+        "glenmorangie"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "14年",
+      "18年",
+      "稀印",
+      "雪莉",
+      "波特"
+    ],
+    "category": "Single Malt",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "苏格兰最高天鹅颈蒸馏器出品，全程美国白橡木波本桶熟成10年，40%ABV。充满鲜明柑橘、蜜桃、香草奶油与白花清香，酒体清亮轻盈。",
+    "community_reviews": [
+      "小红书与入门榜单常青树，果香干净明亮，非常适合怕泥煤、怕辛辣的新手。",
+      "老饕普遍觉得40%酒体略偏轻薄，若想喝更厚实的格兰杰建议直上14年波特桶。"
+    ],
+    "buzz_notes": "苏格兰最高天鹅颈蒸馏器出品，全程美国白橡木波本桶熟成10年，40%ABV。充满鲜明柑橘、蜜桃、香草奶油与白花清香，酒体清亮轻盈。 小红书与入门榜单常青树，果香干净明亮，非常适合怕泥煤、怕辛辣的新手。 老饕普遍觉得40%酒体略偏轻薄，若想喝更厚实的格兰杰建议直上14年波特桶。"
+  },
+  {
+    "sku": "14569",
+    "brand": "Glenmorangie",
+    "name": "The Quinta Ruban 14 Year Old Port Cask Finish Single Malt",
+    "name_cn": "格兰杰14年波特桶单一麦芽威士忌",
+    "cn_query": "格兰杰 14年 波特桶",
+    "cn_fallback_queries": [
+      "格兰杰 波特桶",
+      "格兰杰 14年"
+    ],
+    "cn_must": [
+      [
+        "格兰杰",
+        "glenmorangie"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "12年",
+      "18年",
+      "雪莉"
+    ],
+    "category": "Single Malt",
+    "age_years": 14,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "波本桶熟成10年后转入葡萄牙红宝石波特桶过桶4年，46%ABV非冷凝过滤。呈现黑巧克力、薄荷、黑莓果酱与烤核桃的丝绒甜润风味。",
+    "community_reviews": [
+      "r/Scotch公认格兰杰核心线最能打的一款，46%酒精度与波特桶甜感平衡极佳。",
+      "薄荷黑巧尾韵极具辨识度，但偏好干爽雪莉风格的人可能会觉得甜度偏高。"
+    ],
+    "buzz_notes": "波本桶熟成10年后转入葡萄牙红宝石波特桶过桶4年，46%ABV非冷凝过滤。呈现黑巧克力、薄荷、黑莓果酱与烤核桃的丝绒甜润风味。 r/Scotch公认格兰杰核心线最能打的一款，46%酒精度与波特桶甜感平衡极佳。 薄荷黑巧尾韵极具辨识度，但偏好干爽雪莉风格的人可能会觉得甜度偏高。"
+  },
+  {
+    "sku": "248997",
+    "brand": "Laphroaig",
+    "name": "10 Year Old Islay Single Malt Scotch Whisky",
+    "name_cn": "拉弗格10年艾雷岛单一麦芽威士忌",
+    "cn_query": "拉弗格 10年",
+    "cn_must": [
+      [
+        "拉弗格",
+        "拉佛格",
+        "laphroaig"
+      ]
+    ],
+    "cn_exclude": [
+      "雪莉",
+      "四分之一",
+      "桶强",
+      "16年",
+      "精选",
+      "select"
+    ],
+    "category": "Single Malt",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "xiaohongshu",
+      "bilibili"
+    ],
+    "tasting_notes": "艾雷岛重泥煤教科书级代表，波本桶熟成10年，北美版为43%ABV。标志性的消毒水、海藻咸鲜、篝火烟熏与底层香草麦芽甜感交织。",
+    "community_reviews": [
+      "重泥煤玩家的信仰之作，且北美版43%酒精度比国内常见40%版本更有力道。",
+      "药水碘酒气息极其鲜明，两极分化严重，首次尝试建议先小杯纯饮或加几滴水。"
+    ],
+    "buzz_notes": "艾雷岛重泥煤教科书级代表，波本桶熟成10年，北美版为43%ABV。标志性的消毒水、海藻咸鲜、篝火烟熏与底层香草麦芽甜感交织。 重泥煤玩家的信仰之作，且北美版43%酒精度比国内常见40%版本更有力道。 药水碘酒气息极其鲜明，两极分化严重，首次尝试建议先小杯纯饮或加几滴水。"
+  },
+  {
+    "sku": "18828",
+    "brand": "Ardbeg",
+    "name": "Wee Beastie 5 Year Old Islay Single Malt Scotch Whisky",
+    "name_cn": "阿贝5年小野兽单一麦芽威士忌",
+    "cn_query": "阿贝 小野兽",
+    "cn_fallback_queries": [
+      "阿贝 5年",
+      "雅柏 小野兽"
+    ],
+    "cn_must": [
+      [
+        "阿贝",
+        "雅柏",
+        "ardbeg"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "漩涡",
+      "乌干达"
+    ],
+    "category": "Single Malt",
+    "age_years": 5,
+    "volume_ml": 750,
+    "abv": 47.4,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "波本桶与Oloroso雪莉桶熟成5年，47.4%ABV非冷凝过滤。年轻奔放的黑胡椒、焦油烟熏、松脂与烟熏培根气息扑面而来。",
+    "community_reviews": [
+      "泥煤爱好者眼中的硬核口粮，年轻酒龄反而保留了最凶猛直接的烟熏爆发力。",
+      "酒精刺激感比阿贝10年略明显，加冰或兑苏打水做烟熏Highball表现惊艳。"
+    ],
+    "buzz_notes": "波本桶与Oloroso雪莉桶熟成5年，47.4%ABV非冷凝过滤。年轻奔放的黑胡椒、焦油烟熏、松脂与烟熏培根气息扑面而来。 泥煤爱好者眼中的硬核口粮，年轻酒龄反而保留了最凶猛直接的烟熏爆发力。 酒精刺激感比阿贝10年略明显，加冰或兑苏打水做烟熏Highball表现惊艳。"
+  },
+  {
+    "sku": "400069",
+    "brand": "Craigellachie",
+    "name": "13 Year Old Speyside Single Malt Scotch Whisky",
+    "name_cn": "克莱嘉赫13年单一麦芽威士忌",
+    "cn_query": "克莱嘉赫 13年",
+    "cn_must": [
+      [
+        "克莱嘉赫",
+        "craigellachie"
+      ]
+    ],
+    "cn_exclude": [
+      "17年",
+      "23年"
+    ],
+    "category": "Single Malt",
+    "age_years": 13,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "斯佩塞少见的传统虫桶冷凝工艺，46%ABV非冷凝过滤。酒体油润厚重，带有烤菠萝、苹果派、火柴头微硫与炙烤橡木的独特肉质感。",
+    "community_reviews": [
+      "资深酒友口中的“斯佩塞坏小子”，46%无冷凝配虫桶工艺在同龄酒里个性极强。",
+      "自带轻微硫味和辛辣肉感，不如传统斯佩塞甜美顺滑，但进阶玩家越喝越上头。"
+    ],
+    "buzz_notes": "斯佩塞少见的传统虫桶冷凝工艺，46%ABV非冷凝过滤。酒体油润厚重，带有烤菠萝、苹果派、火柴头微硫与炙烤橡木的独特肉质感。 资深酒友口中的“斯佩塞坏小子”，46%无冷凝配虫桶工艺在同龄酒里个性极强。 自带轻微硫味和辛辣肉感，不如传统斯佩塞甜美顺滑，但进阶玩家越喝越上头。"
+  },
+  {
+    "sku": "36297",
+    "brand": "Kilchoman",
+    "name": "Machir Bay Islay Single Malt Scotch Whisky",
+    "name_cn": "齐侯门玛吉湾艾雷岛单一麦芽威士忌",
+    "cn_query": "齐侯门 玛吉湾",
+    "cn_fallback_queries": [
+      "齐侯门 马齐尔湾",
+      "齐侯门"
+    ],
+    "cn_must": [
+      [
+        "齐侯门",
+        "kilchoman"
+      ]
+    ],
+    "cn_exclude": [
+      "塞纳",
+      "sanaig",
+      "洛克",
+      "格鲁纳特",
+      "库尔角"
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "艾雷岛独立农场酒厂代表作，约90%初填波本桶与10% Oloroso雪莉桶勾调，46%ABV不加焦糖色。融合明亮柑橘、香草奶油与干净海风泥煤烟熏。",
+    "community_reviews": [
+      "r/Scotch与国内发烧友一致称赞的独立酒厂标杆，工艺诚意拉满且风味极具活力。",
+      "虽然无年份标识，但风味融合度极高，比传统艾雷老厂少了几分药水味、多了热带果甜。"
+    ],
+    "buzz_notes": "艾雷岛独立农场酒厂代表作，约90%初填波本桶与10% Oloroso雪莉桶勾调，46%ABV不加焦糖色。融合明亮柑橘、香草奶油与干净海风泥煤烟熏。 r/Scotch与国内发烧友一致称赞的独立酒厂标杆，工艺诚意拉满且风味极具活力。 虽然无年份标识，但风味融合度极高，比传统艾雷老厂少了几分药水味、多了热带果甜。"
+  },
+  {
+    "sku": "352104",
+    "brand": "Aberlour",
+    "name": "12 Year Old Double Cask Matured Single Malt Scotch Whisky",
+    "name_cn": "亚伯乐12年双桶单一麦芽威士忌",
+    "cn_query": "亚伯乐 12年",
+    "cn_must": [
+      [
+        "亚伯乐",
+        "aberlour"
+      ]
+    ],
+    "cn_exclude": [
+      "14年",
+      "16年",
+      "18年",
+      "首桶",
+      "原酒"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "传统美国橡木桶与Oloroso雪莉桶双桶熟成12年，40%ABV。入口呈现红苹果、太妃糖、肉桂姜饼与柔润雪莉果干甜香。",
+    "community_reviews": [
+      "斯佩塞经典雪莉入门款，果脯甜感自然顺口，聚会拿出来几乎零差评。",
+      "40%ABV偏温和易饮，想要更浓郁雪莉炸弹体验的酒友通常会直接升级A'Bunadh。"
+    ],
+    "buzz_notes": "传统美国橡木桶与Oloroso雪莉桶双桶熟成12年，40%ABV。入口呈现红苹果、太妃糖、肉桂姜饼与柔润雪莉果干甜香。 斯佩塞经典雪莉入门款，果脯甜感自然顺口，聚会拿出来几乎零差评。 40%ABV偏温和易饮，想要更浓郁雪莉炸弹体验的酒友通常会直接升级A'Bunadh。"
+  },
+  {
+    "sku": "409490",
+    "brand": "Singleton",
+    "name": "The Singleton of Dufftown 12 Year Old Single Malt Scotch Whisky",
+    "name_cn": "苏格登12年单一麦芽威士忌",
+    "cn_query": "苏格登 12年",
+    "cn_must": [
+      [
+        "苏格登",
+        "singleton"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "雪莉",
+      "大师",
+      "珍藏",
+      "SR",
+      "克里尼利基"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "bilibili"
+    ],
+    "tasting_notes": "斯佩塞达夫镇慢速发酵与铜壶蒸馏，欧美双桶熟成12年，40%ABV。风味以烤榛子、焦糖苹果、黑醋栗与顺滑红糖甜香为主。",
+    "community_reviews": [
+      "国内佐餐和新手入门超高人气款，口感圆润不呛喉，配中餐烤肉非常搭。",
+      "北美售卖的Dufftown版偏坚果果香，与国内常见的Glen Ord版风格略有差异但同样易饮。"
+    ],
+    "buzz_notes": "斯佩塞达夫镇慢速发酵与铜壶蒸馏，欧美双桶熟成12年，40%ABV。风味以烤榛子、焦糖苹果、黑醋栗与顺滑红糖甜香为主。 国内佐餐和新手入门超高人气款，口感圆润不呛喉，配中餐烤肉非常搭。 北美售卖的Dufftown版偏坚果果香，与国内常见的Glen Ord版风格略有差异但同样易饮。"
+  },
+  {
+    "sku": "107359",
+    "brand": "Auchentoshan",
+    "name": "12 Year Old Lowland Single Malt Scotch Whisky",
+    "name_cn": "欧肯特轩12年低地单一麦芽威士忌",
+    "cn_query": "欧肯特轩 12年",
+    "cn_fallback_queries": [
+      "欧肯 12年"
+    ],
+    "cn_must": [
+      [
+        "欧肯特轩",
+        "欧肯",
+        "auchentoshan"
+      ]
+    ],
+    "cn_exclude": [
+      "三桶",
+      "18年",
+      "美橡"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "zhihu"
+    ],
+    "tasting_notes": "坚持全线三次蒸馏的低地产区代表，波本桶与雪莉桶熟成12年，40%ABV。酒体格外轻柔纯净，散发焦糖布丁、柑橘皮、杏仁与青草清香。",
+    "community_reviews": [
+      "少见的低地三次蒸馏风格，口感极其柔滑细腻，常被推荐给刚接触单一麦芽的朋友。",
+      "风味走清新雅致路线，重口味或雪莉重桶党可能会觉得层次偏轻。"
+    ],
+    "buzz_notes": "坚持全线三次蒸馏的低地产区代表，波本桶与雪莉桶熟成12年，40%ABV。酒体格外轻柔纯净，散发焦糖布丁、柑橘皮、杏仁与青草清香。 少见的低地三次蒸馏风格，口感极其柔滑细腻，常被推荐给刚接触单一麦芽的朋友。 风味走清新雅致路线，重口味或雪莉重桶党可能会觉得层次偏轻。"
+  },
+  {
+    "sku": "544148",
+    "brand": "Glen Scotia",
+    "name": "Double Cask Campbeltown Single Malt Scotch Whisky",
+    "name_cn": "格兰帝双桶坎贝尔镇单一麦芽威士忌",
+    "cn_query": "格兰帝 双桶",
+    "cn_must": [
+      [
+        "格兰帝",
+        "glen scotia"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "维多利亚",
+      "10年"
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "坎贝尔镇核心代表，初填波本桶熟成后转入PX雪莉桶收尾，46%ABV非冷凝过滤。兼具海风咸鲜、太妃糖、焦糖苹果与淡淡辛香料油润感。",
+    "community_reviews": [
+      "想体验坎贝尔镇风味又抢不到云顶时的最佳入门选择，46%酒体扎实饱满。",
+      "PX雪莉收尾甜润讨喜，略带海盐矿物质感，是很多酒友的宝藏平价口粮。"
+    ],
+    "buzz_notes": "坎贝尔镇核心代表，初填波本桶熟成后转入PX雪莉桶收尾，46%ABV非冷凝过滤。兼具海风咸鲜、太妃糖、焦糖苹果与淡淡辛香料油润感。 想体验坎贝尔镇风味又抢不到云顶时的最佳入门选择，46%酒体扎实饱满。 PX雪莉收尾甜润讨喜，略带海盐矿物质感，是很多酒友的宝藏平价口粮。"
+  },
+  {
+    "sku": "441048",
+    "brand": "Aberfeldy",
+    "name": "16 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "艾柏迪16年高地单一麦芽威士忌",
+    "cn_query": "艾柏迪 16年",
+    "cn_must": [
+      [
+        "艾柏迪",
+        "aberfeldy"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 16,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "高地黄金蜂蜜风格代表，波本桶熟成后再经Oloroso雪莉桶过桶收尾，40%ABV。满口浓郁石楠花蜜、柑橘果酱、丁香与丝滑黑巧克力甜香。",
+    "community_reviews": [
+      "高年份里非常少见的柔和甜美派，蜂蜜雪莉调性比12年丰富醇厚得多，送礼体面。",
+      "40%ABV装瓶导致尾韵爆发力偏温和，但胜在极度顺口、几乎毫无杂味。"
+    ],
+    "buzz_notes": "高地黄金蜂蜜风格代表，波本桶熟成后再经Oloroso雪莉桶过桶收尾，40%ABV。满口浓郁石楠花蜜、柑橘果酱、丁香与丝滑黑巧克力甜香。 高年份里非常少见的柔和甜美派，蜂蜜雪莉调性比12年丰富醇厚得多，送礼体面。 40%ABV装瓶导致尾韵爆发力偏温和，但胜在极度顺口、几乎毫无杂味。"
+  },
+  {
+    "sku": "603050",
+    "brand": "Glenlivet",
+    "name": "15 Year Old French Oak Reserve Single Malt Scotch Whisky",
+    "name_cn": "格兰威特15年法国橡木桶单一麦芽威士忌",
+    "cn_query": "格兰威特 15年",
+    "cn_must": [
+      [
+        "格兰威特",
+        "glenlivet"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "14年",
+      "18年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 15,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "部分酒液在法国利穆赞橡木新桶中熟成15年，40%ABV。在标志性花果清甜上叠加了奶油坚果、肉桂辛香与丝滑木质单宁感。",
+    "community_reviews": [
+      "比12年质感提升非常明显，法国橡木桶带来的奶油香料调让酒体更有结构感。",
+      "整体依旧走优雅易饮路线，适合喜欢干邑橡木辛香但又偏爱苏威果甜的饮家。"
+    ],
+    "buzz_notes": "部分酒液在法国利穆赞橡木新桶中熟成15年，40%ABV。在标志性花果清甜上叠加了奶油坚果、肉桂辛香与丝滑木质单宁感。 比12年质感提升非常明显，法国橡木桶带来的奶油香料调让酒体更有结构感。 整体依旧走优雅易饮路线，适合喜欢干邑橡木辛香但又偏爱苏威果甜的饮家。"
+  },
+  {
+    "sku": "243824",
+    "brand": "Oban",
+    "name": "14 Year Old West Highland Single Malt Scotch Whisky",
+    "name_cn": "欧本14年西高地单一麦芽威士忌",
+    "cn_query": "欧本 14年",
+    "cn_must": [
+      [
+        "欧本",
+        "oban"
+      ]
+    ],
+    "cn_exclude": [
+      "小湾",
+      "distillers"
+    ],
+    "category": "Single Malt",
+    "age_years": 14,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "苏格兰西高地海滨小厂经典六大麦芽之一，43%ABV。巧妙平衡了高地橘皮蜂蜜甜香与海岛微咸海风、一丝轻柔泥煤烟熏。",
+    "community_reviews": [
+      "酒评界公认的“平衡大师”，海盐、果香与轻烟熏三者拿捏得恰到好处。",
+      "风格内敛耐喝，但近年售价一路走高，不少酒友吐槽溢价略显偏贵。"
+    ],
+    "buzz_notes": "苏格兰西高地海滨小厂经典六大麦芽之一，43%ABV。巧妙平衡了高地橘皮蜂蜜甜香与海岛微咸海风、一丝轻柔泥煤烟熏。 酒评界公认的“平衡大师”，海盐、果香与轻烟熏三者拿捏得恰到好处。 风格内敛耐喝，但近年售价一路走高，不少酒友吐槽溢价略显偏贵。"
+  },
+  {
+    "sku": "238097",
+    "brand": "Dalwhinnie",
+    "name": "15 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "达尔维尼15年高地单一麦芽威士忌",
+    "cn_query": "达尔维尼 15年",
+    "cn_must": [
+      [
+        "达尔维尼",
+        "dalwhinnie"
+      ]
+    ],
+    "cn_exclude": [
+      "冬日"
+    ],
+    "category": "Single Malt",
+    "age_years": 15,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "xiaohongshu",
+      "youtube"
+    ],
+    "tasting_notes": "高海拔酒厂采用虫桶冷凝熟成15年，43%ABV。以纯净石楠花蜜、青梨、香草与极其微妙的干草微烟尾韵闻名，温润绵长。",
+    "community_reviews": [
+      "高地“温柔蜂蜜派”天花板之一，43%酒精度比常见40%入门款更有质感。",
+      "极度顺滑讨喜，非常适合冬夜纯饮或推荐给不爱重泥煤的新朋友。"
+    ],
+    "buzz_notes": "高海拔酒厂采用虫桶冷凝熟成15年，43%ABV。以纯净石楠花蜜、青梨、香草与极其微妙的干草微烟尾韵闻名，温润绵长。 高地“温柔蜂蜜派”天花板之一，43%酒精度比常见40%入门款更有质感。 极度顺滑讨喜，非常适合冬夜纯饮或推荐给不爱重泥煤的新朋友。"
+  },
+  {
+    "sku": "38927",
+    "brand": "Jura",
+    "name": "12 Year Old Isle of Jura Single Malt Scotch Whisky",
+    "name_cn": "吉拉12年岛屿单一麦芽威士忌",
+    "cn_query": "吉拉 12年",
+    "cn_must": [
+      [
+        "吉拉",
+        "jura"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "18年",
+      "七桶",
+      "旅行"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "youtube"
+    ],
+    "tasting_notes": "美国白橡木波本桶熟成后转入Oloroso雪莉桶收尾，40%ABV。融合黑巧克力、烤咖啡豆、热带水果与一丝岛屿微咸轻烟气息。",
+    "community_reviews": [
+      "国内热度很高的高颜值岛屿入门酒，雪莉甜感与极轻烟熏平衡得很好喝。",
+      "在硬核老饕圈口碑偏两极，40%酒体较轻，更偏向轻松日常佐餐饮用。"
+    ],
+    "buzz_notes": "美国白橡木波本桶熟成后转入Oloroso雪莉桶收尾，40%ABV。融合黑巧克力、烤咖啡豆、热带水果与一丝岛屿微咸轻烟气息。 国内热度很高的高颜值岛屿入门酒，雪莉甜感与极轻烟熏平衡得很好喝。 在硬核老饕圈口碑偏两极，40%酒体较轻，更偏向轻松日常佐餐饮用。"
+  },
+  {
+    "sku": "27819",
+    "brand": "Glenfiddich",
+    "name": "18 Year Old Single Malt Scotch Whisky",
+    "name_cn": "格兰菲迪18年单一麦芽威士忌",
+    "cn_query": "格兰菲迪 18年",
+    "cn_must": [
+      [
+        "格兰菲迪",
+        "glenfiddich"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "西班牙Oloroso雪莉桶与美国橡木桶小批次融合熟成18年，40%ABV。呈现烤苹果、肉桂、蜜饯干果与深沉温润的老橡木余韵。",
+    "community_reviews": [
+      "送礼与自饮两相宜的经典18年标杆，橡木陈年感比15年沉稳精致许多。",
+      "虽是40%装瓶，但18年酒龄带来的圆润度和烤苹果香气依然很有记忆点。"
+    ],
+    "buzz_notes": "西班牙Oloroso雪莉桶与美国橡木桶小批次融合熟成18年，40%ABV。呈现烤苹果、肉桂、蜜饯干果与深沉温润的老橡木余韵。 送礼与自饮两相宜的经典18年标杆，橡木陈年感比15年沉稳精致许多。 虽是40%装瓶，但18年酒龄带来的圆润度和烤苹果香气依然很有记忆点。"
+  },
+  {
+    "sku": "220756",
+    "brand": "Amrut",
+    "name": "Fusion Indian Single Malt Whisky",
+    "name_cn": "阿穆特融合印度单一麦芽威士忌",
+    "cn_query": "阿穆特 融合",
+    "cn_fallback_queries": [
+      "amrut fusion"
+    ],
+    "cn_must": [
+      [
+        "阿穆特",
+        "amrut"
+      ]
+    ],
+    "cn_exclude": [
+      "泥煤"
+    ],
+    "cn_ref_cny": 420,
+    "cn_ref_range_cny": [
+      380,
+      480
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 50.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/worldwhisky",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "印度班加罗尔高温熟成，将75%印度无泥煤大麦与25%苏格兰泥煤大麦原液融合，50%ABV非冷凝过滤。热带熟果、黑巧、辛香料与干爽烟熏交织。",
+    "community_reviews": [
+      "打破“世界威士忌不如苏威”偏见的传奇之作，曾获《威士忌圣经》年度前三。",
+      "50%高酒精度带来极强爆发力和厚重脂感，建议加几滴水打开丰富的热带水果香。"
+    ],
+    "buzz_notes": "印度班加罗尔高温熟成，将75%印度无泥煤大麦与25%苏格兰泥煤大麦原液融合，50%ABV非冷凝过滤。热带熟果、黑巧、辛香料与干爽烟熏交织。 打破“世界威士忌不如苏威”偏见的传奇之作，曾获《威士忌圣经》年度前三。 50%高酒精度带来极强爆发力和厚重脂感，建议加几滴水打开丰富的热带水果香。"
+  },
+  {
+    "sku": "32122",
+    "brand": "Kavalan",
+    "name": "Solist Oloroso Sherry Cask Single Malt Whisky",
+    "name_cn": "噶玛兰经典独奏雪莉桶原酒威士忌",
+    "cn_query": "噶玛兰 独奏 雪莉",
+    "cn_fallback_queries": [
+      "噶玛兰 雪莉桶 原酒"
+    ],
+    "cn_must": [
+      [
+        "噶玛兰",
+        "kavalan"
+      ]
+    ],
+    "cn_exclude": [
+      "波特",
+      "波本",
+      "珍选",
+      "山川首席"
+    ],
+    "cn_ref_cny": 950,
+    "cn_ref_range_cny": [
+      850,
+      1100
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 59.4,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/worldwhisky",
+      "youtube"
+    ],
+    "tasting_notes": "台湾宜兰亚热带加速熟成，西班牙顶级Oloroso雪莉单桶原酒直装，近60%高酒精度。深红酒色中爆发浓郁葡萄干、无花果、浓缩咖啡与坚果黑巧香气。",
+    "community_reviews": [
+      "国内外雪莉桶发烧友公认的殿堂级“雪莉核弹”，单桶原酒浓度极高、层次炸裂。",
+      "酒精度接近60%，纯饮需要充足醒酒时间或适量加水，否则辛辣感较强。"
+    ],
+    "buzz_notes": "台湾宜兰亚热带加速熟成，西班牙顶级Oloroso雪莉单桶原酒直装，近60%高酒精度。深红酒色中爆发浓郁葡萄干、无花果、浓缩咖啡与坚果黑巧香气。 国内外雪莉桶发烧友公认的殿堂级“雪莉核弹”，单桶原酒浓度极高、层次炸裂。 酒精度接近60%，纯饮需要充足醒酒时间或适量加水，否则辛辣感较强。"
+  },
+  {
+    "sku": "7880",
+    "brand": "Johnnie Walker",
+    "name": "Black Label 12 Year Old Blended Scotch Whisky",
+    "name_cn": "尊尼获加黑方12年调和威士忌",
+    "cn_query": "尊尼获加 黑方",
+    "cn_must": [
+      [
+        "尊尼获加",
+        "黑方",
+        "johnnie walker"
+      ]
+    ],
+    "cn_exclude": [
+      "双黑",
+      "红方",
+      "绿方",
+      "蓝方",
+      "金方",
+      "1L",
+      "1000ml"
+    ],
+    "category": "Blended",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "由40余种12年以上苏格兰麦芽与谷物威士忌调和而成，40%ABV。经典香草、太妃糖、果干甜香叠加标志性柔和烟熏尾韵。",
+    "community_reviews": [
+      "全球调和威士忌的黄金基准，风味极其稳定，加冰或做Highball几乎百搭。",
+      "纯饮在谷物酒收尾处略带轻微酒精感，但作为日常口粮和聚会常备完全合格。"
+    ],
+    "buzz_notes": "由40余种12年以上苏格兰麦芽与谷物威士忌调和而成，40%ABV。经典香草、太妃糖、果干甜香叠加标志性柔和烟熏尾韵。 全球调和威士忌的黄金基准，风味极其稳定，加冰或做Highball几乎百搭。 纯饮在谷物酒收尾处略带轻微酒精感，但作为日常口粮和聚会常备完全合格。"
+  },
+  {
+    "sku": "7617",
+    "brand": "Chivas Regal",
+    "name": "12 Year Old Blended Scotch Whisky",
+    "name_cn": "芝华士12年调和苏格兰威士忌",
+    "cn_query": "芝华士 12年",
+    "cn_must": [
+      [
+        "芝华士",
+        "chivas"
+      ]
+    ],
+    "cn_exclude": [
+      "13年",
+      "15年",
+      "18年",
+      "25年",
+      "水楢",
+      "1L",
+      "1000ml"
+    ],
+    "category": "Blended",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "bilibili"
+    ],
+    "tasting_notes": "以斯佩塞斯特拉塞拉麦芽为核心基酒调和12年以上原液，40%ABV。柔和顺滑，主打蜂蜜、熟苹果、香草与淡榛子奶油甜香，无明显烟熏。",
+    "community_reviews": [
+      "国内知名度最高的入门调和苏威之一，口感甜润顺口，非常适合做绿茶/苏打调饮。",
+      "纯饮层次相对简单，更偏向轻松畅饮和多人聚会场景。"
+    ],
+    "buzz_notes": "以斯佩塞斯特拉塞拉麦芽为核心基酒调和12年以上原液，40%ABV。柔和顺滑，主打蜂蜜、熟苹果、香草与淡榛子奶油甜香，无明显烟熏。 国内知名度最高的入门调和苏威之一，口感甜润顺口，非常适合做绿茶/苏打调饮。 纯饮层次相对简单，更偏向轻松畅饮和多人聚会场景。"
+  },
+  {
+    "sku": "308155",
+    "brand": "Johnnie Walker",
+    "name": "Blue Label Blended Scotch Whisky",
+    "name_cn": "尊尼获加蓝方调和苏格兰威士忌",
+    "cn_query": "尊尼获加 蓝方",
+    "cn_must": [
+      [
+        "尊尼获加",
+        "蓝方",
+        "johnnie walker"
+      ]
+    ],
+    "cn_exclude": [
+      "黑方",
+      "绿方",
+      "金方",
+      "200ml",
+      "生肖"
+    ],
+    "category": "Blended",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "严选帝亚吉欧酒窖稀缺高年份原酒调和，40%ABV。丝绒般顺滑的酒体中交织榛子、黑巧、檀香、蜂蜜与极细腻的优雅烟熏长尾韵。",
+    "community_reviews": [
+      "商务宴请与高端送礼的顶级硬通货，辨识度和顺滑度几乎无人能及。",
+      "资深玩家普遍认为40%酒精度限制了风味张力，自饮性价比不如同价位高年份单麦。"
+    ],
+    "buzz_notes": "严选帝亚吉欧酒窖稀缺高年份原酒调和，40%ABV。丝绒般顺滑的酒体中交织榛子、黑巧、檀香、蜂蜜与极细腻的优雅烟熏长尾韵。 商务宴请与高端送礼的顶级硬通货，辨识度和顺滑度几乎无人能及。 资深玩家普遍认为40%酒精度限制了风味张力，自饮性价比不如同价位高年份单麦。"
+  },
+  {
+    "sku": "10157",
+    "brand": "Jameson",
+    "name": "Original Triple Distilled Irish Whiskey",
+    "name_cn": "尊美醇经典爱尔兰威士忌",
+    "cn_query": "尊美醇 爱尔兰",
+    "cn_must": [
+      [
+        "尊美醇",
+        "jameson"
+      ]
+    ],
+    "cn_exclude": [
+      "黑桶",
+      "IPA",
+      "世涛",
+      "1L",
+      "1000ml"
+    ],
+    "category": "Irish",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "reddit-r/whiskey"
+    ],
+    "tasting_notes": "爱尔兰三次蒸馏工艺代表作，波本桶与雪莉桶熟成，40%ABV。入口轻盈顺滑，散发青苹果、香草、淡花香与柔和坚果甜韵，零泥煤味。",
+    "community_reviews": [
+      "酒吧与家庭吧台必备万能口粮，兑姜汁汽水（Jameson & Ginger）清爽解腻。",
+      "风味偏向轻快顺饮，纯饮复杂度一般，但亲和力拉满。"
+    ],
+    "buzz_notes": "爱尔兰三次蒸馏工艺代表作，波本桶与雪莉桶熟成，40%ABV。入口轻盈顺滑，散发青苹果、香草、淡花香与柔和坚果甜韵，零泥煤味。 酒吧与家庭吧台必备万能口粮，兑姜汁汽水（Jameson & Ginger）清爽解腻。 风味偏向轻快顺饮，纯饮复杂度一般，但亲和力拉满。"
+  },
+  {
+    "sku": "131870",
+    "brand": "Bushmills",
+    "name": "10 Year Old Single Malt Irish Whiskey",
+    "name_cn": "布什米尔10年单一麦芽爱尔兰威士忌",
+    "cn_query": "布什米尔 10年",
+    "cn_must": [
+      [
+        "布什米尔",
+        "bushmills"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "16年",
+      "黑标"
+    ],
+    "category": "Irish",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "北爱尔兰最古老酒厂出品，100%发芽大麦三次蒸馏，波本桶与雪莉桶熟成10年，40%ABV。充满蜂蜜、香蕉奶油、香草与清爽牛奶巧克力风味。",
+    "community_reviews": [
+      "非常被低估的平价爱尔兰单一麦芽，果香纯净甜美、毫无杂味。",
+      "40%酒体偏轻盈柔和，适合午后或夏天加冰轻松饮用。"
+    ],
+    "buzz_notes": "北爱尔兰最古老酒厂出品，100%发芽大麦三次蒸馏，波本桶与雪莉桶熟成10年，40%ABV。充满蜂蜜、香蕉奶油、香草与清爽牛奶巧克力风味。 非常被低估的平价爱尔兰单一麦芽，果香纯净甜美、毫无杂味。 40%酒体偏轻盈柔和，适合午后或夏天加冰轻松饮用。"
+  },
+  {
+    "sku": "446807",
+    "brand": "Yellow Spot",
+    "name": "12 Year Old Single Pot Still Irish Whiskey",
+    "name_cn": "黄点12年单一壶式爱尔兰威士忌",
+    "cn_query": "黄点 12年",
+    "cn_fallback_queries": [
+      "黄点 威士忌"
+    ],
+    "cn_must": [
+      [
+        "黄点",
+        "yellow spot"
+      ]
+    ],
+    "cn_exclude": [
+      "绿点",
+      "红点",
+      "蓝点"
+    ],
+    "cn_ref_cny": 520,
+    "cn_ref_range_cny": [
+      460,
+      580
+    ],
+    "category": "Irish",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "米德尔顿酒厂经典单一壶式蒸馏，美国波本桶、西班牙雪莉桶与稀缺马拉加甜酒桶三桶熟成12年，46%ABV。爆发红苹果、蜜桃、焦糖布丁与丰盈壶式香料感。",
+    "community_reviews": [
+      "爱尔兰威士忌迷心中的梦幻逸品，马拉加酒桶赋予了极为迷人的浓郁热带果甜。",
+      "与知更鸟12年齐名，酒体比绿点更厚实圆润，但LCBO定价偏高、适合趁好价入手。"
+    ],
+    "buzz_notes": "米德尔顿酒厂经典单一壶式蒸馏，美国波本桶、西班牙雪莉桶与稀缺马拉加甜酒桶三桶熟成12年，46%ABV。爆发红苹果、蜜桃、焦糖布丁与丰盈壶式香料感。 爱尔兰威士忌迷心中的梦幻逸品，马拉加酒桶赋予了极为迷人的浓郁热带果甜。 与知更鸟12年齐名，酒体比绿点更厚实圆润，但LCBO定价偏高、适合趁好价入手。"
+  },
+  {
+    "sku": "644237",
+    "brand": "Teeling",
+    "name": "Small Batch Rum Cask Irish Whiskey",
+    "name_cn": "天顶小批次朗姆桶爱尔兰威士忌",
+    "cn_query": "天顶 小批次",
+    "cn_fallback_queries": [
+      "天顶 爱尔兰 威士忌"
+    ],
+    "cn_must": [
+      [
+        "天顶",
+        "teeling"
+      ]
+    ],
+    "cn_exclude": [
+      "单一麦芽",
+      "单一谷物"
+    ],
+    "cn_ref_cny": 185,
+    "cn_ref_range_cny": [
+      160,
+      215
+    ],
+    "category": "Irish",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "都柏林新派精酿酒厂出品，波本桶熟成后转入中美洲朗姆桶过桶收尾，46%ABV非冷凝过滤。呈现浓郁香草、香蕉太妃糖、朗姆焦糖与清爽木质辛香。",
+    "community_reviews": [
+      "46%非冷凝过滤的良心爱尔兰口粮，朗姆桶带来的热带甜香非常有辨识度。",
+      "比传统爱尔兰调和更有劲道，纯饮或做威士忌酸鸡尾酒都表现出色。"
+    ],
+    "buzz_notes": "都柏林新派精酿酒厂出品，波本桶熟成后转入中美洲朗姆桶过桶收尾，46%ABV非冷凝过滤。呈现浓郁香草、香蕉太妃糖、朗姆焦糖与清爽木质辛香。 46%非冷凝过滤的良心爱尔兰口粮，朗姆桶带来的热带甜香非常有辨识度。 比传统爱尔兰调和更有劲道，纯饮或做威士忌酸鸡尾酒都表现出色。"
+  },
+  {
+    "sku": "20975",
+    "brand": "Nikka",
+    "name": "Taketsuru Pure Malt Japanese Whisky",
+    "name_cn": "一甲竹鹤纯麦威士忌",
+    "cn_query": "竹鹤 纯麦",
+    "cn_fallback_queries": [
+      "一甲 竹鹤"
+    ],
+    "cn_must": [
+      [
+        "竹鹤",
+        "taketsuru"
+      ]
+    ],
+    "cn_exclude": [
+      "17年",
+      "21年",
+      "25年"
+    ],
+    "cn_ref_cny": 410,
+    "cn_ref_range_cny": [
+      360,
+      460
+    ],
+    "category": "Japanese",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/worldwhisky",
+      "youtube"
+    ],
+    "tasting_notes": "以“日本威士忌之父”竹鹤政孝命名，调和余市与宫城峡两座酒厂纯麦原液（含雪莉桶熟成），43%ABV。融汇成熟果园水果、黑巧坚果与余市带来的微烟平衡感。",
+    "community_reviews": [
+      "白标新版比老黑标加入了更高比例余市雪莉原酒，小红书口碑极佳、平衡度惊艳。",
+      "日威里少有的不靠溢价靠实力的纯麦口粮，纯饮、加冰、水割皆宜。"
+    ],
+    "buzz_notes": "以“日本威士忌之父”竹鹤政孝命名，调和余市与宫城峡两座酒厂纯麦原液（含雪莉桶熟成），43%ABV。融汇成熟果园水果、黑巧坚果与余市带来的微烟平衡感。 白标新版比老黑标加入了更高比例余市雪莉原酒，小红书口碑极佳、平衡度惊艳。 日威里少有的不靠溢价靠实力的纯麦口粮，纯饮、加冰、水割皆宜。"
+  },
+  {
+    "sku": "10227",
+    "brand": "Nikka",
+    "name": "Coffey Grain Japanese Whisky",
+    "name_cn": "一甲科菲谷物威士忌",
+    "cn_query": "一甲 科菲 谷物",
+    "cn_fallback_queries": [
+      "科菲 谷物",
+      "一甲 谷物"
+    ],
+    "cn_must": [
+      [
+        "一甲",
+        "科菲",
+        "coffey",
+        "nikka"
+      ]
+    ],
+    "cn_exclude": [
+      "麦芽",
+      "金酒",
+      "伏特加"
+    ],
+    "cn_ref_cny": 380,
+    "cn_ref_range_cny": [
+      340,
+      430
+    ],
+    "category": "Japanese",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 45.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/worldwhisky",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "采用罕见的老式科菲连续蒸馏器以玉米为主原料酿造，45%ABV。呈现极度迷人的焦糖爆米花、热带芒果、椰奶香草布丁与顺滑奶油质感。",
+    "community_reviews": [
+      "打破“谷物威士忌寡淡”印象的宝藏酒款，甜美丰润得像液体波本焦糖甜点。",
+      "爱吃甜口和波本风味的饮家一试倾心，不过对追求复杂木质单宁的老饕来说偏甜。"
+    ],
+    "buzz_notes": "采用罕见的老式科菲连续蒸馏器以玉米为主原料酿造，45%ABV。呈现极度迷人的焦糖爆米花、热带芒果、椰奶香草布丁与顺滑奶油质感。 打破“谷物威士忌寡淡”印象的宝藏酒款，甜美丰润得像液体波本焦糖甜点。 爱吃甜口和波本风味的饮家一试倾心，不过对追求复杂木质单宁的老饕来说偏甜。"
+  },
+  {
+    "sku": "465484",
+    "brand": "Suntory",
+    "name": "Toki Blended Japanese Whisky",
+    "name_cn": "三得利季调和日本威士忌",
+    "cn_query": "三得利 季 威士忌",
+    "cn_fallback_queries": [
+      "三得利 toki"
+    ],
+    "cn_must": [
+      [
+        "三得利",
+        "suntory",
+        "toki",
+        "季"
+      ]
+    ],
+    "cn_exclude": [
+      "角瓶",
+      "响",
+      "山崎",
+      "白州",
+      "碧",
+      "知多"
+    ],
+    "category": "Japanese",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/whiskey",
+      "youtube"
+    ],
+    "tasting_notes": "以白州单一麦芽与知多单一谷物为骨架，点缀山崎雪莉原液，43%ABV。入口清新爽脆，主打青苹果、罗勒草本、柚子柑橘与白胡椒微辛尾韵。",
+    "community_reviews": [
+      "三得利专为日式Highball设计的王牌基酒，加冰块和强气泡水爽口无比。",
+      "纯饮风味偏清瘦单薄，不建议拿来纯饮细品，专心做Highball最值。"
+    ],
+    "buzz_notes": "以白州单一麦芽与知多单一谷物为骨架，点缀山崎雪莉原液，43%ABV。入口清新爽脆，主打青苹果、罗勒草本、柚子柑橘与白胡椒微辛尾韵。 三得利专为日式Highball设计的王牌基酒，加冰块和强气泡水爽口无比。 纯饮风味偏清瘦单薄，不建议拿来纯饮细品，专心做Highball最值。"
+  },
+  {
+    "sku": "28587",
+    "brand": "Suntory",
+    "name": "World Whisky Ao",
+    "name_cn": "三得利碧Ao世界调和威士忌",
+    "cn_query": "三得利 碧",
+    "cn_fallback_queries": [
+      "三得利 ao"
+    ],
+    "cn_must": [
+      [
+        "三得利",
+        "碧",
+        "ao"
+      ]
+    ],
+    "cn_exclude": [
+      "角瓶",
+      "响",
+      "山崎",
+      "白州"
+    ],
+    "category": "Japanese",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "bilibili"
+    ],
+    "tasting_notes": "由三得利首席调酒师汇聚苏格兰、爱尔兰、美国、加拿大与日本五大产区自家酒厂原液调和，43%ABV。兼具波本香草、热带果香、淡淡烟熏与肉桂辛香。",
+    "community_reviews": [
+      "五角蓝瓶颜值出众，风味跨度大且融合顺滑，加冰球慢饮能喝出多层变化。",
+      "因为是世界调和而非纯日威，资深酒友对原价接受度一般，趁促销入手更香。"
+    ],
+    "buzz_notes": "由三得利首席调酒师汇聚苏格兰、爱尔兰、美国、加拿大与日本五大产区自家酒厂原液调和，43%ABV。兼具波本香草、热带果香、淡淡烟熏与肉桂辛香。 五角蓝瓶颜值出众，风味跨度大且融合顺滑，加冰球慢饮能喝出多层变化。 因为是世界调和而非纯日威，资深酒友对原价接受度一般，趁促销入手更香。"
+  },
+  {
+    "sku": "23140",
+    "brand": "Suntory",
+    "name": "Yamazaki 12 Year Old Single Malt Japanese Whisky",
+    "name_cn": "山崎12年单一麦芽日本威士忌",
+    "cn_query": "山崎 12年",
+    "cn_must": [
+      [
+        "山崎",
+        "yamazaki"
+      ]
+    ],
+    "cn_exclude": [
+      "18年",
+      "无年份",
+      "50ml"
+    ],
+    "category": "Japanese",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/worldwhisky",
+      "youtube"
+    ],
+    "tasting_notes": "日本最古老麦芽酒厂代表作，融合美国波本桶、西班牙雪莉桶与日本珍稀水楢桶熟成12年，43%ABV。呈现水蜜桃、蜜饯橘皮、椰子奶油与优雅檀香焚香尾韵。",
+    "community_reviews": [
+      "日威标杆中的标杆，水楢桶带来的东方檀香与果香平衡感极具辨识度，宴请送礼顶级面子。",
+      "全球涨价后性价比备受争议，但在LCBO能现货原价买到且防伪保真对收藏党很有吸引力。"
+    ],
+    "buzz_notes": "日本最古老麦芽酒厂代表作，融合美国波本桶、西班牙雪莉桶与日本珍稀水楢桶熟成12年，43%ABV。呈现水蜜桃、蜜饯橘皮、椰子奶油与优雅檀香焚香尾韵。 日威标杆中的标杆，水楢桶带来的东方檀香与果香平衡感极具辨识度，宴请送礼顶级面子。 全球涨价后性价比备受争议，但在LCBO能现货原价买到且防伪保真对收藏党很有吸引力。"
+  },
+  {
+    "sku": "41984",
+    "brand": "Suntory",
+    "name": "Hakushu 12 Year Old Single Malt Japanese Whisky",
+    "name_cn": "白州12年单一麦芽日本威士忌",
+    "cn_query": "白州 12年",
+    "cn_must": [
+      [
+        "白州",
+        "hakushu"
+      ]
+    ],
+    "cn_exclude": [
+      "18年",
+      "无年份",
+      "50ml"
+    ],
+    "category": "Japanese",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/worldwhisky",
+      "youtube"
+    ],
+    "tasting_notes": "日本南阿尔卑斯森林酒厂出品，熟成12年，43%ABV。独树一帜的青苹果、猕猴桃、薄荷嫩叶与清冽山林微泥煤烟熏气息，干净通透。",
+    "community_reviews": [
+      "小红书与酒圈公认的“森林系清冷天花板”，不少资深日威迷甚至偏爱它胜过山崎12。",
+      "风味极其优雅克制、配日料一绝，但同样受近年官方调价影响，适合作为心头好收藏。"
+    ],
+    "buzz_notes": "日本南阿尔卑斯森林酒厂出品，熟成12年，43%ABV。独树一帜的青苹果、猕猴桃、薄荷嫩叶与清冽山林微泥煤烟熏气息，干净通透。 小红书与酒圈公认的“森林系清冷天花板”，不少资深日威迷甚至偏爱它胜过山崎12。 风味极其优雅克制、配日料一绝，但同样受近年官方调价影响，适合作为心头好收藏。"
+  },
+  {
+    "sku": "382861",
+    "brand": "Lot No. 40",
+    "name": "Single Copper Pot Still Canadian Rye Whisky",
+    "name_cn": "40号地窖铜壶黑麦加拿大威士忌",
+    "cn_query": "40号 黑麦 威士忌",
+    "cn_fallback_queries": [
+      "lot 40 威士忌"
+    ],
+    "cn_must": [
+      [
+        "40",
+        "lot"
+      ]
+    ],
+    "cn_exclude": [
+      "dark oak"
+    ],
+    "cn_ref_cny": 260,
+    "cn_ref_range_cny": [
+      220,
+      300
+    ],
+    "category": "Canadian",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/canadawhisky",
+      "reddit-r/whiskey",
+      "youtube"
+    ],
+    "tasting_notes": "100%加拿大黑麦经传统铜壶蒸馏器小批次酿造，全新重烘烤美国橡木桶熟成，43%ABV。充满黑麦面包、丁香薄荷、橙皮与温润焦糖辛香。",
+    "community_reviews": [
+      "加拿大威士忌的门面担当，在安省本土极具主场优势，口碑常年霸榜r/canadawhisky。",
+      "既能纯饮感受纯净黑麦辛香，也是调制曼哈顿与古典鸡尾酒的绝佳高性价比基酒。"
+    ],
+    "buzz_notes": "100%加拿大黑麦经传统铜壶蒸馏器小批次酿造，全新重烘烤美国橡木桶熟成，43%ABV。充满黑麦面包、丁香薄荷、橙皮与温润焦糖辛香。 加拿大威士忌的门面担当，在安省本土极具主场优势，口碑常年霸榜r/canadawhisky。 既能纯饮感受纯净黑麦辛香，也是调制曼哈顿与古典鸡尾酒的绝佳高性价比基酒。"
+  },
+  {
+    "sku": "434092",
+    "brand": "Crown Royal",
+    "name": "Northern Harvest Rye Canadian Whisky",
+    "name_cn": "皇冠北方丰收黑麦加拿大威士忌",
+    "cn_query": "皇冠 北方丰收",
+    "cn_fallback_queries": [
+      "皇冠 黑麦 威士忌"
+    ],
+    "cn_must": [
+      [
+        "皇冠",
+        "crown royal"
+      ]
+    ],
+    "cn_exclude": [
+      "苹果",
+      "桃子",
+      "香草"
+    ],
+    "cn_ref_cny": 250,
+    "cn_ref_range_cny": [
+      210,
+      290
+    ],
+    "category": "Canadian",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 45.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "高达90%加拿大黑麦配方，45%ABV装瓶。入口兼具奶油香草甜感与黑胡椒、烘焙肉桂、焦糖橡木的鲜明黑麦辛香。",
+    "community_reviews": [
+      "曾获《威士忌圣经》2016年度全球最佳威士忌，风味扎实且远胜普通紫袋皇冠。",
+      "在安省本土非常亲民，45%酒精度做日常口粮或鸡尾酒基酒都很顺手。"
+    ],
+    "buzz_notes": "高达90%加拿大黑麦配方，45%ABV装瓶。入口兼具奶油香草甜感与黑胡椒、烘焙肉桂、焦糖橡木的鲜明黑麦辛香。 曾获《威士忌圣经》2016年度全球最佳威士忌，风味扎实且远胜普通紫袋皇冠。 在安省本土非常亲民，45%酒精度做日常口粮或鸡尾酒基酒都很顺手。"
+  },
+  {
+    "sku": "536946",
+    "brand": "J.P. Wiser's",
+    "name": "15 Year Old Canadian Whisky",
+    "name_cn": "威瑟斯15年加拿大威士忌",
+    "cn_query": "威瑟斯 15年",
+    "cn_fallback_queries": [
+      "jp wiser 15"
+    ],
+    "cn_must": [
+      [
+        "威瑟斯",
+        "wiser"
+      ]
+    ],
+    "cn_exclude": [
+      "18年",
+      "10年"
+    ],
+    "cn_ref_cny": 320,
+    "cn_ref_range_cny": [
+      280,
+      380
+    ],
+    "category": "Canadian",
+    "age_years": 15,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/canadawhisky",
+      "youtube"
+    ],
+    "tasting_notes": "加拿大老牌温莎酒厂出品，真实熟成满15年，40%ABV。温润饱满的枫糖太妃、烤橡木、熟苹果与柔和肉桂香料尾韵，极其顺滑。",
+    "community_reviews": [
+      "北美极少数能以入门价位买到的真实15年高年份威士忌，送礼自饮两相宜。",
+      "风格偏温和甜润、木质感柔和，非常适合带回国作为加拿大特色伴手礼。"
+    ],
+    "buzz_notes": "加拿大老牌温莎酒厂出品，真实熟成满15年，40%ABV。温润饱满的枫糖太妃、烤橡木、熟苹果与柔和肉桂香料尾韵，极其顺滑。 北美极少数能以入门价位买到的真实15年高年份威士忌，送礼自饮两相宜。 风格偏温和甜润、木质感柔和，非常适合带回国作为加拿大特色伴手礼。"
+  },
+  {
+    "sku": "30647",
+    "brand": "Arran",
+    "name": "Sherry Cask The Bodega Single Malt Scotch Whisky",
+    "name_cn": "爱伦雪莉桶原酒单一麦芽威士忌",
+    "cn_query": "爱伦 雪莉桶",
+    "cn_fallback_queries": [
+      "爱伦 桶强"
+    ],
+    "cn_must": [
+      [
+        "爱伦",
+        "arran"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "波本",
+      "波特",
+      "阿玛罗尼"
+    ],
+    "cn_ref_cny": 380,
+    "cn_ref_range_cny": [
+      330,
+      440
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 55.8,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "xiaohongshu",
+      "youtube"
+    ],
+    "tasting_notes": "爱伦岛独立酒厂出品，全程初填Oloroso雪莉大桶熟成，55.8%桶强直装且非冷凝过滤、不加焦糖色。满口黑无花果、黑巧、焦糖橙皮与浓郁烘焙坚果香。",
+    "community_reviews": [
+      "r/Scotch与国内酒友公认的雪莉桶强性价比神酒，常被拿来与亚伯乐A'Bunadh正面对决。",
+      "55.8%高酒精度爆发力极强，加几滴水后甜美果脯和黑巧香气会更充分绽放。"
+    ],
+    "buzz_notes": "爱伦岛独立酒厂出品，全程初填Oloroso雪莉大桶熟成，55.8%桶强直装且非冷凝过滤、不加焦糖色。满口黑无花果、黑巧、焦糖橙皮与浓郁烘焙坚果香。 r/Scotch与国内酒友公认的雪莉桶强性价比神酒，常被拿来与亚伯乐A'Bunadh正面对决。 55.8%高酒精度爆发力极强，加几滴水后甜美果脯和黑巧香气会更充分绽放。"
+  },
+  {
+    "sku": "315721",
+    "brand": "Ledaig",
+    "name": "10 Year Old Isle of Mull Single Malt Scotch Whisky",
+    "name_cn": "利达奇10年泥煤单一麦芽威士忌",
+    "cn_query": "利达奇 10年",
+    "cn_fallback_queries": [
+      "里达奇 10年"
+    ],
+    "cn_must": [
+      [
+        "利达奇",
+        "里达奇",
+        "ledaig"
+      ]
+    ],
+    "cn_exclude": [
+      "18年",
+      "里奥哈"
+    ],
+    "cn_ref_cny": 280,
+    "cn_ref_range_cny": [
+      240,
+      330
+    ],
+    "category": "Single Malt",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 46.3,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "马尔岛托本莫瑞酒厂重泥煤线代表作，46.3%ABV非冷凝过滤、自然酒色。充满海风咸鲜、篝火泥煤、白胡椒、烤麦芽与一丝野性烟熏培根气息。",
+    "community_reviews": [
+      "r/Scotch常年霸榜的“非艾雷岛泥煤之王”，工艺参数拉满，老饕口碑极高。",
+      "自带独特工业海风与微带脏感的泥煤个性，爱重口烟熏的玩家一喝难忘。"
+    ],
+    "buzz_notes": "马尔岛托本莫瑞酒厂重泥煤线代表作，46.3%ABV非冷凝过滤、自然酒色。充满海风咸鲜、篝火泥煤、白胡椒、烤麦芽与一丝野性烟熏培根气息。 r/Scotch常年霸榜的“非艾雷岛泥煤之王”，工艺参数拉满，老饕口碑极高。 自带独特工业海风与微带脏感的泥煤个性，爱重口烟熏的玩家一喝难忘。"
+  },
+  {
+    "sku": "21976",
+    "brand": "Benromach",
+    "name": "10 Year Old Speyside Single Malt Scotch Whisky",
+    "name_cn": "本诺曼克10年单一麦芽威士忌",
+    "cn_query": "本诺曼克 10年",
+    "cn_must": [
+      [
+        "本诺曼克",
+        "benromach"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "21年",
+      "桶强",
+      "有机"
+    ],
+    "cn_ref_cny": 270,
+    "cn_ref_range_cny": [
+      230,
+      320
+    ],
+    "category": "Single Malt",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "坚持复古手工酿造的斯佩塞小厂，100%初填波本桶与雪莉桶熟成，43%ABV。在莓果雪莉甜与麦芽焦糖间点缀了极迷人的轻柔老式斯佩塞烟熏。",
+    "community_reviews": [
+      "被称为“小云顶平替”的复古宝藏，既有雪莉果甜又有轻泥煤层次，完全不像普通10年入门酒。",
+      "43%ABV兼顾了顺滑与结构感，是资深酒友最爱囤的日常口粮之一。"
+    ],
+    "buzz_notes": "坚持复古手工酿造的斯佩塞小厂，100%初填波本桶与雪莉桶熟成，43%ABV。在莓果雪莉甜与麦芽焦糖间点缀了极迷人的轻柔老式斯佩塞烟熏。 被称为“小云顶平替”的复古宝藏，既有雪莉果甜又有轻泥煤层次，完全不像普通10年入门酒。 43%ABV兼顾了顺滑与结构感，是资深酒友最爱囤的日常口粮之一。"
+  },
+  {
+    "sku": "36720",
+    "brand": "Tamdhu",
+    "name": "12 Year Old Speyside Single Malt Scotch Whisky",
+    "name_cn": "坦杜12年雪莉桶单一麦芽威士忌",
+    "cn_query": "坦杜 12年",
+    "cn_must": [
+      [
+        "坦杜",
+        "tamdhu"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "18年",
+      "桶强"
+    ],
+    "cn_ref_cny": 320,
+    "cn_ref_range_cny": [
+      280,
+      380
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 700,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "全线坚持100%西班牙赫雷斯Oloroso雪莉桶全程熟成12年，43%ABV自然酒色。呈现浓郁葡萄干、肉桂香蕉面包、烤杏仁与丝绒般太妃糖甜润尾韵。",
+    "community_reviews": [
+      "小红书与酒评圈高频推荐的纯正全雪莉标杆，精致菱面瓶身送礼也很出片。",
+      "相比麦卡伦12雪莉风格更干净温润，甜而不腻，几乎零踩雷风险。"
+    ],
+    "buzz_notes": "全线坚持100%西班牙赫雷斯Oloroso雪莉桶全程熟成12年，43%ABV自然酒色。呈现浓郁葡萄干、肉桂香蕉面包、烤杏仁与丝绒般太妃糖甜润尾韵。 小红书与酒评圈高频推荐的纯正全雪莉标杆，精致菱面瓶身送礼也很出片。 相比麦卡伦12雪莉风格更干净温润，甜而不腻，几乎零踩雷风险。"
+  },
+  {
+    "sku": "220749",
+    "brand": "Glengoyne",
+    "name": "10 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "格兰哥尼10年单一麦芽威士忌",
+    "cn_query": "格兰哥尼 10年",
+    "cn_must": [
+      [
+        "格兰哥尼",
+        "glengoyne"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "18年",
+      "21年"
+    ],
+    "cn_ref_cny": 230,
+    "cn_ref_range_cny": [
+      195,
+      270
+    ],
+    "category": "Single Malt",
+    "age_years": 10,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "以苏格兰最慢速蒸馏与零泥煤风干大麦著称，高地与低地交界酒厂出品，43%ABV（北美版高于欧版40%）。主打青苹果、甜爆米花、淡榛子与纯净麦芽甜香。",
+    "community_reviews": [
+      "北美LCBO售卖的43%版本比国内常见40%版风味更饱满扎实。",
+      "完全无泥煤、果香清甜顺滑，是极佳的入门级高地纯饮口粮。"
+    ],
+    "buzz_notes": "以苏格兰最慢速蒸馏与零泥煤风干大麦著称，高地与低地交界酒厂出品，43%ABV（北美版高于欧版40%）。主打青苹果、甜爆米花、淡榛子与纯净麦芽甜香。 北美LCBO售卖的43%版本比国内常见40%版风味更饱满扎实。 完全无泥煤、果香清甜顺滑，是极佳的入门级高地纯饮口粮。"
+  },
+  {
+    "sku": "628339",
+    "brand": "Loch Lomond",
+    "name": "12 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "罗曼湖12年单一麦芽威士忌",
+    "cn_query": "罗曼湖 12年",
+    "cn_must": [
+      [
+        "罗曼湖",
+        "loch lomond"
+      ]
+    ],
+    "cn_exclude": [
+      "14年",
+      "18年",
+      "邑",
+      "泥煤"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "bilibili"
+    ],
+    "tasting_notes": "结合直颈与传统壶式两种蒸馏器原液，经波本桶、再填桶与重烤桶熟成12年，46%ABV非冷凝过滤。呈现熟桃子、梨子、香草与一丝极轻柔的尾韵微烟。",
+    "community_reviews": [
+      "国内与国外酒圈公认的“46%非冷凝性价比怪兽”，果香浓郁且酒体油润。",
+      "风味带有一丝独特微烟与工业麦芽感，比同价位40%入门单麦更有玩味空间。"
+    ],
+    "buzz_notes": "结合直颈与传统壶式两种蒸馏器原液，经波本桶、再填桶与重烤桶熟成12年，46%ABV非冷凝过滤。呈现熟桃子、梨子、香草与一丝极轻柔的尾韵微烟。 国内与国外酒圈公认的“46%非冷凝性价比怪兽”，果香浓郁且酒体油润。 风味带有一丝独特微烟与工业麦芽感，比同价位40%入门单麦更有玩味空间。"
+  },
+  {
+    "sku": "375568",
+    "brand": "Deanston",
+    "name": "Virgin Oak Highland Single Malt Scotch Whisky",
+    "name_cn": "汀思顿初橡单一麦芽威士忌",
+    "cn_query": "汀思顿 初橡",
+    "cn_fallback_queries": [
+      "汀思顿 威士忌"
+    ],
+    "cn_must": [
+      [
+        "汀思顿",
+        "deanston"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年"
+    ],
+    "cn_ref_cny": 185,
+    "cn_ref_range_cny": [
+      155,
+      220
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 46.3,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "高地百年棉纺厂改建酒厂出品，波本桶熟成后转入全新美国初橡木桶过桶，46.3%ABV非冷凝过滤、自然酒色。充满蜂蜜、柠檬皮、焦糖太妃与温暖肉豆蔻辛香。",
+    "community_reviews": [
+      "LCBO最便宜的46.3%非冷凝单麦之一，工艺诚意远超同价位大厂40%入门款。",
+      "新橡木桶带来的木质辛香略显年轻直接，但作为日常口粮和加冰畅饮极其划算。"
+    ],
+    "buzz_notes": "高地百年棉纺厂改建酒厂出品，波本桶熟成后转入全新美国初橡木桶过桶，46.3%ABV非冷凝过滤、自然酒色。充满蜂蜜、柠檬皮、焦糖太妃与温暖肉豆蔻辛香。 LCBO最便宜的46.3%非冷凝单麦之一，工艺诚意远超同价位大厂40%入门款。 新橡木桶带来的木质辛香略显年轻直接，但作为日常口粮和加冰畅饮极其划算。"
+  },
+  {
+    "sku": "720532",
+    "brand": "Auchentoshan",
+    "name": "Three Wood Lowland Single Malt Scotch Whisky",
+    "name_cn": "欧肯特轩三桶低地单一麦芽威士忌",
+    "cn_query": "欧肯特轩 三桶",
+    "cn_fallback_queries": [
+      "欧肯 三桶"
+    ],
+    "cn_must": [
+      [
+        "欧肯特轩",
+        "欧肯",
+        "auchentoshan"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年",
+      "美橡"
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "三次蒸馏原液依次历经波本桶、Oloroso雪莉桶与PX雪莉桶三重熟成，43%ABV。酒体丝滑甜润，散发黑加仑、红糖、烤榛子、肉桂与黑巧克力果酱甜香。",
+    "community_reviews": [
+      "国内小红书超高人气“甜妹杀手”，PX雪莉桶收尾让口感像液态焦糖黑巧一样顺滑。",
+      "相比12年醇厚度大幅跃升，几乎没有酒精辛辣感，非常适合餐后小酌。"
+    ],
+    "buzz_notes": "三次蒸馏原液依次历经波本桶、Oloroso雪莉桶与PX雪莉桶三重熟成，43%ABV。酒体丝滑甜润，散发黑加仑、红糖、烤榛子、肉桂与黑巧克力果酱甜香。 国内小红书超高人气“甜妹杀手”，PX雪莉桶收尾让口感像液态焦糖黑巧一样顺滑。 相比12年醇厚度大幅跃升，几乎没有酒精辛辣感，非常适合餐后小酌。"
+  },
+  {
+    "sku": "221200",
+    "brand": "Balvenie",
+    "name": "14 Year Old Caribbean Cask Single Malt Scotch Whisky",
+    "name_cn": "百富14年加勒比朗姆桶单一麦芽威士忌",
+    "cn_query": "百富 14年",
+    "cn_must": [
+      [
+        "百富",
+        "balvenie"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "16年",
+      "21年",
+      "泥煤"
+    ],
+    "category": "Single Malt",
+    "age_years": 14,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "传统橡木桶熟成14年后转入酒厂自制西印度群岛朗姆润桶过桶，43%ABV。在百富标志性蜂蜜麦芽基底上叠加浓郁太妃糖、芒果百香果与香草奶油甜香。",
+    "community_reviews": [
+      "百富核心线口碑最稳的进阶款之一，朗姆桶赋予的热带果甜圆润迷人、毫无违和感。",
+      "近年定价偏高，但凭借极高的完成度和辨识度，依旧是自饮与送礼的热门选择。"
+    ],
+    "buzz_notes": "传统橡木桶熟成14年后转入酒厂自制西印度群岛朗姆润桶过桶，43%ABV。在百富标志性蜂蜜麦芽基底上叠加浓郁太妃糖、芒果百香果与香草奶油甜香。 百富核心线口碑最稳的进阶款之一，朗姆桶赋予的热带果甜圆润迷人、毫无违和感。 近年定价偏高，但凭借极高的完成度和辨识度，依旧是自饮与送礼的热门选择。"
+  },
+  {
+    "sku": "534453",
+    "brand": "Dalmore",
+    "name": "Cigar Malt Reserve Highland Single Malt Scotch Whisky",
+    "name_cn": "大摩雪茄三桶单一麦芽威士忌",
+    "cn_query": "大摩 雪茄",
+    "cn_must": [
+      [
+        "大摩",
+        "dalmore"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "18年"
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 44.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "美国白橡木波本桶、30年Matusalem Oloroso雪莉桶与赤霞珠红酒桶三桶熟成，44%ABV。饱满厚重的肉桂、红果果酱、苦橙皮、黑巧与烤咖啡豆风味。",
+    "community_reviews": [
+      "国内大摩粉丝最推崇的核心款之一，44%酒精度让酒体比大摩12/15更有厚重质感。",
+      "不仅配雪茄绝佳，单喝也极具奢华甜润风味，鹿头瓶身送礼气场十足。"
+    ],
+    "buzz_notes": "美国白橡木波本桶、30年Matusalem Oloroso雪莉桶与赤霞珠红酒桶三桶熟成，44%ABV。饱满厚重的肉桂、红果果酱、苦橙皮、黑巧与烤咖啡豆风味。 国内大摩粉丝最推崇的核心款之一，44%酒精度让酒体比大摩12/15更有厚重质感。 不仅配雪茄绝佳，单喝也极具奢华甜润风味，鹿头瓶身送礼气场十足。"
+  },
+  {
+    "sku": "18824",
+    "brand": "Macallan",
+    "name": "Double Cask 15 Year Old Single Malt Scotch Whisky",
+    "name_cn": "麦卡伦15年双桶单一麦芽威士忌",
+    "cn_query": "麦卡伦 15年 双桶",
+    "cn_fallback_queries": [
+      "麦卡伦 15年"
+    ],
+    "cn_must": [
+      [
+        "麦卡伦",
+        "macallan"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "18年",
+      "三桶"
+    ],
+    "category": "Single Malt",
+    "age_years": 15,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "美国与欧洲双雪莉润桶全程熟成15年，43%ABV自然酒色。融合奶油糖果、烤苹果、葡萄干、肉桂与温润干果橡木香气，尾韵顺滑绵长。",
+    "community_reviews": [
+      "麦卡伦12与18之间的黄金衔接款，43%酒精度与15年酒龄让口感明显比12双桶更精致圆润。",
+      "品牌溢价依然明显，但商务宴请与高端送礼场景下几乎没有替代品。"
+    ],
+    "buzz_notes": "美国与欧洲双雪莉润桶全程熟成15年，43%ABV自然酒色。融合奶油糖果、烤苹果、葡萄干、肉桂与温润干果橡木香气，尾韵顺滑绵长。 麦卡伦12与18之间的黄金衔接款，43%酒精度与15年酒龄让口感明显比12双桶更精致圆润。 品牌溢价依然明显，但商务宴请与高端送礼场景下几乎没有替代品。"
+  },
+  {
+    "sku": "15118",
+    "brand": "Glenlivet",
+    "name": "18 Year Old Single Malt Scotch Whisky",
+    "name_cn": "格兰威特18年单一麦芽威士忌",
+    "cn_query": "格兰威特 18年",
+    "cn_must": [
+      [
+        "格兰威特",
+        "glenlivet"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "14年",
+      "15年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/Scotch",
+      "youtube"
+    ],
+    "tasting_notes": "初填与二填美国橡木桶及雪莉桶小批次熟成18年，40%ABV。优雅呈现成熟梨子、蜜饯苦橙、蜂蜜烤杏仁与精致雪莉香料余韵。",
+    "community_reviews": [
+      "斯佩塞经典高年份常青树，花果香与陈年橡木的平衡度极高，喝起来极其从容顺口。",
+      "新版降至40%ABV让部分老饕略有遗憾，但整体仍是高年份里非常稳健的选择。"
+    ],
+    "buzz_notes": "初填与二填美国橡木桶及雪莉桶小批次熟成18年，40%ABV。优雅呈现成熟梨子、蜜饯苦橙、蜂蜜烤杏仁与精致雪莉香料余韵。 斯佩塞经典高年份常青树，花果香与陈年橡木的平衡度极高，喝起来极其从容顺口。 新版降至40%ABV让部分老饕略有遗憾，但整体仍是高年份里非常稳健的选择。"
+  },
+  {
+    "sku": "46959",
+    "brand": "Glenmorangie",
+    "name": "The Lasanta 15 Year Old Sherry Cask Finish Single Malt",
+    "name_cn": "格兰杰15年雪莉桶单一麦芽威士忌",
+    "cn_query": "格兰杰 雪莉桶",
+    "cn_fallback_queries": [
+      "格兰杰 12年 雪莉",
+      "格兰杰 15年"
+    ],
+    "cn_must": [
+      [
+        "格兰杰",
+        "glenmorangie"
+      ]
+    ],
+    "cn_exclude": [
+      "10年",
+      "14年",
+      "波特",
+      "18年"
+    ],
+    "category": "Single Malt",
+    "age_years": 15,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "xiaohongshu",
+      "youtube"
+    ],
+    "tasting_notes": "由原12年升级而来的全新15年版本，波本桶熟成后转入Oloroso与PX雪莉桶过桶收尾，43%ABV。富含葡萄干、焦糖榛子、橙皮巧克力与温暖肉桂甜香。",
+    "community_reviews": [
+      "升级15年酒龄后风味明显比老12年更圆润深邃，甜美雪莉与高地果香结合得非常讨喜。",
+      "43%酒精度顺口易饮，适合喜欢温和雪莉甜感又不想喝太重桶味的饮家。"
+    ],
+    "buzz_notes": "由原12年升级而来的全新15年版本，波本桶熟成后转入Oloroso与PX雪莉桶过桶收尾，43%ABV。富含葡萄干、焦糖榛子、橙皮巧克力与温暖肉桂甜香。 升级15年酒龄后风味明显比老12年更圆润深邃，甜美雪莉与高地果香结合得非常讨喜。 43%酒精度顺口易饮，适合喜欢温和雪莉甜感又不想喝太重桶味的饮家。"
+  },
+  {
+    "sku": "500231",
+    "brand": "Highland Park",
+    "name": "18 Year Old Viking Pride Single Malt Scotch Whisky",
+    "name_cn": "高原骑士18年维京骄傲单一麦芽威士忌",
+    "cn_query": "高原骑士 18年",
+    "cn_must": [
+      [
+        "高原骑士",
+        "highland park"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 43.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "zhihu"
+    ],
+    "tasting_notes": "奥克尼群岛高比例初填欧洲与美国雪莉桶熟成18年，43%ABV自然酒色。完美交融熟樱桃、黑巧、石楠花蜜、海风微咸与丝丝缕缕的优雅芳香泥煤烟熏。",
+    "community_reviews": [
+      "酒评界封神多年的“全能18年王者”，平衡感与复杂度在同龄核心款里堪称教科书。",
+      "虽近年价格水涨船高，但开瓶后的蜂蜜雪莉轻烟熏余韵依旧令人回味无穷。"
+    ],
+    "buzz_notes": "奥克尼群岛高比例初填欧洲与美国雪莉桶熟成18年，43%ABV自然酒色。完美交融熟樱桃、黑巧、石楠花蜜、海风微咸与丝丝缕缕的优雅芳香泥煤烟熏。 酒评界封神多年的“全能18年王者”，平衡感与复杂度在同龄核心款里堪称教科书。 虽近年价格水涨船高，但开瓶后的蜂蜜雪莉轻烟熏余韵依旧令人回味无穷。"
+  },
+  {
+    "sku": "255281",
+    "brand": "Aberfeldy",
+    "name": "12 Year Old Highland Single Malt Scotch Whisky",
+    "name_cn": "艾柏迪12年高地单一麦芽威士忌",
+    "cn_query": "艾柏迪 12年",
+    "cn_must": [
+      [
+        "艾柏迪",
+        "aberfeldy"
+      ]
+    ],
+    "cn_exclude": [
+      "16年",
+      "21年"
+    ],
+    "category": "Single Malt",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "douyin",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "帝王调和威士忌的核心基酒厂出品，熟成12年，40%ABV。以标志性的浓郁石楠花蜜、香草奶油、成熟菠萝与柔和糖浆甜香闻名。",
+    "community_reviews": [
+      "小红书高频安利的“蜂蜜小甜水”，零泥煤、零尖锐感，非常适合作为纯饮入门第一瓶。",
+      "40%酒体轻柔顺口，进阶玩家若想要更多层次可考虑同厂16年雪莉收尾版。"
+    ],
+    "buzz_notes": "帝王调和威士忌的核心基酒厂出品，熟成12年，40%ABV。以标志性的浓郁石楠花蜜、香草奶油、成熟菠萝与柔和糖浆甜香闻名。 小红书高频安利的“蜂蜜小甜水”，零泥煤、零尖锐感，非常适合作为纯饮入门第一瓶。 40%酒体轻柔顺口，进阶玩家若想要更多层次可考虑同厂16年雪莉收尾版。"
+  },
+  {
+    "sku": "31519",
+    "brand": "Isle of Raasay",
+    "name": "Hebridean Single Malt Scotch Whisky",
+    "name_cn": "拉塞岛单一麦芽威士忌",
+    "cn_query": "拉塞岛 威士忌",
+    "cn_must": [
+      [
+        "拉塞岛",
+        "raasay"
+      ]
+    ],
+    "cn_exclude": [],
+    "cn_ref_cny": 340,
+    "cn_ref_range_cny": [
+      300,
+      390
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 46.4,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/Scotch",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "斯凯岛旁新兴精品酒厂代表作，将泥煤与无泥煤原液分别在黑麦桶、初橡桶与波尔多红酒桶中六桶熟成勾调，46.4%ABV非冷凝自然酒色。兼具深色莓果、黑胡椒与海岛轻烟。",
+    "community_reviews": [
+      "近年新酒厂里完成度最高、口碑蹿升最快的黑马之一，浮雕瓶身质感出众。",
+      "六桶工艺赋予了远超实际酒龄的复杂度，果香、辛香与轻烟熏衔接极其顺滑。"
+    ],
+    "buzz_notes": "斯凯岛旁新兴精品酒厂代表作，将泥煤与无泥煤原液分别在黑麦桶、初橡桶与波尔多红酒桶中六桶熟成勾调，46.4%ABV非冷凝自然酒色。兼具深色莓果、黑胡椒与海岛轻烟。 近年新酒厂里完成度最高、口碑蹿升最快的黑马之一，浮雕瓶身质感出众。 六桶工艺赋予了远超实际酒龄的复杂度，果香、辛香与轻烟熏衔接极其顺滑。"
+  },
+  {
+    "sku": "467498",
+    "brand": "Penderyn",
+    "name": "Legend Madeira Finish Welsh Single Malt Whisky",
+    "name_cn": "潘德林传奇马德拉桶威尔士威士忌",
+    "cn_query": "潘德林 传奇",
+    "cn_fallback_queries": [
+      "潘德林 威士忌"
+    ],
+    "cn_must": [
+      [
+        "潘德林",
+        "penderyn"
+      ]
+    ],
+    "cn_exclude": [
+      "神话",
+      "金标"
+    ],
+    "cn_ref_cny": 240,
+    "cn_ref_range_cny": [
+      200,
+      285
+    ],
+    "category": "Single Malt",
+    "age_years": null,
+    "volume_ml": 700,
+    "abv": 41.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/worldwhisky",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "威尔士代表性酒厂采用独特法拉第单柱蒸馏器酿造，波本桶熟成后转入马德拉加强酒桶收尾，41%ABV。充满青苹果、葡萄干、太妃奶油与清爽热带果甜。",
+    "community_reviews": [
+      "极具新鲜感的威尔士单一麦芽入门款，马德拉桶收尾带来非常清爽讨喜的果甜。",
+      "酒体轻盈易饮，非常适合想跳出苏威/日威、探索欧洲新产区的酒友。"
+    ],
+    "buzz_notes": "威尔士代表性酒厂采用独特法拉第单柱蒸馏器酿造，波本桶熟成后转入马德拉加强酒桶收尾，41%ABV。充满青苹果、葡萄干、太妃奶油与清爽热带果甜。 极具新鲜感的威尔士单一麦芽入门款，马德拉桶收尾带来非常清爽讨喜的果甜。 酒体轻盈易饮，非常适合想跳出苏威/日威、探索欧洲新产区的酒友。"
+  },
+  {
+    "sku": "582205",
+    "brand": "Chivas Regal",
+    "name": "18 Year Old Blended Scotch Whisky",
+    "name_cn": "芝华士18年调和苏格兰威士忌",
+    "cn_query": "芝华士 18年",
+    "cn_must": [
+      [
+        "芝华士",
+        "chivas"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "13年",
+      "15年",
+      "25年",
+      "水楢"
+    ],
+    "category": "Blended",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "由20余种18年以上苏格兰麦芽与谷物威士忌调和而成，40%ABV。丝绒般顺滑的口感中带有浓郁黑巧克力、柑橘果脯、太妃奶油糖与一丝温和烟熏。",
+    "community_reviews": [
+      "彻底颠覆芝华士12年夜店印象的诚意高年份调和，纯饮黑巧果香非常圆润耐喝。",
+      "宴请和送长辈接受度极高，几乎没有棱角，加一块大冰球风味更佳。"
+    ],
+    "buzz_notes": "由20余种18年以上苏格兰麦芽与谷物威士忌调和而成，40%ABV。丝绒般顺滑的口感中带有浓郁黑巧克力、柑橘果脯、太妃奶油糖与一丝温和烟熏。 彻底颠覆芝华士12年夜店印象的诚意高年份调和，纯饮黑巧果香非常圆润耐喝。 宴请和送长辈接受度极高，几乎没有棱角，加一块大冰球风味更佳。"
+  },
+  {
+    "sku": "292805",
+    "brand": "Johnnie Walker",
+    "name": "Aged 18 Years Blended Scotch Whisky",
+    "name_cn": "尊尼获加18年调和苏格兰威士忌",
+    "cn_query": "尊尼获加 18年",
+    "cn_must": [
+      [
+        "尊尼获加",
+        "johnnie walker"
+      ]
+    ],
+    "cn_exclude": [
+      "黑方",
+      "绿方",
+      "蓝方",
+      "金方"
+    ],
+    "category": "Blended",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "youtube",
+      "reddit-r/Scotch"
+    ],
+    "tasting_notes": "严选18种18年以上斯佩塞与高地原酒调和（原铂金方升级版），40%ABV。突出炖煮蜜果、烤杏仁、香草奶油与柔和精致的微烟甜香。",
+    "community_reviews": [
+      "不少酒评人认为它的风味甜美度和顺滑度已接近蓝方，但入手门槛亲民得多。",
+      "适合不追求重泥煤、偏爱顺口甜润高年份调和的商务宴请或自饮场景。"
+    ],
+    "buzz_notes": "严选18种18年以上斯佩塞与高地原酒调和（原铂金方升级版），40%ABV。突出炖煮蜜果、烤杏仁、香草奶油与柔和精致的微烟甜香。 不少酒评人认为它的风味甜美度和顺滑度已接近蓝方，但入手门槛亲民得多。 适合不追求重泥煤、偏爱顺口甜润高年份调和的商务宴请或自饮场景。"
+  },
+  {
+    "sku": "667071",
+    "brand": "Green Spot",
+    "name": "Single Pot Still Irish Whiskey",
+    "name_cn": "绿点单一壶式爱尔兰威士忌",
+    "cn_query": "绿点 威士忌",
+    "cn_must": [
+      [
+        "绿点",
+        "green spot"
+      ]
+    ],
+    "cn_exclude": [
+      "黄点",
+      "红点",
+      "蓝点"
+    ],
+    "cn_ref_cny": 320,
+    "cn_ref_range_cny": [
+      280,
+      370
+    ],
+    "category": "Irish",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "爱尔兰米德尔顿酒厂经典单一壶式蒸馏，7至10年波本桶与雪莉桶原液勾调，40%ABV。充满清脆青苹果、梨子、薄荷草本、烤大麦与丝滑奶油香料香。",
+    "community_reviews": [
+      "与知更鸟12年齐名的爱尔兰单一壶式双壁，果香极其清新灵动、几乎零门槛。",
+      "40%ABV走清爽雅致路线，是夏天纯饮或初识爱尔兰壶式威士忌的绝佳起点。"
+    ],
+    "buzz_notes": "爱尔兰米德尔顿酒厂经典单一壶式蒸馏，7至10年波本桶与雪莉桶原液勾调，40%ABV。充满清脆青苹果、梨子、薄荷草本、烤大麦与丝滑奶油香料香。 与知更鸟12年齐名的爱尔兰单一壶式双壁，果香极其清新灵动、几乎零门槛。 40%ABV走清爽雅致路线，是夏天纯饮或初识爱尔兰壶式威士忌的绝佳起点。"
+  },
+  {
+    "sku": "22662",
+    "brand": "Blue Spot",
+    "name": "7 Year Old Cask Strength Single Pot Still Irish Whiskey",
+    "name_cn": "蓝点7年桶强单一壶式爱尔兰威士忌",
+    "cn_query": "蓝点 威士忌",
+    "cn_must": [
+      [
+        "蓝点",
+        "blue spot"
+      ]
+    ],
+    "cn_exclude": [
+      "绿点",
+      "黄点",
+      "红点"
+    ],
+    "cn_ref_cny": 680,
+    "cn_ref_range_cny": [
+      600,
+      780
+    ],
+    "category": "Irish",
+    "age_years": 7,
+    "volume_ml": 750,
+    "abv": 58.7,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "波本桶、雪莉桶与葡萄牙马德拉桶熟成至少7年，58.7%原桶强度非冷凝直装。爆发烤菠萝、芒果、焦糖布丁、黑胡椒与丰盈油润的壶式香料冲击力。",
+    "community_reviews": [
+      "全球爱尔兰威士忌圈一瓶难求的年度爆款，马德拉桶强风味浓烈到令人惊艳。",
+      "LCBO现货价极具优势，58.7%酒精度极高但酒精整合极好，加几滴水层次更丰富。"
+    ],
+    "buzz_notes": "波本桶、雪莉桶与葡萄牙马德拉桶熟成至少7年，58.7%原桶强度非冷凝直装。爆发烤菠萝、芒果、焦糖布丁、黑胡椒与丰盈油润的壶式香料冲击力。 全球爱尔兰威士忌圈一瓶难求的年度爆款，马德拉桶强风味浓烈到令人惊艳。 LCBO现货价极具优势，58.7%酒精度极高但酒精整合极好，加几滴水层次更丰富。"
+  },
+  {
+    "sku": "446773",
+    "brand": "Redbreast",
+    "name": "12 Year Old Cask Strength Single Pot Still Irish Whiskey",
+    "name_cn": "知更鸟12年桶强爱尔兰威士忌",
+    "cn_query": "知更鸟 12年 桶强",
+    "cn_fallback_queries": [
+      "知更鸟 桶强"
+    ],
+    "cn_must": [
+      [
+        "知更鸟",
+        "redbreast"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "21年",
+      "卢士涛"
+    ],
+    "cn_ref_cny": 620,
+    "cn_ref_range_cny": [
+      550,
+      700
+    ],
+    "category": "Irish",
+    "age_years": 12,
+    "volume_ml": 750,
+    "abv": 58.8,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "经典知更鸟12年的原桶强度未稀释版本，波本桶与Oloroso雪莉桶熟成12年，58.8%ABV非冷凝过滤。呈现爆浆无花果、焦糖奶油曲奇、烘烤香料与极度厚重的油润酒体。",
+    "community_reviews": [
+      "r/whiskey殿堂级神酒，几乎所有评测都将其列为爱尔兰威士忌巅峰之作。",
+      "将标准版12年的黄油饼干与雪莉果香放大数倍，喝过桶强后很难再回头。"
+    ],
+    "buzz_notes": "经典知更鸟12年的原桶强度未稀释版本，波本桶与Oloroso雪莉桶熟成12年，58.8%ABV非冷凝过滤。呈现爆浆无花果、焦糖奶油曲奇、烘烤香料与极度厚重的油润酒体。 r/whiskey殿堂级神酒，几乎所有评测都将其列为爱尔兰威士忌巅峰之作。 将标准版12年的黄油饼干与雪莉果香放大数倍，喝过桶强后很难再回头。"
+  },
+  {
+    "sku": "481218",
+    "brand": "Redbreast",
+    "name": "Lustau Edition Sherry Finish Irish Whiskey",
+    "name_cn": "知更鸟卢士涛雪莉桶爱尔兰威士忌",
+    "cn_query": "知更鸟 卢士涛",
+    "cn_fallback_queries": [
+      "知更鸟 lustau"
+    ],
+    "cn_must": [
+      [
+        "知更鸟",
+        "redbreast"
+      ]
+    ],
+    "cn_exclude": [
+      "12年",
+      "15年",
+      "桶强"
+    ],
+    "cn_ref_cny": 430,
+    "cn_ref_range_cny": [
+      380,
+      490
+    ],
+    "category": "Irish",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 46.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/whiskey",
+      "youtube",
+      "xiaohongshu"
+    ],
+    "tasting_notes": "知更鸟与西班牙赫雷斯名庄卢士涛合作，9至12年原液转入初填卢士涛Oloroso雪莉桶收尾一年，46%ABV。充满浓郁杏仁糖、深色李子、烤坚果与丝滑雪莉果脯甜香。",
+    "community_reviews": [
+      "比标准知更鸟12年酒精度更高（46%）且雪莉感更奔放，雪莉控公认必试。",
+      "油润感与坚果雪莉甜香融合得极为和谐，在北美口碑甚至常常超越普通12年。"
+    ],
+    "buzz_notes": "知更鸟与西班牙赫雷斯名庄卢士涛合作，9至12年原液转入初填卢士涛Oloroso雪莉桶收尾一年，46%ABV。充满浓郁杏仁糖、深色李子、烤坚果与丝滑雪莉果脯甜香。 比标准知更鸟12年酒精度更高（46%）且雪莉感更奔放，雪莉控公认必试。 油润感与坚果雪莉甜香融合得极为和谐，在北美口碑甚至常常超越普通12年。"
+  },
+  {
+    "sku": "30762",
+    "brand": "Nikka",
+    "name": "Yoichi 10 Year Old Single Malt Japanese Whisky",
+    "name_cn": "一甲余市10年单一麦芽日本威士忌",
+    "cn_query": "余市 10年",
+    "cn_must": [
+      [
+        "余市",
+        "yoichi"
+      ]
+    ],
+    "cn_exclude": [
+      "无年份",
+      "12年",
+      "15年"
+    ],
+    "cn_ref_cny": 1050,
+    "cn_ref_range_cny": [
+      920,
+      1200
+    ],
+    "category": "Japanese",
+    "age_years": 10,
+    "volume_ml": 700,
+    "abv": 45.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "xiaohongshu",
+      "reddit-r/worldwhisky",
+      "youtube"
+    ],
+    "tasting_notes": "北海道余市酒厂坚持煤炭直火蒸馏工艺，停产多年后限量回归的有年份单麦，45%ABV。融汇成熟西洋梨、烤坚果、海风咸鲜与优雅细腻的炭火泥煤烟熏。",
+    "community_reviews": [
+      "日威老饕苦等多年的年份回归之作，比无年份余市圆润深邃、炭火质感极具魅力。",
+      "国内行情居高不下且渠道稀缺，LCBO官方现货定价非常难得，自饮收藏皆值。"
+    ],
+    "buzz_notes": "北海道余市酒厂坚持煤炭直火蒸馏工艺，停产多年后限量回归的有年份单麦，45%ABV。融汇成熟西洋梨、烤坚果、海风咸鲜与优雅细腻的炭火泥煤烟熏。 日威老饕苦等多年的年份回归之作，比无年份余市圆润深邃、炭火质感极具魅力。 国内行情居高不下且渠道稀缺，LCBO官方现货定价非常难得，自饮收藏皆值。"
+  },
+  {
+    "sku": "19563",
+    "brand": "Lot No. 40",
+    "name": "Dark Oak Canadian Rye Whisky",
+    "name_cn": "40号地窖深烤橡木黑麦加拿大威士忌",
+    "cn_query": "40号 深烤 黑麦",
+    "cn_fallback_queries": [
+      "lot 40 dark oak"
+    ],
+    "cn_must": [
+      [
+        "40",
+        "lot"
+      ]
+    ],
+    "cn_exclude": [],
+    "cn_ref_cny": 360,
+    "cn_ref_range_cny": [
+      310,
+      420
+    ],
+    "category": "Canadian",
+    "age_years": null,
+    "volume_ml": 750,
+    "abv": 48.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/canadawhisky",
+      "reddit-r/whiskey",
+      "youtube"
+    ],
+    "tasting_notes": "100%加拿大黑麦经铜壶蒸馏后，先后在全新重烘烤橡木桶与二级重炭烤橡木桶中双桶熟成，48%ABV。浓郁黑巧、烤浓缩咖啡、枫糖焦糖与强劲黑麦辛香交织。",
+    "community_reviews": [
+      "r/canadawhisky公认的加拿大黑麦旗舰口粮，48%高酒精度把风味厚重度拉满。",
+      "既有波本般的浓郁炭烤焦糖甜，又保有黑麦的干爽辛香，喜欢美威波本/黑麦的人必试。"
+    ],
+    "buzz_notes": "100%加拿大黑麦经铜壶蒸馏后，先后在全新重烘烤橡木桶与二级重炭烤橡木桶中双桶熟成，48%ABV。浓郁黑巧、烤浓缩咖啡、枫糖焦糖与强劲黑麦辛香交织。 r/canadawhisky公认的加拿大黑麦旗舰口粮，48%高酒精度把风味厚重度拉满。 既有波本般的浓郁炭烤焦糖甜，又保有黑麦的干爽辛香，喜欢美威波本/黑麦的人必试。"
+  },
+  {
+    "sku": "207639",
+    "brand": "J.P. Wiser's",
+    "name": "18 Year Old Canadian Whisky",
+    "name_cn": "威瑟斯18年加拿大威士忌",
+    "cn_query": "威瑟斯 18年",
+    "cn_fallback_queries": [
+      "jp wiser 18"
+    ],
+    "cn_must": [
+      [
+        "威瑟斯",
+        "wiser"
+      ]
+    ],
+    "cn_exclude": [
+      "15年",
+      "10年"
+    ],
+    "cn_ref_cny": 480,
+    "cn_ref_range_cny": [
+      420,
+      560
+    ],
+    "category": "Canadian",
+    "age_years": 18,
+    "volume_ml": 750,
+    "abv": 40.0,
+    "tier": "extended",
+    "buzz_sources": [
+      "reddit-r/canadawhisky",
+      "youtube"
+    ],
+    "tasting_notes": "加拿大温莎酒厂高年份代表作，真实桶陈满18年，40%ABV。展现出温润松木、焦糖苹果、烤核桃、香草奶油与悠长柔和的木质香料尾韵。",
+    "community_reviews": [
+      "全球范围内极难找到的百加元以内真实18年威士忌，口感圆润老辣、极具岁月感。",
+      "风格优雅温和不呛口，既是自饮好酒，也是从安省带回国的极佳高年份伴手礼。"
+    ],
+    "buzz_notes": "加拿大温莎酒厂高年份代表作，真实桶陈满18年，40%ABV。展现出温润松木、焦糖苹果、烤核桃、香草奶油与悠长柔和的木质香料尾韵。 全球范围内极难找到的百加元以内真实18年威士忌，口感圆润老辣、极具岁月感。 风格优雅温和不呛口，既是自饮好酒，也是从安省带回国的极佳高年份伴手礼。"
   }
 ]

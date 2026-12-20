@@ -62,6 +62,9 @@ class WhiskyProduct(BaseModel):
     lcbo_url: Optional[str] = None
     buzz_sources: list[str] = Field(default_factory=list)
     buzz_notes: Optional[str] = None
+    tasting_notes: Optional[str] = None
+    community_reviews: list[str] = Field(default_factory=list)
+    tier: str = "core"
     lcbo_on_sale: bool = False
     lcbo_regular_price_cad: Optional[Decimal] = None
     lcbo_sell_rank_monthly: Optional[int] = None

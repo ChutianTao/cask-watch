@@ -191,7 +191,16 @@ def test_curated_hot_skus_json_is_valid_and_pruned():
     raw = json.loads(path.read_text(encoding="utf-8"))
     products = [WhiskyProduct(**item) for item in raw]
     skus = [p.sku for p in products]
-    assert len(skus) == len(set(skus)) == 30
-    # Verify >2x LCBO-overpriced SKUs were pruned
+    assert len(skus) == len(set(skus))
+    core_skus = [p.sku for p in products if p.tier == "core"]
+    extended_skus = [p.sku for p in products if p.tier == "extended"]
+    assert len(core_skus) == 30
+    assert len(extended_skus) == 60
+    assert len(products) == 90
+    # Verify >2x LCBO-overpriced SKUs stay out of the core list
     for removed in ("292615", "468116", "249680", "383216", "479881", "7880"):
-        assert removed not in skus
+        assert removed not in core_skus
+    # Verify >2.5x SKUs are excluded from the extended list too
+    for over_2_5x in ("249680", "468116", "292615"):
+        assert over_2_5x not in skus
+    assert all(p.tasting_notes and len(p.community_reviews) >= 2 for p in products)
