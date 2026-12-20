@@ -12,6 +12,11 @@ from cask_watch.models.whiskey import Currency, PricePoint, Provider, WhiskyProd
 from cask_watch.providers.base import BaseProvider, SearchResult
 
 LCBO_GRAPHQL_URL = "https://api.lcbo.dev/graphql"
+LCBO_COVEO_URL = (
+    "https://platform.cloud.coveo.com/rest/search/v2"
+    "?organizationId=lcboproductionx2kwygnc"
+)
+LCBO_COVEO_TOKEN = "xx4463273b-5193-4f66-acb9-2ea70d470b79"
 
 
 def build_lcbo_thumbnail_url(sku: str) -> str:
@@ -80,15 +85,80 @@ class LcboProvider(BaseProvider):
             ) as temp_client:
                 yield temp_client
 
+    async def _search_coveo(
+        self,
+        product: WhiskyProduct,
+        http: httpx.AsyncClient,
+    ) -> PricePoint | None:
+        """Query LCBO's public Coveo search endpoint by SKU (includes live On-Sale promo price)."""
+        try:
+            resp = await http.post(
+                LCBO_COVEO_URL,
+                headers={"Authorization": f"Bearer {LCBO_COVEO_TOKEN}"},
+                json={
+                    "aq": f'@permanentid=="{product.sku}"',
+                    "numberOfResults": 1,
+                },
+            )
+            if resp.status_code != 200:
+                return None
+            results = resp.json().get("results") or []
+            if not results:
+                return None
+            item = results[0]
+            raw = item.get("raw") or {}
+            reg_price = raw.get("ec_price")
+            promo_price = raw.get("ec_promo_price")
+            final_price = raw.get("ec_final_price")
+            offers = raw.get("lcbo_current_offer") or []
+            is_on_sale = (
+                ("On Sale" in offers)
+                or (
+                    reg_price is not None
+                    and promo_price is not None
+                    and float(promo_price) < float(reg_price)
+                )
+            )
+            eff = promo_price if (is_on_sale and promo_price is not None) else (final_price or reg_price)
+            if eff is None:
+                return None
+            eff_dec = Decimal(str(eff)).quantize(Decimal("0.01"))
+            reg_dec = Decimal(str(reg_price)).quantize(Decimal("0.01")) if reg_price is not None else None
+            note = "LCBO 实时含税价"
+            if is_on_sale and reg_dec is not None and reg_dec > eff_dec:
+                note = f"LCBO 促销立减 ${reg_dec - eff_dec:.2f} (原价 ${reg_dec:.2f})"
+            return PricePoint(
+                provider=self.provider,
+                product_name=item.get("title") or product.name,
+                product_url=item.get("clickUri") or self.build_search_url(product),
+                price_local=eff_dec,
+                currency=Currency.CAD,
+                volume_ml=int(raw.get("lcbo_unit_volume_int") or product.volume_ml),
+                in_stock=(
+                    str(raw.get("is_buyable", True)).lower() != "false"
+                    and str(raw.get("out_of_stock", False)).lower() != "true"
+                ),
+                thumbnail_url=raw.get("ec_thumbnails") or build_lcbo_thumbnail_url(product.sku),
+                regular_price_local=reg_dec if (is_on_sale and reg_dec and reg_dec > eff_dec) else None,
+                is_on_sale=is_on_sale,
+                source_note=note,
+            )
+        except Exception:
+            return None
+
     async def search(
         self,
         product: WhiskyProduct,
         client: httpx.AsyncClient | None = None,
     ) -> SearchResult:
-        """Fetch LCBO price for a specific SKU (with retry on transient API errors)."""
+        """Fetch LCBO price for a specific SKU (Coveo primary, GraphQL fallback)."""
         last_err = ""
         try:
             async with self._get_client(client) as http:
+                coveo_price = await self._search_coveo(product, http)
+                if coveo_price is not None:
+                    return SearchResult(prices=[coveo_price], errors=[])
+
                 data = None
                 for attempt in range(2):
                     resp = await http.post(

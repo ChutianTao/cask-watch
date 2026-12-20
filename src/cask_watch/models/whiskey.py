@@ -62,6 +62,10 @@ class WhiskyProduct(BaseModel):
     lcbo_url: Optional[str] = None
     buzz_sources: list[str] = Field(default_factory=list)
     buzz_notes: Optional[str] = None
+    lcbo_on_sale: bool = False
+    lcbo_regular_price_cad: Optional[Decimal] = None
+    lcbo_sell_rank_monthly: Optional[int] = None
+    discovery_source: Optional[str] = None
 
 
 class DealSample(BaseModel):
@@ -89,6 +93,8 @@ class PricePoint(BaseModel):
     price_cad_per_750ml: Optional[Decimal] = None
     in_stock: bool = True
     thumbnail_url: Optional[str] = None
+    regular_price_local: Optional[Decimal] = None
+    is_on_sale: bool = False
 
     # Optional market range & sample metadata (for aggregated deal providers)
     price_low_local: Optional[Decimal] = None

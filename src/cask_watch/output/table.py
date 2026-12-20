@@ -75,6 +75,8 @@ def build_comparison_table(result: ComparisonResult) -> Table:
         label = format_product_label(row.product)
         if row.product.name_cn:
             label = f"{row.product.name_cn}\n[dim]{label}[/dim]"
+        if row.product.lcbo_sell_rank_monthly:
+            label += f" [dim](#{row.product.lcbo_sell_rank_monthly})[/dim]"
 
         cheapest = row.cheapest if show_cheapest else None
         cells = [
@@ -114,6 +116,14 @@ def _render_cell(
             text = f"{format_money(price.price_local, price.currency)} (${cad_val:,.0f})"
         elif cad_val is not None:
             text = f"${cad_val:,.2f}"
+            if (
+                provider == Provider.LCBO
+                and price.is_on_sale
+                and price.regular_price_local is not None
+                and price.regular_price_local > price.price_local
+            ):
+                save = price.regular_price_local - price.price_local
+                text += f"\n[green]促销-${save:.0f}[/green]"
         else:
             text = format_money(price.price_local, price.currency)
 

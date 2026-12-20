@@ -9,6 +9,7 @@ from cask_watch.config.settings import Settings
 from cask_watch.models.whiskey import (
     ComparisonResult,
     ComparisonRow,
+    PricePoint,
     Provider,
     WhiskyProduct,
 )
@@ -27,6 +28,7 @@ async def run_comparison(
     settings: Settings | None = None,
     use_cache: bool = True,
     refresh_fx: bool = True,
+    preloaded_lcbo_prices: dict[str, PricePoint] | None = None,
 ) -> ComparisonResult:
     """Run comparison concurrently across selected providers for all products."""
     cfg = settings or Settings()
@@ -74,6 +76,16 @@ async def run_comparison(
             tasks = []
             for row in rows:
                 for provider in live_selected:
+                    if (
+                        provider.provider == Provider.LCBO
+                        and preloaded_lcbo_prices
+                        and row.product.sku in preloaded_lcbo_prices
+                    ):
+                        pre = normalize_price(preloaded_lcbo_prices[row.product.sku], cfg)
+                        row.prices[Provider.LCBO] = pre
+                        if cache is not None:
+                            cache.set(row.product.sku, Provider.LCBO, pre)
+                        continue
                     if provider.provider == Provider.LCBO:
                         sem = sem_lcbo
                     elif provider.provider == Provider.CN_MARKET:

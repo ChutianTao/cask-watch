@@ -69,6 +69,13 @@ def _md_cell(row: ComparisonRow, provider: Provider, cheapest: PricePoint | None
         cad_str = f"${cad:,.2f}" if cad is not None else "?"
         mark = "▼ " if cheapest is not None and price is cheapest else ""
         if provider == Provider.LCBO:
+            if (
+                price.is_on_sale
+                and price.regular_price_local is not None
+                and price.regular_price_local > price.price_local
+            ):
+                save = price.regular_price_local - price.price_local
+                return f"{mark}{cad_str} *(促销-${save:.2f}, 原价${price.regular_price_local:.2f})*"
             return f"{mark}{cad_str}"
         rng = ""
         if price.price_low_local and price.price_high_local:

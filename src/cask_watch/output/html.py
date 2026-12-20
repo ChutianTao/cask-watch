@@ -36,8 +36,17 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
 
     lcbo_data = None
     if lcbo is not None:
+        discount_cad = (
+            float(lcbo.regular_price_local - lcbo.price_local)
+            if (lcbo.is_on_sale and lcbo.regular_price_local and lcbo.regular_price_local > lcbo.price_local)
+            else 0.0
+        )
         lcbo_data = {
             "price_local": float(lcbo.price_local),
+            "regular_price_local": float(lcbo.regular_price_local) if lcbo.regular_price_local is not None else None,
+            "is_on_sale": lcbo.is_on_sale,
+            "discount_cad": round(discount_cad, 2),
+            "sell_rank_monthly": p.lcbo_sell_rank_monthly,
             "volume_ml": lcbo.volume_ml or p.volume_ml,
             "price_cad_750": float(lcbo.price_cad_per_750ml) if lcbo.price_cad_per_750ml is not None else None,
             "in_stock": lcbo.in_stock,

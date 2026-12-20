@@ -16,6 +16,13 @@ from cask_watch.output.export import to_markdown
 from cask_watch.output.html import VALID_STYLES, ReportStyle, to_html
 from cask_watch.output.table import build_comparison_table
 from cask_watch.services.cache import PriceCache
+from cask_watch.services.discovery import (
+    DiscoveryCategory,
+    DiscoveryMode,
+    VALID_DISCOVERY_CATEGORIES,
+    VALID_DISCOVERY_MODES,
+    discover_lcbo_whiskies,
+)
 from cask_watch.services.orchestrator import run_comparison
 
 app = typer.Typer(
@@ -142,7 +149,7 @@ def compare(
     console.print(build_comparison_table(result))
     _print_summary(console, result)
 
-    if output and str(output).strip():
+    if output and str(output).strip() not in ("", "."):
         written_paths = _write_outputs(result, output, style_key)
         for path in written_paths:
             console.print(f"[green]✔ Report saved to:[/green] [bold]{path.resolve()}[/bold]")
@@ -200,6 +207,198 @@ def _print_summary(console: Console, result: ComparisonResult) -> None:
     )
     if err_cnt:
         console.print(f"[yellow]⚠ {err_cnt} provider request(s) encountered warnings/errors.[/yellow]")
+
+
+@app.command()
+def discover(
+    mode: str = typer.Option(
+        "hybrid",
+        "--mode",
+        "-m",
+        help="Discovery mode: 'hybrid' (on-sale + top sellers), 'on-sale' (LCBO promos only), or 'top' (monthly best sellers).",
+    ),
+    category: str = typer.Option(
+        "fine",
+        "--category",
+        "-c",
+        help="Whisky category: 'fine' (Scotch/Japanese/Irish/Bourbon), 'scotch', 'single-malt', 'japanese', 'bourbon', 'irish', or 'all'.",
+    ),
+    limit: int = typer.Option(
+        20,
+        "--limit",
+        "-n",
+        min=1,
+        max=60,
+        help="Maximum number of live LCBO SKUs to discover and compare.",
+    ),
+    min_price: float = typer.Option(
+        40.0,
+        "--min-price",
+        help="Minimum LCBO price in CAD.",
+    ),
+    max_price: float = typer.Option(
+        250.0,
+        "--max-price",
+        help="Maximum LCBO price in CAD.",
+    ),
+    max_ratio: Optional[float] = typer.Option(
+        None,
+        "--max-ratio",
+        help="Optional filter: hide bottles where LCBO price exceeds this multiple of CN price (e.g. 1.8).",
+    ),
+    sort: str = typer.Option(
+        "value",
+        "--sort",
+        help="Sort output rows by: 'value' (best LCBO vs CN ratio first), 'discount' (biggest LCBO promo first), or 'rank' (LCBO sales rank).",
+    ),
+    data_file: Optional[Path] = typer.Option(
+        None,
+        "--data",
+        "-d",
+        help="Curated SKU JSON for reusing refined Chinese matching rules (default: built-in hot_skus.json).",
+    ),
+    output: Optional[Path] = typer.Option(
+        Path("cask_watch_discover.html"),
+        "--output",
+        "-o",
+        help="Report file path (.html, .md, or .json). Pass '' to skip file output.",
+    ),
+    style: str = typer.Option(
+        "amber",
+        "--style",
+        "-s",
+        help="HTML report style: 'amber', 'editorial', 'bento', or 'all'.",
+    ),
+    open_browser: bool = typer.Option(
+        False,
+        "--open",
+        "-b",
+        help="Automatically open the generated HTML report in your default browser.",
+    ),
+    no_cache: bool = typer.Option(
+        False,
+        "--no-cache",
+        help="Bypass the SQLite price cache and force fresh queries.",
+    ),
+    no_color: bool = typer.Option(
+        False,
+        "--no-color",
+        help="Disable colored terminal output.",
+    ),
+) -> None:
+    """Discover live LCBO on-sale & best-selling whiskies and compare against China deal prices."""
+    console = _make_console(no_color=no_color)
+    settings = Settings()
+
+    mode_key = mode.strip().lower()
+    if mode_key not in VALID_DISCOVERY_MODES:
+        console.print(f"[red]Invalid mode '{mode}'. Choose from: {', '.join(VALID_DISCOVERY_MODES)}[/red]")
+        raise typer.Exit(code=1)
+
+    cat_key = category.strip().lower()
+    if cat_key not in VALID_DISCOVERY_CATEGORIES:
+        console.print(
+            f"[red]Invalid category '{category}'. Choose from: {', '.join(VALID_DISCOVERY_CATEGORIES)}[/red]"
+        )
+        raise typer.Exit(code=1)
+
+    sort_key = sort.strip().lower()
+    if sort_key not in ("value", "discount", "rank"):
+        console.print("[red]Invalid sort. Choose from: value, discount, rank[/red]")
+        raise typer.Exit(code=1)
+
+    style_key = style.strip().lower()
+    if style_key != "all" and style_key not in VALID_STYLES:
+        console.print(f"[red]Invalid style '{style}'. Choose from: {', '.join(VALID_STYLES)}, or 'all'.[/red]")
+        raise typer.Exit(code=1)
+
+    curated: list[WhiskyProduct] = []
+    try:
+        curated = _load_products(data_file, console=console)
+    except (typer.Exit, Exception):
+        curated = []
+
+    with console.status(
+        f"[bold]Discovering live LCBO whiskies (mode={mode_key}, category={cat_key}, limit={limit})...[/bold]"
+    ):
+        chosen_mode: DiscoveryMode = mode_key  # type: ignore[assignment]
+        chosen_cat: DiscoveryCategory = cat_key  # type: ignore[assignment]
+        products, preloaded_lcbo = asyncio.run(
+            discover_lcbo_whiskies(
+                mode=chosen_mode,
+                category=chosen_cat,
+                limit=limit,
+                min_price_cad=min_price,
+                max_price_cad=max_price,
+                curated_products=curated,
+                settings=settings,
+            )
+        )
+
+    if not products:
+        console.print("[yellow]No matching LCBO whiskies found for the given filters.[/yellow]")
+        raise typer.Exit(code=0)
+
+    on_sale_cnt = sum(1 for p in products if p.lcbo_on_sale)
+    curated_hits = sum(1 for p in products if p.discovery_source and "+curated" in p.discovery_source)
+    console.print(
+        f"[cyan]Discovered {len(products)} live LCBO whiskies[/cyan] "
+        f"[dim](促销 {on_sale_cnt} 款 · 命中本地精校词库 {curated_hits} 款)[/dim]"
+    )
+
+    with console.status(f"[bold]Comparing {len(products)} discovered whiskies against CN deals...[/bold]"):
+        result = asyncio.run(
+            run_comparison(
+                products=products,
+                settings=settings,
+                use_cache=not no_cache,
+                preloaded_lcbo_prices=preloaded_lcbo,
+            )
+        )
+
+    # Optional ratio filter (drop bottles where LCBO is way more expensive than CN)
+    if max_ratio is not None and max_ratio > 0:
+        kept = []
+        for row in result.rows:
+            lcbo = row.prices.get(Provider.LCBO)
+            cn = row.prices.get(Provider.CN_MARKET)
+            if lcbo and cn and lcbo.price_cad_per_750ml and cn.price_cad_per_750ml and cn.price_cad_per_750ml > 0:
+                if float(lcbo.price_cad_per_750ml / cn.price_cad_per_750ml) > max_ratio:
+                    continue
+            kept.append(row)
+        dropped = len(result.rows) - len(kept)
+        result.rows = kept
+        if dropped:
+            console.print(f"[dim]Filtered out {dropped} bottle(s) exceeding {max_ratio:.2f}x CN price.[/dim]")
+
+    # Sort rows according to user preference
+    if sort_key == "value":
+        def _value_key(r):
+            # Lower cn_vs_lcbo_savings_pct means LCBO is better value (negative = LCBO cheaper)
+            pct = r.cn_vs_lcbo_savings_pct
+            return (0, pct) if pct is not None else (1, 0.0 if r.product.lcbo_on_sale else 1.0)
+        result.rows.sort(key=_value_key)
+    elif sort_key == "discount":
+        def _discount_key(r):
+            lp = r.prices.get(Provider.LCBO)
+            if lp and lp.is_on_sale and lp.regular_price_local and lp.regular_price_local > lp.price_local:
+                return (0, -float(lp.regular_price_local - lp.price_local))
+            return (1, r.product.lcbo_sell_rank_monthly or 999999)
+        result.rows.sort(key=_discount_key)
+    elif sort_key == "rank":
+        result.rows.sort(key=lambda r: r.product.lcbo_sell_rank_monthly or 999999)
+
+    console.print(build_comparison_table(result))
+    _print_summary(console, result)
+
+    if output and str(output).strip() not in ("", "."):
+        written_paths = _write_outputs(result, output, style_key)
+        for path in written_paths:
+            console.print(f"[green]✔ Report saved to:[/green] [bold]{path.resolve()}[/bold]")
+        if open_browser:
+            html_targets = [p for p in written_paths if p.suffix.lower() == ".html"]
+            for target in html_targets[:1]:
+                webbrowser.open(target.resolve().as_uri())
 
 
 @app.command("list")
