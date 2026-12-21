@@ -1,4 +1,4 @@
-"""Unit tests for Rich table, Markdown export, and all 3 interactive HTML styles."""
+"""Unit tests for Rich table, Markdown export, and interactive HTML Visual Gallery report."""
 
 from decimal import Decimal
 import json
@@ -17,7 +17,7 @@ from cask_watch.models.whiskey import (
     WhiskyProduct,
 )
 from cask_watch.output.export import to_markdown
-from cask_watch.output.html import VALID_STYLES, to_html
+from cask_watch.output.html import to_html
 from cask_watch.output.table import build_comparison_table
 
 
@@ -95,11 +95,11 @@ def test_to_markdown_contains_prices_and_verdict():
     assert "cask-watch" in md
 
 
-@pytest.mark.parametrize("style", VALID_STYLES)
-def test_to_html_renders_all_styles_and_escapes_script_closing_tag(style):
-    html_out = to_html(_sample_result(), style=style)
-    assert f'data-style="{style}"' in html_out
+def test_to_html_renders_gallery_and_escapes_script_closing_tag():
+    html_out = to_html(_sample_result())
     assert "CaskWatch" in html_out
+    assert "data-view=" in html_out
+    assert "data-focus-sku=" in html_out
     # Ensure raw </script> inside buzz_notes is escaped inside embedded JSON
     assert "</script> XSS测试" not in html_out
 
@@ -113,8 +113,3 @@ def test_to_html_renders_all_styles_and_escapes_script_closing_tag(style):
     assert len(payload["items"]) == 1
     assert payload["items"][0]["sku"] == "12385"
     assert payload["items"][0]["cn"]["price_cny"] == 220.0
-
-
-def test_to_html_rejects_unknown_style():
-    with pytest.raises(ValueError, match="Unknown HTML report style"):
-        to_html(_sample_result(), style="unknown")  # type: ignore[arg-type]

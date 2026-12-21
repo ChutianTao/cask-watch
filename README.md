@@ -11,7 +11,7 @@ uv sync
 ## Quick Start
 
 ```bash
-# Run full comparison & generate an interactive HTML report (cask_watch_report.html)
+# Run full comparison & generate an interactive HTML Visual Gallery report (cask_watch_report.html)
 uv run cask-watch
 
 # Discover live LCBO on-sale & best-selling whiskies (hybrid mode with auto CN matching)
@@ -21,12 +21,6 @@ uv run cask-watch discover --mode hybrid --max-ratio 1.8 --sort value --open
 
 # Generate and automatically open in your default browser
 uv run cask-watch compare --open
-
-# Choose from 3 distinct HTML report styles (or generate all 3 at once)
-uv run cask-watch compare --style amber      # Dark connoisseur lounge
-uv run cask-watch compare --style editorial  # Bloomberg/FT buyer's arbitrage matrix
-uv run cask-watch compare --style bento      # Visual bottle showcase card grid
-uv run cask-watch compare --style all -o output/report.html
 
 # Export to Markdown or JSON
 uv run cask-watch compare --output comparison.md

@@ -1,19 +1,11 @@
-"""Self-contained interactive HTML report generator supporting 3 distinct styles:
-- `amber`: Dark Whisky Lounge / Connoisseur (diverging spread bars & tasting drawers)
-- `editorial`: Clean Financial / Buyer's Arbitrage Matrix (Bloomberg/FT style, CAD/CNY switcher)
-- `bento`: Visual Bottle Showcase / Bento Card Grid (Apple Bento x Spirits Boutique)
-"""
+"""Self-contained interactive HTML Visual Gallery report generator."""
 
 import json
-from typing import Literal
 
 from cask_watch.models.whiskey import ComparisonResult, ComparisonRow, Provider
 from cask_watch.output._html_templates import render_html_document
 from cask_watch.output.formatting import clean_product_name, format_product_label
 from cask_watch.providers.lcbo import build_lcbo_thumbnail_url
-
-ReportStyle = Literal["amber", "editorial", "bento"]
-VALID_STYLES: tuple[ReportStyle, ...] = ("amber", "editorial", "bento")
 
 
 def build_report_payload(result: ComparisonResult) -> dict:
@@ -95,6 +87,9 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
         "thumbnail_url": row.thumbnail_url or build_lcbo_thumbnail_url(p.sku),
         "buzz_sources": p.buzz_sources,
         "buzz_notes": p.buzz_notes or "",
+        "tasting_notes": p.tasting_notes or "",
+        "community_reviews": p.community_reviews,
+        "tier": p.tier or "core",
         "lcbo": lcbo_data,
         "cn": cn_data,
         "links": {
@@ -109,12 +104,9 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
     }
 
 
-def to_html(result: ComparisonResult, style: ReportStyle = "amber") -> str:
-    """Render a standalone interactive HTML comparison report in the chosen visual style."""
-    if style not in VALID_STYLES:
-        raise ValueError(f"Unknown HTML report style '{style}'. Valid options: {VALID_STYLES}")
-
+def to_html(result: ComparisonResult) -> str:
+    """Render a standalone interactive HTML Visual Gallery comparison report."""
     payload = build_report_payload(result)
     # Escape `</` so embedded JSON can never prematurely close `<script>`
     safe_json = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
-    return render_html_document(safe_json, style=style)
+    return render_html_document(safe_json)

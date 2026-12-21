@@ -13,7 +13,7 @@ import typer
 from cask_watch.config.settings import Settings
 from cask_watch.models.whiskey import ComparisonResult, Provider, WhiskyCategory, WhiskyProduct
 from cask_watch.output.export import to_markdown
-from cask_watch.output.html import VALID_STYLES, ReportStyle, to_html
+from cask_watch.output.html import to_html
 from cask_watch.output.table import build_comparison_table
 from cask_watch.services.cache import PriceCache
 from cask_watch.services.discovery import (
@@ -60,7 +60,6 @@ def _root_callback(ctx: typer.Context) -> None:
             data_file=None,
             providers=None,
             output=Path("cask_watch_report.html"),
-            style="amber",
             open_browser=False,
             no_cache=False,
             no_color=False,
@@ -86,12 +85,6 @@ def compare(
         "--output",
         "-o",
         help="Report file path (.html, .md, or .json). Pass '' to skip file output.",
-    ),
-    style: str = typer.Option(
-        "amber",
-        "--style",
-        "-s",
-        help="HTML report style: 'amber' (dark lounge), 'editorial' (buyer matrix), 'bento' (bottle cards), or 'all'.",
     ),
     open_browser: bool = typer.Option(
         False,
@@ -131,11 +124,6 @@ def compare(
             console.print(f"[red]Invalid provider: {e}. Valid options: {opts}[/red]")
             raise typer.Exit(code=1)
 
-    style_key = style.strip().lower()
-    if style_key != "all" and style_key not in VALID_STYLES:
-        console.print(f"[red]Invalid style '{style}'. Choose from: {', '.join(VALID_STYLES)}, or 'all'.[/red]")
-        raise typer.Exit(code=1)
-
     with console.status(f"[bold]Querying {len(products)} whiskies concurrently (LCBO + 国内实际成交行情)...[/bold]"):
         result = asyncio.run(
             run_comparison(
@@ -150,7 +138,7 @@ def compare(
     _print_summary(console, result)
 
     if output and str(output).strip() not in ("", "."):
-        written_paths = _write_outputs(result, output, style_key)
+        written_paths = _write_outputs(result, output)
         for path in written_paths:
             console.print(f"[green]✔ Report saved to:[/green] [bold]{path.resolve()}[/bold]")
         if open_browser:
@@ -159,7 +147,7 @@ def compare(
                 webbrowser.open(target.resolve().as_uri())
 
 
-def _write_outputs(result: ComparisonResult, output: Path, style_key: str) -> list[Path]:
+def _write_outputs(result: ComparisonResult, output: Path) -> list[Path]:
     suffix = output.suffix.lower()
     if suffix == ".json":
         output.parent.mkdir(parents=True, exist_ok=True)
@@ -171,21 +159,10 @@ def _write_outputs(result: ComparisonResult, output: Path, style_key: str) -> li
         output.write_text(to_markdown(result), encoding="utf-8")
         return [output]
 
-    # Default to HTML report(s)
+    # Default to HTML report
     base_out = output if suffix == ".html" else output.with_suffix(".html")
     base_out.parent.mkdir(parents=True, exist_ok=True)
-
-    if style_key == "all":
-        written: list[Path] = []
-        stem = base_out.stem
-        for s in VALID_STYLES:
-            p = base_out.with_name(f"{stem}_{s}.html")
-            p.write_text(to_html(result, style=s), encoding="utf-8")
-            written.append(p)
-        return written
-
-    chosen_style: ReportStyle = style_key  # type: ignore[assignment]
-    base_out.write_text(to_html(result, style=chosen_style), encoding="utf-8")
+    base_out.write_text(to_html(result), encoding="utf-8")
     return [base_out]
 
 
@@ -263,12 +240,6 @@ def discover(
         "-o",
         help="Report file path (.html, .md, or .json). Pass '' to skip file output.",
     ),
-    style: str = typer.Option(
-        "amber",
-        "--style",
-        "-s",
-        help="HTML report style: 'amber', 'editorial', 'bento', or 'all'.",
-    ),
     open_browser: bool = typer.Option(
         False,
         "--open",
@@ -305,11 +276,6 @@ def discover(
     sort_key = sort.strip().lower()
     if sort_key not in ("value", "discount", "rank"):
         console.print("[red]Invalid sort. Choose from: value, discount, rank[/red]")
-        raise typer.Exit(code=1)
-
-    style_key = style.strip().lower()
-    if style_key != "all" and style_key not in VALID_STYLES:
-        console.print(f"[red]Invalid style '{style}'. Choose from: {', '.join(VALID_STYLES)}, or 'all'.[/red]")
         raise typer.Exit(code=1)
 
     curated: list[WhiskyProduct] = []
@@ -392,7 +358,7 @@ def discover(
     _print_summary(console, result)
 
     if output and str(output).strip() not in ("", "."):
-        written_paths = _write_outputs(result, output, style_key)
+        written_paths = _write_outputs(result, output)
         for path in written_paths:
             console.print(f"[green]✔ Report saved to:[/green] [bold]{path.resolve()}[/bold]")
         if open_browser:
