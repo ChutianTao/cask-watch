@@ -4,8 +4,10 @@ on:
   push:
     branches: ["main"]
   schedule:
-    # Daily at 13:00 UTC (08:00 EST / 09:00 EDT)
-    - cron: "0 13 * * *"
+    # Twice weekly on Mon & Fri at 14:30 UTC (09:30 EST / 10:30 EDT):
+    # - Monday catches new LCBO retail LTO promotional turns (Mon–Sun cycles)
+    # - Friday catches weekend promos & fresh CN e-commerce deal prices
+    - cron: "30 14 * * 1,5"
   workflow_dispatch:
 
 permissions:

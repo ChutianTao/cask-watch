@@ -5,7 +5,7 @@
 Multi-region whisky price comparison CLI & interactive Visual Gallery report generator. Compares **LCBO (Ontario)** real-time tax-in retail & promo prices against **Chinese actual street/deal transaction prices** (京东自营 / 天猫 / 拼多多近期好价中位数) on a unified **750ml CAD** basis.
 
 > ### [打开最新在线交互式比价画廊 →](https://chutiantao.github.io/cask-watch/)
-> 由 GitHub Actions 每日定时（UTC 13:00）自动抓取 LCBO 实时价与国内好价并发布到 GitHub Pages，在手机 GitHub App 或浏览器中一键直达。
+> 由 GitHub Actions 每周一、五（多伦多时间 9:30 / 夏令时 10:30，贴合 LCBO 周一换档的零售 LTO 促销周期与周末前买酒高峰）自动抓取 LCBO 实时价与国内好价并发布到 GitHub Pages，在手机 GitHub App 或浏览器中一键直达。
 
 ## Highlights
 
@@ -63,7 +63,7 @@ LCBO Coveo Discovery (`discover`) ───────────┘          
 ## Project Structure
 
 ```text
-.github/workflows/pages.yml   # Daily & on-push GitHub Pages auto-deploy workflow
+.github/workflows/pages.yml   # Mon/Fri & on-push GitHub Pages auto-deploy workflow
 src/cask_watch/
 ├── config/                   # Pydantic settings & defaults
 ├── data/hot_skus.json        # 90 curated SKUs (30 core + 60 extended) with tasting notes & reviews
