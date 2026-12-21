@@ -7,7 +7,7 @@ def render_html_document(payload_json: str) -> str:
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>CaskWatch · 威士忌跨区视觉比价画廊</title>
+<title>CaskWatch · 威士忌跨区比价</title>
 <style>
 {_GALLERY_CSS}
 </style>
@@ -777,7 +777,7 @@ _CLIENT_APP_JS = r"""
           <div class="gal-brand">
             <div class="gal-mark" aria-hidden="true">C</div>
             <div>
-              <h1 class="gal-h1">CaskWatch 威士忌视觉比价画廊</h1>
+              <h1 class="gal-h1">CaskWatch</h1>
               <div class="gal-sub">安省 LCBO 含税实价 vs 国内京东/天猫真实好价中位 · 统一折算 750ml · 更新于 ${esc(RAW.generated_at)}</div>
             </div>
           </div>
