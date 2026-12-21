@@ -28,6 +28,7 @@ def _sample_result() -> ComparisonResult:
         name="12 Year Old Single Malt Scotch Whisky",
         name_cn="格兰菲迪12年单一麦芽威士忌",
         category=WhiskyCategory.SINGLE_MALT,
+        tags=["Scotch", "Single Malt"],
         age_years=12,
         volume_ml=750,
         abv=40.0,

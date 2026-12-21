@@ -18,6 +18,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -53,6 +57,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 40.0,
@@ -87,6 +95,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -123,6 +135,10 @@
       "单桶"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -164,6 +180,10 @@
       "科里"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 46.0,
@@ -206,6 +226,10 @@
       "传奇"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 48.0,
@@ -262,6 +286,10 @@
       520
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 48.0,
@@ -298,6 +326,10 @@
       "斯图瑞"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 46.3,
@@ -333,6 +365,10 @@
       "桶强"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -366,6 +402,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 43.0,
@@ -399,6 +439,10 @@
       "烟熏"
     ],
     "category": "Blended Malt",
+    "tags": [
+      "Scotch",
+      "Blended Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 40.0,
@@ -437,6 +481,9 @@
       "卢世涛"
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -483,6 +530,10 @@
       485
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 45.0,
@@ -524,6 +575,10 @@
       "master"
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 43.0,
@@ -560,6 +615,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 14,
     "volume_ml": 750,
     "abv": 43.0,
@@ -599,6 +658,10 @@
       "雪莉桶"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -647,6 +710,10 @@
       690
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -682,6 +749,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
@@ -717,6 +788,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 700,
     "abv": 46.0,
@@ -755,6 +830,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 700,
     "abv": 46.0,
@@ -794,6 +873,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 700,
     "abv": 46.0,
@@ -844,6 +927,10 @@
       650
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 60.0,
@@ -880,6 +967,10 @@
       "雪茄"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -917,6 +1008,10 @@
       "原酒"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 14,
     "volume_ml": 750,
     "abv": 46.0,
@@ -951,6 +1046,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -988,6 +1087,10 @@
       "25年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
@@ -1025,6 +1128,10 @@
       "12年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 16,
     "volume_ml": 750,
     "abv": 43.0,
@@ -1071,6 +1178,10 @@
       360
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 50.0,
@@ -1116,6 +1227,10 @@
       550
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 45.0,
@@ -1165,6 +1280,10 @@
       510
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 500,
     "abv": 51.4,
@@ -1203,6 +1322,10 @@
       "波特"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1242,6 +1365,10 @@
       "雪莉"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 14,
     "volume_ml": 750,
     "abv": 46.0,
@@ -1280,6 +1407,10 @@
       "select"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 43.0,
@@ -1319,6 +1450,10 @@
       "乌干达"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 5,
     "volume_ml": 750,
     "abv": 47.4,
@@ -1352,6 +1487,10 @@
       "23年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 13,
     "volume_ml": 750,
     "abv": 46.0,
@@ -1392,6 +1531,10 @@
       "库尔角"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 46.0,
@@ -1428,6 +1571,10 @@
       "原酒"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1466,6 +1613,10 @@
       "克里尼利基"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1504,6 +1655,10 @@
       "美橡"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1539,6 +1694,10 @@
       "10年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 46.0,
@@ -1572,6 +1731,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 16,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1607,6 +1770,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1640,6 +1807,10 @@
       "distillers"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 14,
     "volume_ml": 750,
     "abv": 43.0,
@@ -1672,6 +1843,10 @@
       "冬日"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 43.0,
@@ -1707,6 +1882,10 @@
       "旅行"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1741,6 +1920,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1781,6 +1964,9 @@
       480
     ],
     "category": "Single Malt",
+    "tags": [
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 50.0,
@@ -1824,6 +2010,9 @@
       1100
     ],
     "category": "Single Malt",
+    "tags": [
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 59.4,
@@ -1863,6 +2052,10 @@
       "1000ml"
     ],
     "category": "Blended",
+    "tags": [
+      "Scotch",
+      "Blended"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1901,6 +2094,10 @@
       "1000ml"
     ],
     "category": "Blended",
+    "tags": [
+      "Scotch",
+      "Blended"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1938,6 +2135,10 @@
       "生肖"
     ],
     "category": "Blended",
+    "tags": [
+      "Scotch",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 40.0,
@@ -1974,6 +2175,10 @@
       "1000ml"
     ],
     "category": "Irish",
+    "tags": [
+      "Irish",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 40.0,
@@ -2008,6 +2213,10 @@
       "黑标"
     ],
     "category": "Irish",
+    "tags": [
+      "Irish",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 40.0,
@@ -2050,6 +2259,9 @@
       580
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 46.0,
@@ -2091,6 +2303,10 @@
       215
     ],
     "category": "Irish",
+    "tags": [
+      "Irish",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 46.0,
@@ -2133,6 +2349,10 @@
       460
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Blended Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 43.0,
@@ -2178,6 +2398,9 @@
       430
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 45.0,
@@ -2220,6 +2443,10 @@
       "知多"
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2259,6 +2486,10 @@
       "白州"
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Blended"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 43.0,
@@ -2293,6 +2524,10 @@
       "50ml"
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2327,6 +2562,10 @@
       "50ml"
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2367,6 +2606,10 @@
       300
     ],
     "category": "Canadian",
+    "tags": [
+      "Canadian",
+      "Rye"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2409,6 +2652,10 @@
       290
     ],
     "category": "Canadian",
+    "tags": [
+      "Canadian",
+      "Rye"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 45.0,
@@ -2450,6 +2697,9 @@
       380
     ],
     "category": "Canadian",
+    "tags": [
+      "Canadian"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 40.0,
@@ -2492,6 +2742,10 @@
       440
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 55.8,
@@ -2534,6 +2788,10 @@
       330
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 46.3,
@@ -2574,6 +2832,10 @@
       320
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2613,6 +2875,10 @@
       380
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 700,
     "abv": 43.0,
@@ -2653,6 +2919,10 @@
       270
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2688,6 +2958,10 @@
       "泥煤"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 46.0,
@@ -2729,6 +3003,10 @@
       220
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 46.3,
@@ -2767,6 +3045,10 @@
       "美橡"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2802,6 +3084,10 @@
       "泥煤"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 14,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2836,6 +3122,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 44.0,
@@ -2873,6 +3163,10 @@
       "三桶"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2908,6 +3202,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 40.0,
@@ -2947,6 +3245,10 @@
       "18年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 15,
     "volume_ml": 750,
     "abv": 43.0,
@@ -2981,6 +3283,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 43.0,
@@ -3014,6 +3320,10 @@
       "21年"
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 40.0,
@@ -3049,6 +3359,10 @@
       390
     ],
     "category": "Single Malt",
+    "tags": [
+      "Scotch",
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 46.4,
@@ -3090,6 +3404,9 @@
       285
     ],
     "category": "Single Malt",
+    "tags": [
+      "Single Malt"
+    ],
     "age_years": null,
     "volume_ml": 700,
     "abv": 41.0,
@@ -3126,6 +3443,10 @@
       "水楢"
     ],
     "category": "Blended",
+    "tags": [
+      "Scotch",
+      "Blended"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 40.0,
@@ -3161,6 +3482,10 @@
       "金方"
     ],
     "category": "Blended",
+    "tags": [
+      "Scotch",
+      "Blended"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 40.0,
@@ -3200,6 +3525,9 @@
       370
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 40.0,
@@ -3239,6 +3567,9 @@
       780
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": 7,
     "volume_ml": 750,
     "abv": 58.7,
@@ -3281,6 +3612,9 @@
       700
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": 12,
     "volume_ml": 750,
     "abv": 58.8,
@@ -3323,6 +3657,9 @@
       490
     ],
     "category": "Irish",
+    "tags": [
+      "Irish"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 46.0,
@@ -3362,6 +3699,10 @@
       1200
     ],
     "category": "Japanese",
+    "tags": [
+      "Japanese",
+      "Single Malt"
+    ],
     "age_years": 10,
     "volume_ml": 700,
     "abv": 45.0,
@@ -3400,6 +3741,10 @@
       420
     ],
     "category": "Canadian",
+    "tags": [
+      "Canadian",
+      "Rye"
+    ],
     "age_years": null,
     "volume_ml": 750,
     "abv": 48.0,
@@ -3441,6 +3786,9 @@
       560
     ],
     "category": "Canadian",
+    "tags": [
+      "Canadian"
+    ],
     "age_years": 18,
     "volume_ml": 750,
     "abv": 40.0,

@@ -5,7 +5,7 @@ from decimal import Decimal
 from enum import Enum
 from typing import Optional
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 
 def _utc_now() -> datetime:
@@ -55,6 +55,7 @@ class WhiskyProduct(BaseModel):
     cn_ref_cny: Optional[int] = None
     cn_ref_range_cny: Optional[ tuple[int, int] ] = None
     category: WhiskyCategory
+    tags: list[str] = Field(default_factory=list)
     age_years: Optional[int] = None
     volume_ml: int = 750
     abv: Optional[float] = None
@@ -71,6 +72,21 @@ class WhiskyProduct(BaseModel):
     lcbo_rating: Optional[float] = None
     lcbo_review_count: Optional[int] = None
     discovery_source: Optional[str] = None
+
+    @model_validator(mode="after")
+    def _ensure_tags(self) -> "WhiskyProduct":
+        if not self.tags:
+            self.tags = [self.category.value]
+        else:
+            seen: set[str] = set()
+            deduped: list[str] = []
+            for t in self.tags:
+                clean = str(t).strip()
+                if clean and clean not in seen:
+                    seen.add(clean)
+                    deduped.append(clean)
+            self.tags = deduped or [self.category.value]
+        return self
 
 
 class DealSample(BaseModel):

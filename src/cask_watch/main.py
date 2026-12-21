@@ -382,7 +382,7 @@ def list_skus(
     table.add_column("English Name")
     table.add_column("Age", justify="right")
     table.add_column("Vol", justify="right")
-    table.add_column("Category")
+    table.add_column("Tags")
 
     for p in products:
         table.add_row(
@@ -392,7 +392,7 @@ def list_skus(
             p.name,
             f"{p.age_years}yr" if p.age_years else "NAS",
             f"{p.volume_ml}ml",
-            p.category.value if isinstance(p.category, WhiskyCategory) else str(p.category),
+            ", ".join(p.tags),
         )
 
     console.print(table)

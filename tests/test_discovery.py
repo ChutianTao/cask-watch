@@ -16,6 +16,7 @@ from cask_watch.services.discovery import (
     discover_lcbo_whiskies,
     extract_age_years,
     infer_whisky_category,
+    infer_whisky_tags,
 )
 from cask_watch.services.orchestrator import run_comparison
 
@@ -34,6 +35,37 @@ def test_infer_whisky_category():
     assert infer_whisky_category(["Products|Spirits|Whisky|Irish Whiskey"], "Redbreast 12") == WhiskyCategory.IRISH
     assert infer_whisky_category(["Products|Spirits|Whisky|American Whiskey"], "Maker's Mark Bourbon") == WhiskyCategory.BOURBON
     assert infer_whisky_category(["Products|Spirits|Whisky|Canadian Whisky"], "Crown Royal") == WhiskyCategory.CANADIAN
+
+
+def test_infer_whisky_tags():
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Scotch Whisky|Islay Single Malt Scotch Whisky"],
+        "Bowmore 12 Year Old Islay Single Malt Scotch Whisky",
+    ) == ["Scotch", "Single Malt"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Canadian Whisky"],
+        "Lot No. 40 Dark Oak Canadian Rye Whisky",
+    ) == ["Canadian", "Rye"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Canadian Whisky"],
+        "Reifel Rye Whisky",
+    ) == ["Canadian", "Rye"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Canadian Whisky"],
+        "Red Bank Whisky",
+    ) == ["Canadian"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Japanese & International Whiskey"],
+        "Nikka Miyagikyo Single Malt Whisky",
+    ) == ["Japanese", "Single Malt"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|Japanese & International Whiskey"],
+        "Kavalan Solist Single Malt Whisky",
+    ) == ["Single Malt"]
+    assert infer_whisky_tags(
+        ["Products|Spirits|Whisky|American Whiskey"],
+        "Bulleit 95 Rye Whiskey",
+    ) == ["Rye"]
 
 
 def test_build_cn_matching_fields_known_and_unknown_brands():

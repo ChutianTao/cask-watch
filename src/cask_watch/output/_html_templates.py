@@ -565,7 +565,7 @@ _CLIENT_APP_JS = r"""
     rateCny: RAW.rate_cny_to_cad || 0.19,
     rateGbp: RAW.rate_gbp_to_cad || 1.72,
     scope: 'all',           // 'core' (小名单) | 'all' (大名单)
-    category: 'ALL',        // 'ALL' | WhiskyCategory (toggleable back to 'ALL')
+    tags: new Set(),        // Multi-select AND tag filter (empty = ALL)
     views: new Set(),       // Independent multi-select toggles: 'SALE' | 'GOOD_VAL' | 'UNDER_90' | 'CA_WIN'
     focusedSku: null,       // Clicking a promo spotlight chip focuses/toggles that SKU
     saleExpanded: false,    // Collapsed by default: show first 4 on-sale chips (1 row) for aligned height
@@ -621,7 +621,7 @@ _CLIENT_APP_JS = r"""
   }
 
   function clearFilters() {
-    state.category = 'ALL';
+    state.tags.clear();
     state.views.clear();
     state.focusedSku = null;
     state.query = '';
@@ -629,7 +629,14 @@ _CLIENT_APP_JS = r"""
   }
 
   function hasActiveFilters() {
-    return state.category !== 'ALL' || state.views.size > 0 || state.focusedSku !== null || state.query.trim() !== '';
+    return state.tags.size > 0 || state.views.size > 0 || state.focusedSku !== null || state.query.trim() !== '';
+  }
+
+  const TAG_ORDER = ['Single Malt', 'Scotch', 'Japanese', 'Irish', 'Canadian', 'Rye', 'Bourbon', 'Blended Malt', 'Blended'];
+
+  function itemTags(it) {
+    if (Array.isArray(it.tags) && it.tags.length > 0) return it.tags;
+    return it.category ? [it.category] : [];
   }
 
   function computeItems() {
@@ -694,7 +701,12 @@ _CLIENT_APP_JS = r"""
     const q = state.query.trim().toLowerCase();
     let list = enriched.filter(it => {
       if (state.focusedSku && it.sku !== state.focusedSku) return false;
-      if (state.category !== 'ALL' && it.category !== state.category) return false;
+      if (state.tags.size > 0) {
+        const itTags = itemTags(it);
+        for (const t of state.tags) {
+          if (!itTags.includes(t)) return false;
+        }
+      }
       if (state.views.has('SALE') && !it._isOnSale) return false;
       if (state.views.has('GOOD_VAL') && (it._ratio == null || it._ratio > 1.5)) return false;
       if (state.views.has('UNDER_90')) {
@@ -702,7 +714,7 @@ _CLIENT_APP_JS = r"""
       }
       if (state.views.has('CA_WIN') && it._winner !== 'CA') return false;
       if (q) {
-        const hay = (it.brand + ' ' + it.label_en + ' ' + it.name_cn + ' ' + it.tasting_notes + ' ' + (it.community_reviews || []).join(' ') + ' ' + it.buzz_notes + ' ' + it.category + ' ' + it.sku).toLowerCase();
+        const hay = (it.brand + ' ' + it.label_en + ' ' + it.name_cn + ' ' + it.tasting_notes + ' ' + (it.community_reviews || []).join(' ') + ' ' + it.buzz_notes + ' ' + itemTags(it).join(' ') + ' ' + it.sku).toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -745,8 +757,12 @@ _CLIENT_APP_JS = r"""
     return { total: all.length, onSaleItems, onSaleCnt: onSaleItems.length, goodValueCnt, cnWins: cnWins.length, caWins: caWins.length, noCnCnt, topCn, topCa };
   }
 
-  function categoriesFrom(all) {
-    return ['ALL', ...Array.from(new Set(all.map(i => i.category)))];
+  function tagsFrom(all) {
+    const present = new Set();
+    all.forEach(i => itemTags(i).forEach(t => present.add(t)));
+    const ordered = TAG_ORDER.filter(t => present.has(t));
+    const extras = Array.from(present).filter(t => !TAG_ORDER.includes(t)).sort();
+    return ['ALL', ...ordered, ...extras];
   }
 
   function renderCard(it) {
@@ -767,7 +783,7 @@ _CLIENT_APP_JS = r"""
       <article class="bcard ${isOpen ? 'open' : ''} ${it._isOnSale ? 'is-sale' : ''}">
         <div class="bcard-stage">
           <div class="float-top-left">
-            <span class="float-pill">${esc(it.category)}</span>
+            ${itemTags(it).map(t => `<span class="float-pill">${esc(t)}</span>`).join('')}
             <span class="float-pill mono">${it.age_years ? it.age_years + '年' : 'NAS'}${it.abv ? ' · ' + it.abv + '%' : ''}</span>
           </div>
           ${fwin}
@@ -892,9 +908,9 @@ _CLIENT_APP_JS = r"""
     const all = (hasExtended && state.scope === 'core') ? coreItems : allComputed;
     const discSaleCount = allComputed.filter(i => i._isOnSale).length;
     const discTopCount = allComputed.length - discSaleCount;
-    const cats = categoriesFrom(all);
-    if (state.category !== 'ALL' && !cats.includes(state.category)) {
-      state.category = 'ALL';
+    const cats = tagsFrom(all);
+    for (const t of Array.from(state.tags)) {
+      if (!cats.includes(t)) state.tags.delete(t);
     }
     const visible = filterAndSort(all, preserveOrder);
     const stats = summarize(all);
@@ -1059,9 +1075,12 @@ _CLIENT_APP_JS = r"""
 
         <section class="controls-panel" aria-label="筛选与排序">
           <div class="controls-row">
-            <div class="filter-group" role="group" aria-label="品类筛选">
-              <span class="filter-label">品类</span>
-              ${cats.map(c => `<button type="button" class="chip ${state.category === c ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${state.category === c ? 'true' : 'false'}">${c === 'ALL' ? '全部' : esc(c)}</button>`).join('')}
+            <div class="filter-group" role="group" aria-label="标签筛选（可多选组合）">
+              <span class="filter-label">标签</span>
+              ${cats.map(c => {
+                const isActive = c === 'ALL' ? state.tags.size === 0 : state.tags.has(c);
+                return `<button type="button" class="chip ${isActive ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${isActive ? 'true' : 'false'}">${c === 'ALL' ? '全部' : esc(c)}</button>`;
+              }).join('')}
             </div>
             <div class="search-sort">
               <div class="search-wrap">
@@ -1146,7 +1165,7 @@ _CLIENT_APP_JS = r"""
         state.focusedSku = null;
       } else {
         state.focusedSku = sku;
-        state.category = 'ALL';
+        state.tags.clear();
         state.views.clear();
         state.query = '';
         state.openSkus.add(sku);
@@ -1155,12 +1174,18 @@ _CLIENT_APP_JS = r"""
       return;
     }
 
-    // Category filter: click active category again toggles back to 'ALL'
+    // Tag filter: multi-select AND; clicking 'ALL' clears selection, clicking an active tag toggles it off
     const catBtn = e.target.closest('[data-cat]');
     if (catBtn) {
       const next = catBtn.getAttribute('data-cat');
       state.focusedSku = null;
-      state.category = (state.category === next) ? 'ALL' : next;
+      if (next === 'ALL') {
+        state.tags.clear();
+      } else if (state.tags.has(next)) {
+        state.tags.delete(next);
+      } else {
+        state.tags.add(next);
+      }
       render();
       return;
     }

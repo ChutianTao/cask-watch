@@ -85,6 +85,7 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
         "label_en": format_product_label(p),
         "name_cn": p.name_cn or format_product_label(p),
         "category": p.category.value,
+        "tags": list(p.tags),
         "age_years": p.age_years,
         "abv": p.abv,
         "volume_ml": p.volume_ml,

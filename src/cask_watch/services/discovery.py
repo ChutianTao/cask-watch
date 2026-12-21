@@ -193,6 +193,61 @@ def extract_age_years(name: str) -> int | None:
     return age if 3 <= age <= 50 else None
 
 
+_NON_JAPANESE_INTL_MARKERS = (
+    "indian",
+    "welsh",
+    "taiwan",
+    "kavalan",
+    "amrut",
+    "penderyn",
+    "swedish",
+    "australian",
+    "english",
+    "french",
+)
+
+
+def infer_whisky_tags(ec_categories: list[str], title: str) -> list[str]:
+    """Infer non-mutually-exclusive origin and style tags from LCBO taxonomy and title."""
+    joined = " ".join(ec_categories or []).lower()
+    t = (title or "").lower()
+    tags: list[str] = []
+
+    def _add(tag: str) -> None:
+        if tag not in tags:
+            tags.append(tag)
+
+    # Origin / Region tags
+    if "scotch" in joined or "scotch" in t:
+        _add("Scotch")
+    if "japanese" in t or (
+        "japanese" in joined and not any(m in t for m in _NON_JAPANESE_INTL_MARKERS)
+    ):
+        _add("Japanese")
+    if "irish" in joined or "irish" in t:
+        _add("Irish")
+    if "canadian" in joined or "canadian" in t:
+        _add("Canadian")
+
+    # Style / Grain tags
+    if "single malt" in joined or "single malt" in t:
+        _add("Single Malt")
+    if "blended malt" in joined or "blended malt" in t or "pure malt" in t:
+        _add("Blended Malt")
+    elif "blended" in joined or "blended" in t:
+        _add("Blended")
+    if "bourbon" in joined or "bourbon" in t or (
+        "american whiskey" in joined and "rye" not in joined and "rye" not in t
+    ):
+        _add("Bourbon")
+    if "rye" in joined or "rye" in t:
+        _add("Rye")
+
+    if not tags:
+        _add(infer_whisky_category(ec_categories, title).value)
+    return tags
+
+
 def infer_whisky_category(ec_categories: list[str], title: str) -> WhiskyCategory:
     """Map LCBO Coveo category taxonomy strings to WhiskyCategory."""
     joined = " ".join(ec_categories or []).lower()
@@ -438,6 +493,7 @@ def coveo_item_to_product_and_price(
         if isinstance(ec_cats, str):
             ec_cats = [ec_cats]
         category = infer_whisky_category(ec_cats, title)
+        tags = infer_whisky_tags(ec_cats, title)
         age_years = extract_age_years(title)
         name_cn, cn_query, cn_must, cn_exclude = build_cn_matching_fields(
             brand=brand,
@@ -455,6 +511,7 @@ def coveo_item_to_product_and_price(
             cn_must=cn_must,
             cn_exclude=cn_exclude,
             category=category,
+            tags=tags,
             age_years=age_years,
             volume_ml=volume_ml,
             abv=abv,
