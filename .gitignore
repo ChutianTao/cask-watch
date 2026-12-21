@@ -9,6 +9,8 @@ wheels/
 # Generated output
 /output/
 *report*.html
+/_site/
 
 # Virtual environments
 .venv
+comparison.md

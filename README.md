@@ -2,6 +2,9 @@
 
 Multi-region whisky price comparison CLI & interactive report generator. Compares **LCBO (Ontario)** real-time retail prices against **Chinese actual street/deal transaction prices** (京东自营 / 天猫 / 拼多多近期好价中位数) and overseas liquor sites.
 
+> **[打开最新在线交互式比价画廊 →](https://chutiantao.github.io/cask-watch/)**
+> 由 GitHub Actions 每日定时自动抓取 LCBO 实时价与国内好价并发布（支持在 GitHub App 内一键点击查看，含 30 款精选小名单 / 90 款扩展大名单切换、促销高亮、多选筛选与汇率微调）。
+
 ## Install
 
 ```bash
