@@ -37,10 +37,11 @@ jobs:
       - name: Install dependencies
         run: uv sync --frozen --no-dev
 
-      - name: Generate live HTML comparison report
+      - name: Generate live HTML reports
         run: |
           mkdir -p _site
           uv run cask-watch compare -o _site/index.html
+          uv run cask-watch discover -o _site/discover.html
           touch _site/.nojekyll
 
       - name: Upload GitHub Pages artifact

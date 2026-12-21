@@ -11,12 +11,14 @@ from cask_watch.providers.lcbo import build_lcbo_thumbnail_url
 def build_report_payload(result: ComparisonResult) -> dict:
     """Serialize ComparisonResult into a clean JSON-ready dictionary for client-side interactivity."""
     items = [_serialize_row(idx, row) for idx, row in enumerate(result.rows, start=1)]
+    is_discovery = bool(result.rows) and all(bool(row.product.discovery_source) for row in result.rows)
     return {
         "generated_at": result.generated_at.strftime("%Y-%m-%d %H:%M UTC"),
         "rate_cny_to_cad": round(float(result.rate_cny_to_cad), 4),
         "rate_gbp_to_cad": round(float(result.rate_gbp_to_cad), 4),
         "standard_volume_ml": 750,
         "overseas_volume_ml": 700,
+        "is_discovery": is_discovery,
         "items": items,
     }
 
@@ -39,6 +41,8 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
             "is_on_sale": lcbo.is_on_sale,
             "discount_cad": round(discount_cad, 2),
             "sell_rank_monthly": p.lcbo_sell_rank_monthly,
+            "rating": p.lcbo_rating,
+            "review_count": p.lcbo_review_count,
             "volume_ml": lcbo.volume_ml or p.volume_ml,
             "price_cad_750": float(lcbo.price_cad_per_750ml) if lcbo.price_cad_per_750ml is not None else None,
             "in_stock": lcbo.in_stock,
@@ -90,6 +94,7 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
         "tasting_notes": p.tasting_notes or "",
         "community_reviews": p.community_reviews,
         "tier": p.tier or "core",
+        "discovery_source": p.discovery_source,
         "lcbo": lcbo_data,
         "cn": cn_data,
         "links": {

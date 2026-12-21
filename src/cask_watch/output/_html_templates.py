@@ -56,6 +56,52 @@ h1, h2, h3 { text-wrap: balance; }
   --shadow-hover: 0 12px 28px rgba(28, 24, 21, 0.11);
   --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #9a4d0e;
 }
+body.mode-discover {
+  --bg: #edf3f6;
+  --surface-warm: #f3f8fa;
+  --line: #d4e2e8;
+  --line-strong: #b8ccd6;
+  --copper: #0f6b7a;
+  --copper-soft: #e2f3f6;
+  --copper-line: #a4d2dc;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0f6b7a;
+}
+body.mode-discover::before {
+  content: '';
+  display: block;
+  height: 4px;
+  width: 100%;
+  background: linear-gradient(90deg, #0b4f5c 0%, #0f766e 50%, #0284c7 100%);
+}
+body.mode-discover .gal-mark {
+  background: linear-gradient(145deg, #0f3d47 0%, #08242b 100%);
+  color: #5eead4;
+}
+.gal-title-row {
+  display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.discover-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  padding: 3px 10px; border-radius: 999px;
+  background: #0f6b7a; color: #f0fdfa;
+  font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.discover-badge .live-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #5eead4;
+  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25);
+}
+.discover-summary-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--copper-soft); color: var(--copper);
+  border: 1px solid var(--copper-line);
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 12.5px; font-weight: 700; white-space: nowrap;
+}
+.rating-chip {
+  color: #b45309; font-weight: 600;
+}
 ::selection { background: rgba(154, 77, 14, 0.16); color: var(--ink); }
 body {
   background: var(--bg);
@@ -667,7 +713,7 @@ _CLIENT_APP_JS = r"""
             <div class="bcard-cn">${esc(it.name_cn)}</div>
             ${it._ratio != null ? `<span class="ratio-badge mono ${ratioClass}" title="LCBO 750ml 折算价 / 国内 750ml 折算价">${it._ratio.toFixed(2)}×</span>` : ''}
           </div>
-          <div class="bcard-en">${esc(it.label_en)} · SKU #${esc(it.sku)}${it._sellRank ? ' · 月销 #' + it._sellRank : ''}</div>
+          <div class="bcard-en">${esc(it.label_en)} · SKU #${esc(it.sku)}${it._sellRank ? ' · 月销 #' + it._sellRank : ''}${it.lcbo && it.lcbo.rating != null ? ` · <span class="rating-chip">★ ${it.lcbo.rating.toFixed(1)}${it.lcbo.review_count ? ' (' + it.lcbo.review_count + '评)' : ''}</span>` : ''}</div>
 
           <div class="price-split">
             <div class="ps-col ${it._isOnSale ? 'on-sale' : ''}">
@@ -758,9 +804,16 @@ _CLIENT_APP_JS = r"""
     const cursorPos = (activeEl && typeof activeEl.selectionStart === 'number') ? activeEl.selectionStart : null;
 
     const allComputed = computeItems();
+    const isDiscover = Boolean(RAW.is_discovery);
+    document.body.classList.toggle('mode-discover', isDiscover);
+    if (isDiscover) {
+      document.title = 'CaskWatch Discover · LCBO 实时选品雷达';
+    }
     const coreItems = allComputed.filter(i => (i.tier || 'core') === 'core');
-    const hasExtended = coreItems.length > 0 && allComputed.length > coreItems.length;
+    const hasExtended = !isDiscover && coreItems.length > 0 && allComputed.length > coreItems.length;
     const all = (hasExtended && state.scope === 'core') ? coreItems : allComputed;
+    const discSaleCount = allComputed.filter(i => i._isOnSale).length;
+    const discTopCount = allComputed.length - discSaleCount;
     const cats = categoriesFrom(all);
     if (state.category !== 'ALL' && !cats.includes(state.category)) {
       state.category = 'ALL';
@@ -775,14 +828,23 @@ _CLIENT_APP_JS = r"""
       <div class="container">
         <header class="gal-header">
           <div class="gal-brand">
-            <div class="gal-mark" aria-hidden="true">C</div>
+            <div class="gal-mark" aria-hidden="true">${isDiscover ? 'D' : 'C'}</div>
             <div>
-              <h1 class="gal-h1">CaskWatch</h1>
-              <div class="gal-sub">安省 LCBO 含税实价 vs 国内京东/天猫真实好价中位 · 统一折算 750ml · 更新于 ${esc(RAW.generated_at)}</div>
+              <div class="gal-title-row">
+                <h1 class="gal-h1">CaskWatch</h1>
+                ${isDiscover ? `<span class="discover-badge"><span class="live-dot" aria-hidden="true"></span>LIVE DISCOVER</span>` : ''}
+              </div>
+              <div class="gal-sub">${isDiscover
+                ? `LCBO 实时促销 & 热销榜自动选品 · 折扣含金量 & LCBO 贝叶斯评分筛选 · 更新于 ${esc(RAW.generated_at)}`
+                : `安省 LCBO 含税实价 vs 国内京东/天猫真实好价中位 · 统一折算 750ml · 更新于 ${esc(RAW.generated_at)}`}</div>
             </div>
           </div>
           <div class="gal-header-right">
-            ${hasExtended ? `
+            ${isDiscover ? `
+            <div class="discover-summary-pill mono" title="本次 LCBO 实时选品构成">
+              实时选品 ${allComputed.length} 款 · 促销 ${discSaleCount} · 热销 ${discTopCount}
+            </div>
+            ` : (hasExtended ? `
             <div class="scope-switch" role="group" aria-label="切换榜单范围">
               <button type="button" class="scope-btn ${state.scope === 'core' ? 'active' : ''}" data-scope="core" aria-pressed="${state.scope === 'core' ? 'true' : 'false'}">
                 精选小名单 <span class="scope-count mono">${coreItems.length}</span>
@@ -791,7 +853,7 @@ _CLIENT_APP_JS = r"""
                 扩展大名单 <span class="scope-count mono">${allComputed.length}</span>
               </button>
             </div>
-            ` : ''}
+            ` : '')}
             <div class="fx-pill" role="group" aria-label="实时汇率微调">
               <label>1 CNY = <input class="mono" type="number" step="0.001" data-fx="cny" value="${state.rateCny}" aria-label="人民币兑加币汇率" /> CAD</label>
               <label>1 GBP = <input class="mono" type="number" step="0.01" data-fx="gbp" value="${state.rateGbp}" aria-label="英镑兑加币汇率" /> CAD</label>

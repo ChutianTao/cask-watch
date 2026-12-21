@@ -195,13 +195,13 @@ def discover(
         help="Discovery mode: 'hybrid' (on-sale + top sellers), 'on-sale' (LCBO promos only), or 'top' (monthly best sellers).",
     ),
     category: str = typer.Option(
-        "fine",
+        "all",
         "--category",
         "-c",
-        help="Whisky category: 'fine' (Scotch/Japanese/Irish/Bourbon), 'scotch', 'single-malt', 'japanese', 'bourbon', 'irish', or 'all'.",
+        help="Whisky category: 'all' (all whiskies), 'fine' (Scotch/Japanese/Irish/Bourbon), 'scotch', 'single-malt', 'japanese', 'bourbon', or 'irish'.",
     ),
     limit: int = typer.Option(
-        20,
+        40,
         "--limit",
         "-n",
         min=1,

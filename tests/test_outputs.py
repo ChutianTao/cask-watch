@@ -111,5 +111,48 @@ def test_to_html_renders_gallery_and_escapes_script_closing_tag():
     assert m is not None
     payload = json.loads(m.group(1).replace("<\\/", "</"))
     assert len(payload["items"]) == 1
+    assert payload["is_discovery"] is False
     assert payload["items"][0]["sku"] == "12385"
     assert payload["items"][0]["cn"]["price_cny"] == 220.0
+
+
+def test_to_html_marks_discovery_report_to_hide_tier_scope_switch():
+    base = _sample_result()
+    base_row = base.rows[0]
+    row_core = base_row.model_copy(
+        update={
+            "product": base_row.product.model_copy(
+                update={
+                    "tier": "core",
+                    "discovery_source": "on-sale",
+                    "lcbo_rating": 4.6,
+                    "lcbo_review_count": 84,
+                }
+            )
+        }
+    )
+    row_ext = base_row.model_copy(
+        update={
+            "product": base_row.product.model_copy(
+                update={"sku": "99999", "tier": "extended", "discovery_source": "top+curated"}
+            )
+        }
+    )
+    disc_result = ComparisonResult(
+        rows=[row_core, row_ext],
+        rate_cny_to_cad=0.20,
+        rate_gbp_to_cad=1.75,
+    )
+    html_out = to_html(disc_result)
+    assert "mode-discover" in html_out
+    assert "LIVE DISCOVER" in html_out
+    m = re.search(
+        r'<script id="whisky-data" type="application/json">(.*?)</script>',
+        html_out,
+        re.DOTALL,
+    )
+    assert m is not None
+    payload = json.loads(m.group(1).replace("<\\/", "</"))
+    assert payload["is_discovery"] is True
+    assert payload["items"][0]["lcbo"]["rating"] == 4.6
+    assert payload["items"][0]["lcbo"]["review_count"] == 84

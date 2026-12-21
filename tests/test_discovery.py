@@ -9,6 +9,8 @@ import pytest
 
 from cask_watch.models.whiskey import Currency, PricePoint, Provider, WhiskyCategory, WhiskyProduct
 from cask_watch.services.discovery import (
+    LCBO_RATING_PRIOR_MEAN,
+    bayesian_lcbo_rating,
     build_cn_matching_fields,
     coveo_item_to_product_and_price,
     discover_lcbo_whiskies,
@@ -204,3 +206,110 @@ def test_curated_hot_skus_json_is_valid_and_pruned():
     for over_2_5x in ("249680", "468116", "292615"):
         assert over_2_5x not in skus
     assert all(p.tasting_notes and len(p.community_reviews) >= 2 for p in products)
+
+
+def test_bayesian_lcbo_rating_shrinks_low_review_counts():
+    assert bayesian_lcbo_rating(None, None) == pytest.approx(LCBO_RATING_PRIOR_MEAN)
+    assert bayesian_lcbo_rating(5.0, 0) == pytest.approx(LCBO_RATING_PRIOR_MEAN)
+
+    one_five_star = bayesian_lcbo_rating(5.0, 1)
+    well_reviewed_good = bayesian_lcbo_rating(4.6, 100)
+    well_reviewed_poor = bayesian_lcbo_rating(3.5, 100)
+
+    assert one_five_star < 4.3
+    assert well_reviewed_good > one_five_star
+    assert well_reviewed_poor < 3.7
+
+
+@pytest.mark.asyncio
+async def test_hybrid_quota_discount_ranking_and_brand_cap():
+    def _mk_item(
+        sku: str,
+        brand: str,
+        reg: float,
+        final: float,
+        *,
+        on_sale: bool,
+        rank: int,
+        rating: float | None = 4.4,
+        reviews: int | None = 50,
+    ) -> dict:
+        raw: dict = {
+            "permanentid": sku,
+            "ec_brand": brand,
+            "ec_price": reg,
+            "ec_final_price": final,
+            "lcbo_current_offer": ["On Sale"] if on_sale else [],
+            "lcbo_unit_volume_int": 750,
+            "sell_rank_monthly": rank,
+            "is_buyable": True,
+        }
+        if on_sale:
+            raw["ec_promo_price"] = final
+        if rating is not None:
+            raw["ec_rating"] = rating
+        if reviews is not None:
+            raw["avg_reviews"] = reviews
+        return {
+            "title": f"{brand} {sku} Whisky",
+            "clickUri": f"https://www.lcbo.com/en/item-{sku}",
+            "raw": raw,
+        }
+
+    # 30 on-sale candidates:
+    # - 5 bottles of "SpamBrand" (including "The SpamBrand" variant) with huge discount
+    # - 1 deep-discount bottle ("DeepDeal", $100 -> $80, rank 3000)
+    # - 1 tiny-discount bottle ("TinyPromo", $50 -> $48, rank 100)
+    # - 23 normal on-sale bottles of distinct brands
+    sale_results = [
+        _mk_item(f"S{i}", "The SpamBrand" if i % 2 else "SpamBrand", 100.0, 75.0, on_sale=True, rank=500 + i)
+        for i in range(5)
+    ]
+    sale_results.append(
+        _mk_item("DEEP", "DeepDeal", 100.0, 80.0, on_sale=True, rank=3000, rating=4.6, reviews=80)
+    )
+    sale_results.append(
+        _mk_item("TINY", "TinyPromo", 50.0, 48.0, on_sale=True, rank=100, rating=4.2, reviews=20)
+    )
+    for i in range(23):
+        sale_results.append(
+            _mk_item(f"OS{i}", f"SaleBrand{i}", 80.0, 70.0, on_sale=True, rank=1000 + i)
+        )
+
+    # 20 non-promo top sellers + 1 on-sale item that should be excluded from top pool
+    top_results = [
+        _mk_item("DUP_SALE", "DupBrand", 70.0, 60.0, on_sale=True, rank=50),
+    ] + [
+        _mk_item(f"T{i}", f"TopBrand{i}", 65.0, 65.0, on_sale=False, rank=200 + i * 50)
+        for i in range(20)
+    ]
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        body = json.loads(request.content.decode("utf-8"))
+        if "On Sale" in body.get("aq", ""):
+            return httpx.Response(200, json={"results": sale_results})
+        return httpx.Response(200, json={"results": top_results})
+
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        products, _ = await discover_lcbo_whiskies(
+            mode="hybrid",
+            category="all",
+            limit=40,
+            client=client,
+        )
+
+    assert len(products) == 40
+    on_sale_prods = [p for p in products if p.lcbo_on_sale]
+    non_sale_prods = [p for p in products if not p.lcbo_on_sale]
+    assert len(on_sale_prods) == 25
+    assert len(non_sale_prods) == 15
+
+    # Brand cap: SpamBrand ("SpamBrand" + "The SpamBrand") capped to 3
+    spam_hits = [p for p in products if "spambrand" in p.brand.lower()]
+    assert len(spam_hits) == 3
+
+    # Deep discount beats $2 tiny promo even though tiny promo has much better sales rank
+    skus = [p.sku for p in on_sale_prods]
+    assert "DEEP" in skus
+    assert "TINY" not in skus
+    assert "DUP_SALE" not in [p.sku for p in non_sale_prods]

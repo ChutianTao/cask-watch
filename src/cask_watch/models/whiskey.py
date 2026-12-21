@@ -68,6 +68,8 @@ class WhiskyProduct(BaseModel):
     lcbo_on_sale: bool = False
     lcbo_regular_price_cad: Optional[Decimal] = None
     lcbo_sell_rank_monthly: Optional[int] = None
+    lcbo_rating: Optional[float] = None
+    lcbo_review_count: Optional[int] = None
     discovery_source: Optional[str] = None
 
 

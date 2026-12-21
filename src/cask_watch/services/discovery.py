@@ -27,6 +27,12 @@ LCBO_COVEO_URL = f"https://platform.cloud.coveo.com/rest/search/v2?organizationI
 # Public read-only search token embedded on www.lcbo.com
 LCBO_COVEO_TOKEN = "xx4463273b-5193-4f66-acb9-2ea70d470b79"
 
+# Bayesian smoothing constants for LCBO user ratings (IMDb-style weighted rating)
+LCBO_RATING_PRIOR_MEAN = 4.2
+LCBO_RATING_PRIOR_WEIGHT = 15.0
+HYBRID_SALE_SHARE = 25 / 40  # 25 on-sale + 15 non-promo top sellers at default limit=40
+DEFAULT_MAX_PER_BRAND = 3
+
 DiscoveryMode = Literal["hybrid", "on-sale", "top"]
 VALID_DISCOVERY_MODES: tuple[DiscoveryMode, ...] = ("hybrid", "on-sale", "top")
 
@@ -272,6 +278,104 @@ def _as_bool(val: object, default: bool = False) -> bool:
     return bool(val)
 
 
+def _as_float(val: object) -> float | None:
+    if val is None:
+        return None
+    try:
+        return float(val)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+
+
+def _as_int(val: object) -> int | None:
+    if val is None:
+        return None
+    try:
+        return int(float(val))  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+
+
+def bayesian_lcbo_rating(
+    rating: float | None,
+    review_count: int | None,
+    *,
+    prior_mean: float = LCBO_RATING_PRIOR_MEAN,
+    prior_weight: float = LCBO_RATING_PRIOR_WEIGHT,
+) -> float:
+    """Shrink LCBO star ratings toward a neutral prior when review_count is small.
+
+    Prevents a 1-review 5.0★ bottle from outranking a 300-review 4.7★ bottle,
+    and avoids penalizing bottles that simply have no LCBO reviews yet.
+    """
+    if rating is None or review_count is None or review_count <= 0:
+        return prior_mean
+    r = max(0.0, min(5.0, float(rating)))
+    n = float(review_count)
+    return (n * r + prior_weight * prior_mean) / (n + prior_weight)
+
+
+def _canonical_brand_key(item: dict) -> str:
+    raw = item.get("raw") or {}
+    title = (item.get("title") or "").strip()
+    brand = (raw.get("ec_brand") or (title.split()[0] if title else "unknown")).strip().lower()
+    if brand.startswith("the "):
+        brand = brand[4:].strip()
+    return brand or "unknown"
+
+
+def _is_item_on_sale(item: dict) -> bool:
+    raw = item.get("raw") or {}
+    offers = raw.get("lcbo_current_offer") or []
+    reg_price = _as_float(raw.get("ec_price"))
+    promo_price = _as_float(raw.get("ec_promo_price"))
+    return ("On Sale" in offers) or (
+        reg_price is not None and promo_price is not None and promo_price < reg_price
+    )
+
+
+def _on_sale_score(item: dict) -> float:
+    """Rank on-sale candidates by discount value first, then Bayesian LCBO rating, then sales rank."""
+    raw = item.get("raw") or {}
+    reg = _as_float(raw.get("ec_price")) or 0.0
+    promo = _as_float(raw.get("ec_promo_price"))
+    final = _as_float(raw.get("ec_final_price"))
+    eff = promo if (promo is not None and promo < reg) else (final if final is not None else reg)
+    save_cad = max(0.0, reg - eff) if reg > 0 else 0.0
+    discount_pct = (save_cad / reg) if reg > 0 else 0.0
+
+    # Discount depth: % off (e.g. 15% -> 15 pts) + capped CAD savings (e.g. $10 -> 8 pts)
+    discount_score = discount_pct * 100.0 + min(save_cad, 25.0) * 0.8
+
+    # Bayesian-smoothed LCBO rating centered at prior 4.2 (~ -6 to +6 pts)
+    eff_rating = bayesian_lcbo_rating(
+        _as_float(raw.get("ec_rating")),
+        _as_int(raw.get("avg_reviews")),
+    )
+    rating_bonus = (eff_rating - LCBO_RATING_PRIOR_MEAN) * 10.0
+
+    # Small tie-breaker for monthly sales rank (0..1 pts)
+    rank = _as_int(raw.get("sell_rank_monthly"))
+    rank_bonus = (1.0 / (1.0 + max(rank, 1) / 2000.0)) if (rank is not None and rank > 0) else 0.0
+
+    return discount_score + rating_bonus + rank_bonus
+
+
+def _top_seller_score(item: dict) -> float:
+    """Rank non-promo top sellers by LCBO sales rank combined with Bayesian LCBO rating."""
+    raw = item.get("raw") or {}
+    rank = _as_int(raw.get("sell_rank_monthly"))
+    rank_score = (10.0 / (1.0 + max(rank, 1) / 1500.0)) if (rank is not None and rank > 0) else 0.0
+
+    eff_rating = bayesian_lcbo_rating(
+        _as_float(raw.get("ec_rating")),
+        _as_int(raw.get("avg_reviews")),
+    )
+    rating_bonus = (eff_rating - LCBO_RATING_PRIOR_MEAN) * 8.0
+
+    return rank_score + rating_bonus
+
+
 def coveo_item_to_product_and_price(
     item: dict,
     curated_by_sku: dict[str, WhiskyProduct] | None = None,
@@ -305,6 +409,8 @@ def coveo_item_to_product_and_price(
     eff_dec = Decimal(str(effective_price)).quantize(Decimal("0.01")) if effective_price is not None else None
     sell_rank = raw.get("sell_rank_monthly")
     sell_rank_int = int(sell_rank) if sell_rank is not None else None
+    lcbo_rating = _as_float(raw.get("ec_rating"))
+    lcbo_review_count = _as_int(raw.get("avg_reviews"))
 
     curated = (curated_by_sku or {}).get(sku)
     if curated is not None:
@@ -316,6 +422,8 @@ def coveo_item_to_product_and_price(
                 "lcbo_on_sale": is_on_sale,
                 "lcbo_regular_price_cad": reg_dec if is_on_sale else None,
                 "lcbo_sell_rank_monthly": sell_rank_int,
+                "lcbo_rating": lcbo_rating,
+                "lcbo_review_count": lcbo_review_count,
                 "discovery_source": f"{source_tag}+curated",
             }
         )
@@ -352,6 +460,8 @@ def coveo_item_to_product_and_price(
             lcbo_on_sale=is_on_sale,
             lcbo_regular_price_cad=reg_dec if is_on_sale else None,
             lcbo_sell_rank_monthly=sell_rank_int,
+            lcbo_rating=lcbo_rating,
+            lcbo_review_count=lcbo_review_count,
             discovery_source=source_tag,
         )
 
@@ -380,15 +490,21 @@ def coveo_item_to_product_and_price(
 
 async def discover_lcbo_whiskies(
     mode: DiscoveryMode = "hybrid",
-    category: DiscoveryCategory = "fine",
-    limit: int = 20,
+    category: DiscoveryCategory = "all",
+    limit: int = 40,
     min_price_cad: float = 40.0,
     max_price_cad: float = 250.0,
     curated_products: list[WhiskyProduct] | None = None,
     settings: Settings | None = None,
     client: httpx.AsyncClient | None = None,
+    max_per_brand: int = DEFAULT_MAX_PER_BRAND,
 ) -> tuple[list[WhiskyProduct], dict[str, PricePoint]]:
     """Query LCBO's Coveo API for live on-sale and/or top-selling 700–750ml whiskies.
+
+    In ``hybrid`` mode, allocates ~5:3 slots between on-sale bottles (25 at limit=40,
+    ranked by discount value + Bayesian LCBO rating) and non-promo top sellers
+    (15 at limit=40, ranked by sales rank + Bayesian LCBO rating), capping each
+    brand to ``max_per_brand`` bottles (default 3) with automatic backfill.
 
     Returns:
         (products, preloaded_lcbo_prices_by_sku)
@@ -437,22 +553,29 @@ async def discover_lcbo_whiskies(
             ]
         return results
 
-    # Request extra headroom when filtering single-malt client-side
+    # Request extra headroom for discount re-ranking, brand capping, and single-malt filtering
     fetch_mult = 2 if category == "single-malt" else 1
 
     owned_client = client is None
     http = client or httpx.AsyncClient(timeout=cfg.provider_timeout, proxy=cfg.proxy_url)
     try:
-        raw_batches: list[tuple[str, list[dict]]] = []
+        sale_items: list[dict] = []
+        top_items: list[dict] = []
+
         if mode in ("on-sale", "hybrid"):
             sale_aq = f'{base_aq} AND @lcbo_current_offer=="On Sale"'
-            sale_items = await _fetch(http, sale_aq, min(60, limit * fetch_mult))
-            raw_batches.append(("on-sale", sale_items))
+            sale_items = await _fetch(http, sale_aq, min(100, max(60, limit * 2 * fetch_mult)))
+            sale_items.sort(key=_on_sale_score, reverse=True)
 
         if mode in ("top", "hybrid"):
             top_aq = f"{base_aq} AND @sell_rank_monthly>0"
-            top_items = await _fetch(http, top_aq, min(80, limit * fetch_mult))
-            raw_batches.append(("top", top_items))
+            raw_top = await _fetch(http, top_aq, min(120, max(80, limit * 2 * fetch_mult)))
+            if mode == "hybrid":
+                # Keep top-seller pool strictly non-promo in hybrid mode
+                top_items = [it for it in raw_top if not _is_item_on_sale(it)]
+            else:
+                top_items = raw_top
+            top_items.sort(key=_top_seller_score, reverse=True)
     finally:
         if owned_client:
             await http.aclose()
@@ -460,13 +583,21 @@ async def discover_lcbo_whiskies(
     products: list[WhiskyProduct] = []
     preloaded: dict[str, PricePoint] = {}
     seen: set[str] = set()
+    brand_counts: dict[str, int] = {}
 
-    for tag, items in raw_batches:
+    def _pick(items: list[dict], tag: str, quota: int, *, enforce_brand_cap: bool) -> int:
+        picked = 0
         for item in items:
+            if picked >= quota or len(products) >= limit:
+                break
             sku = str((item.get("raw") or {}).get("permanentid") or "").strip()
             if not sku or sku in seen:
                 continue
+            bkey = _canonical_brand_key(item)
+            if enforce_brand_cap and max_per_brand > 0 and brand_counts.get(bkey, 0) >= max_per_brand:
+                continue
             seen.add(sku)
+            brand_counts[bkey] = brand_counts.get(bkey, 0) + 1
             prod, price_pt = coveo_item_to_product_and_price(
                 item,
                 curated_by_sku=curated_by_sku,
@@ -475,9 +606,32 @@ async def discover_lcbo_whiskies(
             products.append(prod)
             if price_pt is not None:
                 preloaded[sku] = price_pt
-            if len(products) >= limit:
-                break
-        if len(products) >= limit:
-            break
+            picked += 1
+        return picked
+
+    if mode == "hybrid":
+        sale_quota = round(limit * HYBRID_SALE_SHARE)
+        top_quota = limit - sale_quota
+        # Pass 1: honor 25:15 (5:3) quota with per-brand cap
+        _pick(sale_items, "on-sale", sale_quota, enforce_brand_cap=True)
+        _pick(top_items, "top", top_quota, enforce_brand_cap=True)
+        # Pass 2: backfill any unfilled slots (e.g. fewer than 25 on-sale bottles) still with brand cap
+        if len(products) < limit:
+            _pick(top_items, "top", limit - len(products), enforce_brand_cap=True)
+        if len(products) < limit:
+            _pick(sale_items, "on-sale", limit - len(products), enforce_brand_cap=True)
+        # Pass 3: relax brand cap only if still under limit (e.g. narrow category)
+        if len(products) < limit:
+            _pick(sale_items, "on-sale", limit - len(products), enforce_brand_cap=False)
+        if len(products) < limit:
+            _pick(top_items, "top", limit - len(products), enforce_brand_cap=False)
+    elif mode == "on-sale":
+        _pick(sale_items, "on-sale", limit, enforce_brand_cap=True)
+        if len(products) < limit:
+            _pick(sale_items, "on-sale", limit - len(products), enforce_brand_cap=False)
+    else:
+        _pick(top_items, "top", limit, enforce_brand_cap=True)
+        if len(products) < limit:
+            _pick(top_items, "top", limit - len(products), enforce_brand_cap=False)
 
     return products, preloaded
