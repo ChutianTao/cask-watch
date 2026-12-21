@@ -3,6 +3,11 @@ name: Deploy Interactive Report to GitHub Pages
 on:
   push:
     branches: ["main"]
+    paths-ignore:
+      - "README.md"
+      - "tests/**"
+      - ".gitignore"
+      - "*.md"
   schedule:
     # Twice weekly on Mon & Fri at 14:30 UTC (09:30 EST / 10:30 EDT):
     # - Monday catches new LCBO retail LTO promotional turns (Mon–Sun cycles)
