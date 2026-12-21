@@ -563,7 +563,8 @@ async def discover_lcbo_whiskies(
     curated_by_sku = {p.sku: p for p in (curated_products or [])}
 
     base_aq = (
-        f"{_CATEGORY_AQ[category]}"
+        f'@source=="ProductsEN"'
+        f" AND {_CATEGORY_AQ[category]}"
         f" AND @lcbo_unit_volume_int>=700 AND @lcbo_unit_volume_int<=750"
         f" AND @is_buyable==true"
         f" AND @ec_final_price>={min_price_cad}"

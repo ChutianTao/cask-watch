@@ -164,7 +164,7 @@ class LcboProvider(BaseProvider):
                 LCBO_COVEO_URL,
                 headers={"Authorization": f"Bearer {LCBO_COVEO_TOKEN}"},
                 json={
-                    "aq": f'@permanentid=="{product.sku}"',
+                    "aq": f'@source=="ProductsEN" AND @permanentid=="{product.sku}"',
                     "numberOfResults": 1,
                 },
             )
