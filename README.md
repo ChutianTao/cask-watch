@@ -1,9 +1,21 @@
 # CaskWatch
 
-Multi-region whisky price comparison CLI & interactive report generator. Compares **LCBO (Ontario)** real-time retail prices against **Chinese actual street/deal transaction prices** (京东自营 / 天猫 / 拼多多近期好价中位数) and overseas liquor sites.
+[![Deploy Interactive Report](https://github.com/ChutianTao/cask-watch/actions/workflows/pages.yml/badge.svg)](https://github.com/ChutianTao/cask-watch/actions/workflows/pages.yml)
 
-> **[打开最新在线交互式比价画廊 →](https://chutiantao.github.io/cask-watch/)**
-> 由 GitHub Actions 每日定时自动抓取 LCBO 实时价与国内好价并发布（支持在 GitHub App 内一键点击查看，含 30 款精选小名单 / 90 款扩展大名单切换、促销高亮、多选筛选与汇率微调）。
+Multi-region whisky price comparison CLI & interactive Visual Gallery report generator. Compares **LCBO (Ontario)** real-time tax-in retail & promo prices against **Chinese actual street/deal transaction prices** (京东自营 / 天猫 / 拼多多近期好价中位数) on a unified **750ml CAD** basis.
+
+> ### [打开最新在线交互式比价画廊 →](https://chutiantao.github.io/cask-watch/)
+> 由 GitHub Actions 每日定时（UTC 13:00）自动抓取 LCBO 实时价与国内好价并发布到 GitHub Pages，在手机 GitHub App 或浏览器中一键直达。
+
+## Highlights
+
+- **双层精选酒单（一键切换）**：
+  - **精选小名单（30 款 `core`）**：高人气且 LCBO 价差 `<2×` 的核心酒款（苏威单麦、日威、爱尔兰、调和麦芽）。
+  - **扩展大名单（90 款 `core + extended`）**：在 30 款基础上扩展 60 款国内外高口碑酒款，全部经 LCBO 现货实测且价差 `≤2.5×`，覆盖 **Single Malt（苏格兰各产区 + 台湾/印度/威尔士）、Japanese、Irish、Blended、Blended Malt、Canadian** 六大品类。
+- **LCBO 实时价格与促销高亮**：直连 LCBO Coveo API（`api.lcbo.dev` GraphQL 兜底），实时获取含税价、当期立减折扣（`On Sale`）、月销排名、容量、库存状态与官方酒瓶图。
+- **国内真实成交中位价（`cn_market`）**：聚合京东自营/天猫/拼多多近期爆料成交记录（`guangdiu.com`），自动标准化多瓶装与容量（`500ml` / `700ml` / `1L`），通过 IQR 剔除异常值与小酒版，计算 **700ml 真实成交中位价**；无近期爆料时回退参考行情。
+- **视觉比价画廊 HTML 报告**：单文件自包含交互报告，支持大小名单切换、顶部促销专区、多选可反选筛选（`LCBO 促销` / `LCBO ≤1.5× 值得买` / `口粮好价 LCBO ≤$90` / `LCBO 更便宜`）、分段排序、客观「工艺与风味」+ 两条「社区评价」、可展开好价明细抽屉，以及手填实付价/实时汇率微调（原地重算不跳序，`localStorage` 持久化）。
+- **实时发现命令（`discover`）**：无需维护清单，直接拉取 LCBO 当前促销与月度热销威士忌，自动匹配国内成交价并按划算度/立减额排序。
 
 ## Install
 
@@ -14,16 +26,16 @@ uv sync
 ## Quick Start
 
 ```bash
-# Run full comparison & generate an interactive HTML Visual Gallery report (cask_watch_report.html)
+# Run full 90-SKU comparison & generate the interactive HTML Visual Gallery (output/cask_watch_report.html)
 uv run cask-watch
+
+# Generate and open in your default browser
+uv run cask-watch compare --open
 
 # Discover live LCBO on-sale & best-selling whiskies (hybrid mode with auto CN matching)
 uv run cask-watch discover
 uv run cask-watch discover --mode on-sale --category single-malt
 uv run cask-watch discover --mode hybrid --max-ratio 1.8 --sort value --open
-
-# Generate and automatically open in your default browser
-uv run cask-watch compare --open
 
 # Export to Markdown or JSON
 uv run cask-watch compare --output comparison.md
@@ -41,19 +53,27 @@ uv run cask-watch cache-clear
 ## How It Works
 
 ```text
-hot_skus.json (30 curated SKUs) ──┐
-                                  ├──→ Concurrent Orchestrator ──┬──→ LCBO Coveo API (primary) / lcbo.dev (fallback) ──→ Retail & Promo CAD + Stock + Image
-LCBO Coveo Discovery (`discover`) ┘                              ├──→ Bank of Canada Valet API ────────────────────────→ Live FX Rates (CNY/GBP/EUR/USD → CAD)
-                                                                 ├──→ CN Market Provider ──────────────────────────────→ Actual Deal Median (CNY/700ml → CAD/750ml)
-                                                                 └──→ Link Providers ──────────────────────────────────→ Encoded Search URLs (JD/TB/SMZDM/TWE/MoM)
+hot_skus.json (30 core + 60 extended SKUs) ──┐
+                                             ├──→ Concurrent Orchestrator ──┬──→ LCBO Coveo API (primary) / lcbo.dev (fallback) ──→ Retail & Promo CAD + Stock + Image
+LCBO Coveo Discovery (`discover`) ───────────┘                              ├──→ Bank of Canada Valet API ────────────────────────→ Live FX Rates (CNY/GBP/EUR/USD → CAD)
+                                                                            ├──→ CN Market Provider ──────────────────────────────→ Actual Deal Median (CNY/700ml → CAD/750ml)
+                                                                            └──→ Link Providers ──────────────────────────────────→ Encoded Search URLs (JD/TB/SMZDM/TWE/MoM)
 ```
 
-- **LCBO (Live Prices & Promos)**: Queries LCBO's public Coveo Search API (with `api.lcbo.dev` GraphQL fallback) for real-time tax-in CAD prices, active `On Sale` promo discounts & regular prices, monthly sales ranks, bottle volume, stock status, and official bottle thumbnails.
-- **Live Discovery (`discover`)**: Pulls currently on-sale (`--mode on-sale`), monthly best-selling (`--mode top`), or combined (`--mode hybrid`) 700–750ml whiskies from LCBO by category (`fine`, `scotch`, `single-malt`, `japanese`, `irish`, `bourbon`, `all`). Reuses curated Chinese matching rules from `hot_skus.json` when matched, auto-generates CN brand/age queries for new SKUs, and supports `--max-ratio` filtering (e.g. hide bottles >1.8× CN price) and `--sort value|discount|rank`.
-- **Curated Watchlist (`hot_skus.json`)**: 30 popular, LCBO-available whiskies (Scotch Single Malt, Japanese, Irish, Blended Malt) curated for strong community demand and reasonable LCBO pricing (<2× China street price).
-- **Chinese Actual Transaction Prices (`cn_market`)**: Rather than using inflated flagship MSRP, aggregates recent verified buyer deal prices across JD Self-Operated, Tmall, and Pinduoduo via public SSR deal feeds (`guangdiu.com`), automatically normalizing multi-bottle bundles & bottle volumes (`500ml` / `700ml` / `1L`), filtering out miniatures & outliers via IQR, and computing the **median 700ml transaction price**.
-- **Live Exchange Rates**: Automatically fetches official daily CAD exchange rates from the Bank of Canada Valet API (12h cache, offline fallback, plus live slider/input adjustment inside the HTML report).
-- **Interactive HTML Reports**: Self-contained single-file `.html` reports featuring bottle photos, LCBO promo badges, automatic 700ml break-even lines (`国内打平线` / `英淘打平线`), expandable deal evidence drawers, community buzz notes (`小红书` / `Reddit` / `知乎`), and `localStorage`-persisted manual price overrides.
+## Project Structure
+
+```text
+.github/workflows/pages.yml   # Daily & on-push GitHub Pages auto-deploy workflow
+src/cask_watch/
+├── config/                   # Pydantic settings & defaults
+├── data/hot_skus.json        # 90 curated SKUs (30 core + 60 extended) with tasting notes & reviews
+├── models/                   # WhiskyProduct, PricePoint, ComparisonResult schemas
+├── providers/                # LCBO Coveo/GraphQL, CN deal aggregator, search-link providers
+├── services/                 # Async orchestrator, discovery, FX (Bank of Canada), normalizer, SQLite cache
+├── output/                   # Visual Gallery HTML generator, Rich terminal table, Markdown/JSON export
+└── main.py                   # Typer CLI entry point
+tests/                        # Unit tests (pytest)
+```
 
 ## Development & Testing
 
