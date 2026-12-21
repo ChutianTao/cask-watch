@@ -19,7 +19,7 @@ Auto-updated every **Monday & Friday at 14:30 UTC** via GitHub Actions (aligned 
 - **Upstream Pricing**: Queries LCBO's Coveo API (`api.lcbo.dev` GraphQL fallback) for live retail/promo prices, stock, sales rank, and user ratings; aggregates verified buyer deals across 京东自营, 天猫国际, and 拼多多 (`guangdiu.com`) using IQR outlier filtering to compute the **median `700 mL` street price**.
 - **Normalization**: Converts currencies via daily **Bank of Canada Valet API** exchange rates, scales `500 mL` / `700 mL` / `1 L` bottlings to `CAD / 750 mL`, and computes `700 mL` CNY break-even thresholds.
 - **Tiered Watchlist (`hot_skus.json`)**: Ships with a **30-SKU Core** list (`<2.0×` CN price) and a **90-SKU Extended** catalog (`≤2.5×` CN price) spanning Single Malt, Japanese, Irish, Blended, Blended Malt, and Canadian whiskies.
-- **Single-File HTML Reports**: Zero-dependency interactive reports — warm copper theme with Core/Extended scope toggle for `compare`, and a distinct teal `LIVE DISCOVER` theme with LCBO star ratings & promo/top-seller breakdown for `discover` — featuring active LTO promo spotlights, multi-select filters, tasting & community notes, deal-sample drawers, and `localStorage` price/FX overrides.
+- **Single-File HTML Reports**: Zero-dependency interactive reports sharing a unified warm-parchment gallery design with English-first bottle titles, LCBO star ratings & monthly sales ranks, active LTO promo spotlights, multi-select filters, tasting & community notes, deal-sample drawers, and `localStorage` price/FX overrides (`compare` adds a Core/Extended scope toggle; `discover` adds a `LIVE DISCOVER` badge & promo/top-seller breakdown).
 
 ## How `discover` Selects Bottles
 

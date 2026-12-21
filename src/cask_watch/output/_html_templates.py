@@ -56,23 +56,6 @@ h1, h2, h3 { text-wrap: balance; }
   --shadow-hover: 0 12px 28px rgba(28, 24, 21, 0.11);
   --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #9a4d0e;
 }
-body.mode-discover {
-  --bg: #edf3f6;
-  --surface-warm: #f3f8fa;
-  --line: #d4e2e8;
-  --line-strong: #b8ccd6;
-  --copper: #0f6b7a;
-  --copper-soft: #e2f3f6;
-  --copper-line: #a4d2dc;
-  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #0f6b7a;
-}
-body.mode-discover::before {
-  content: '';
-  display: block;
-  height: 4px;
-  width: 100%;
-  background: linear-gradient(90deg, #0b4f5c 0%, #0f766e 50%, #0284c7 100%);
-}
 body.mode-discover .gal-mark {
   background: linear-gradient(145deg, #0f3d47 0%, #08242b 100%);
   color: #5eead4;
@@ -80,27 +63,41 @@ body.mode-discover .gal-mark {
 .gal-title-row {
   display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
 }
-.discover-badge {
+.mode-badge {
   display: inline-flex; align-items: center; gap: 6px;
   padding: 3px 10px; border-radius: 999px;
-  background: #0f6b7a; color: #f0fdfa;
   font-size: 11px; font-weight: 700; letter-spacing: 0.06em;
-  text-transform: uppercase;
+  text-transform: uppercase; white-space: nowrap;
 }
-.discover-badge .live-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: #5eead4;
-  box-shadow: 0 0 0 3px rgba(94, 234, 212, 0.25);
+.mode-badge-discover {
+  background: #e2f3f6; color: #0b5563; border: 1px solid #a8d5df;
+}
+.mode-badge-curated {
+  background: var(--copper-soft); color: var(--copper); border: 1px solid var(--copper-line);
+}
+.mode-badge .mode-dot {
+  width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0;
+}
+.mode-badge-discover .mode-dot {
+  background: #0d9488;
+  box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.2);
+}
+.mode-badge-curated .mode-dot {
+  background: var(--copper);
+  box-shadow: 0 0 0 3px rgba(154, 77, 14, 0.16);
 }
 .discover-summary-pill {
   display: inline-flex; align-items: center; gap: 8px;
-  background: var(--copper-soft); color: var(--copper);
-  border: 1px solid var(--copper-line);
+  background: #e6f4f6; color: #0f6b7a;
+  border: 1px solid #b5dce3;
   padding: 8px 14px; border-radius: 999px;
   font-size: 12.5px; font-weight: 700; white-space: nowrap;
 }
 .rating-chip {
   color: #b45309; font-weight: 600;
+}
+.fwin-none {
+  background: rgba(76, 69, 62, 0.86); color: #f5f2eb;
 }
 ::selection { background: rgba(154, 77, 14, 0.16); color: var(--ink); }
 body {
@@ -121,12 +118,12 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
-.container { max-width: 1280px; margin: 0 auto; padding: 30px 22px; }
+.container { max-width: 1280px; margin: 0 auto; padding: 36px 24px; }
 
 /* Header */
 .gal-header {
-  display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 18px;
-  padding-bottom: 20px; margin-bottom: 22px;
+  display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 18px;
+  padding-bottom: 22px; margin-bottom: 26px;
   border-bottom: 1px solid var(--line);
 }
 .gal-brand { display: flex; align-items: center; gap: 14px; }
@@ -182,64 +179,127 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 /* Hero Overview Bento */
 .hero-bento {
-  display: grid; grid-template-columns: 1.15fr 1.15fr 1fr; gap: 16px; margin-bottom: 18px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 14px;
+  margin-bottom: 22px;
 }
-@media (max-width: 960px) { .hero-bento { grid-template-columns: 1fr; } }
+@media (max-width: 860px) {
+  .hero-bento { grid-template-columns: 1fr; }
+}
 .bento-tile {
-  background: var(--card); border-radius: 16px; padding: 18px 20px;
+  min-width: 0;
+  background: var(--card); border-radius: 16px; padding: 16px 18px;
   box-shadow: var(--shadow-card);
   display: flex; flex-direction: column; justify-content: space-between;
 }
 .tile-head {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
-  margin-bottom: 12px;
+  margin-bottom: 11px;
 }
 .tile-tag {
-  font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 999px;
-  display: inline-flex; align-items: center; gap: 5px;
+  font-size: 11.5px; font-weight: 700; padding: 3px 9px; border-radius: 999px;
+  display: inline-flex; align-items: center; gap: 5px; letter-spacing: 0.01em; white-space: nowrap;
 }
 .tag-rose { background: var(--rose-bg); color: var(--rose); }
 .tag-mint { background: var(--mint-bg); color: var(--mint); }
 .tag-warm { background: var(--copper-soft); color: var(--copper); }
-.tile-sub { font-size: 11.5px; color: var(--ink-3); }
+.tile-sub { font-size: 11px; color: var(--ink-3); white-space: nowrap; }
 
-.top-list { display: flex; flex-direction: column; gap: 9px; }
+.top-list { display: flex; flex-direction: column; }
 .top-item {
-  display: flex; justify-content: space-between; align-items: center; gap: 10px;
-  font-size: 13px; min-width: 0;
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  width: 100%; background: transparent; border: none;
+  border-bottom: 1px solid var(--line);
+  padding: 7px 5px; margin: 0 -5px; border-radius: 8px;
+  font-size: 12.5px; min-width: 0; text-align: left; cursor: pointer;
+  transition: background-color 0.15s;
+}
+.top-item:last-child { border-bottom: none; padding-bottom: 1px; }
+.top-item:hover { background: var(--surface-warm); }
+.top-item.active { background: var(--copper-soft); }
+.top-left {
+  display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1;
+}
+.top-rank {
+  width: 18px; height: 18px; border-radius: 5px; flex-shrink: 0;
+  background: var(--surface-warm); color: var(--ink-3);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-size: 10.5px; font-weight: 700;
 }
 .top-name {
   font-weight: 600; color: var(--ink);
   overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; flex: 1;
 }
-.top-val { font-size: 12.5px; font-weight: 700; white-space: nowrap; }
+.top-metrics {
+  display: inline-flex; align-items: center; gap: 6px; flex-shrink: 0; white-space: nowrap;
+}
+.top-px { font-size: 11px; color: var(--ink-3); font-weight: 500; }
+@media (max-width: 1060px) and (min-width: 861px) {
+  .top-px { display: none; }
+}
+.top-pill {
+  font-size: 11px; font-weight: 800; padding: 2px 6px; border-radius: 6px;
+}
+.top-pill-rose { background: var(--rose-bg); color: var(--rose); }
+.top-pill-mint { background: var(--mint-bg); color: var(--mint); }
 
+.split-body { display: flex; flex-direction: column; gap: 12px; flex: 1; justify-content: center; }
+.split-nums { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.split-stat { display: flex; flex-direction: column; gap: 2px; }
+.split-stat-right { text-align: right; }
+.split-stat-num { font-size: 22px; font-weight: 800; line-height: 1.1; letter-spacing: -0.02em; }
+.split-stat-lbl { font-size: 11.5px; color: var(--ink-3); font-weight: 600; }
 .split-meter {
-  height: 10px; border-radius: 999px; background: var(--rose);
-  overflow: hidden; display: flex; margin: 10px 0 10px;
+  height: 8px; border-radius: 999px; background: var(--rose);
+  overflow: hidden; display: flex;
 }
 .split-cn { background: var(--mint); height: 100%; }
-.split-labels { display: flex; justify-content: space-between; font-size: 12.5px; font-weight: 700; }
-.split-foot { font-size: 12px; color: var(--ink-3); margin-top: 8px; }
+.split-foot {
+  font-size: 11.5px; color: var(--ink-3); padding-top: 10px;
+  border-top: 1px solid var(--line);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
 
 /* Live LCBO On-Sale Spotlight */
 .sale-ribbon {
-  background: linear-gradient(135deg, #fffaf0 0%, #ffffff 70%);
-  border-radius: 16px; padding: 16px 20px;
+  background: var(--card);
+  border-radius: 16px; padding: 18px 22px;
   box-shadow: var(--shadow-card);
-  margin-bottom: 20px;
+  margin-bottom: 24px;
 }
 .sale-head {
   display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-  margin-bottom: 12px;
+  margin-bottom: 14px;
+}
+.sale-head-actions {
+  display: inline-flex; align-items: center; gap: 8px; flex-wrap: wrap;
 }
 .sale-title {
   display: inline-flex; align-items: center; gap: 6px;
   font-size: 13.5px; font-weight: 800; color: var(--copper);
 }
-.sale-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(215px, 1fr)); gap: 9px;
+.sale-grid-wrap {
+  position: relative;
 }
+.sale-grid-wrap.is-collapsed {
+  max-height: 96px;
+  overflow: hidden;
+}
+.sale-fade {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  height: 44px;
+  border: none;
+  padding: 0;
+  background: linear-gradient(to bottom, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.8) 58%, #ffffff 100%);
+  cursor: pointer;
+}
+.sale-grid {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+}
+@media (max-width: 960px) { .sale-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .sale-grid { grid-template-columns: 1fr; } }
 .sale-chip {
   display: flex; justify-content: space-between; align-items: center; gap: 8px;
   background: var(--surface-warm); border: 1px solid var(--copper-line);
@@ -263,9 +323,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 /* Filter & Search Controls */
 .controls-panel {
-  background: var(--card); border-radius: 16px; padding: 14px 18px;
-  box-shadow: var(--shadow-card); margin-bottom: 14px;
-  display: flex; flex-direction: column; gap: 11px;
+  background: var(--card); border-radius: 16px; padding: 16px 20px;
+  box-shadow: var(--shadow-card); margin-bottom: 16px;
+  display: flex; flex-direction: column; gap: 12px;
 }
 .controls-row {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
@@ -324,7 +384,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 
 /* 3-Column Bottle Gallery Grid */
 .bottle-grid {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 18px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(348px, 1fr)); gap: 22px;
 }
 @media (max-width: 420px) { .bottle-grid { grid-template-columns: 1fr; } }
 
@@ -337,12 +397,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .bcard:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); }
 
 .bcard-stage {
-  position: relative; height: 188px;
-  background: radial-gradient(ellipse at 50% 78%, #e9e0d0 0%, #f8f5ef 68%);
+  position: relative; height: 196px;
+  background: radial-gradient(ellipse at 50% 78%, #eae1d2 0%, #f9f6f0 70%);
+  border-bottom: 1px solid rgba(28, 24, 21, 0.04);
   display: flex; align-items: center; justify-content: center; padding: 16px;
 }
 .bcard.is-sale .bcard-stage {
-  background: radial-gradient(ellipse at 50% 78%, #edd8b4 0%, #fbf5e9 70%);
+  background: radial-gradient(ellipse at 50% 78%, #eedab7 0%, #fcf7ec 72%);
 }
 .bcard-stage img {
   max-height: 154px; max-width: 126px; object-fit: contain;
@@ -374,9 +435,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .fwin-ca { background: var(--rose); color: #fff; }
 .fwin-tie { background: #575049; color: #fff; }
 
-.bcard-body { padding: 16px 18px 18px; display: flex; flex-direction: column; flex: 1; }
-.bcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
-.bcard-cn { font-size: 16.5px; font-weight: 800; color: var(--ink); line-height: 1.3; }
+.bcard-body { padding: 18px 20px 20px; display: flex; flex-direction: column; flex: 1; }
+.bcard-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+.bcard-cn { font-size: 16px; font-weight: 700; color: var(--ink); line-height: 1.32; letter-spacing: -0.015em; }
 .ratio-badge {
   font-size: 12px; font-weight: 800; padding: 2px 8px; border-radius: 6px;
   background: var(--surface-warm); color: var(--ink-2); white-space: nowrap; flex-shrink: 0;
@@ -429,7 +490,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 .tasting-copy { font-size: 12.5px; color: var(--ink); line-height: 1.5; }
 .review-box {
-  background: var(--surface-warm); border-radius: 10px; padding: 9px 11px;
+  background: var(--surface-warm); border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px;
 }
 .review-head {
   display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
@@ -507,6 +568,7 @@ _CLIENT_APP_JS = r"""
     category: 'ALL',        // 'ALL' | WhiskyCategory (toggleable back to 'ALL')
     views: new Set(),       // Independent multi-select toggles: 'SALE' | 'GOOD_VAL' | 'UNDER_90' | 'CA_WIN'
     focusedSku: null,       // Clicking a promo spotlight chip focuses/toggles that SKU
+    saleExpanded: false,    // Collapsed by default: show first 4 on-sale chips (1 row) for aligned height
     query: '',
     sort: 'ca_cheaper',
     openSkus: new Set(),
@@ -679,7 +741,8 @@ _CLIENT_APP_JS = r"""
     const goodValueCnt = withBoth.filter(i => i._ratio != null && i._ratio <= 1.5).length;
     const topCn = [...withBoth].sort((a, b) => b._savingsPct - a._savingsPct).slice(0, 3);
     const topCa = [...withBoth].sort((a, b) => a._savingsPct - b._savingsPct).slice(0, 3);
-    return { total: all.length, onSaleItems, onSaleCnt: onSaleItems.length, goodValueCnt, cnWins: cnWins.length, caWins: caWins.length, topCn, topCa };
+    const noCnCnt = all.length - withBoth.length;
+    return { total: all.length, onSaleItems, onSaleCnt: onSaleItems.length, goodValueCnt, cnWins: cnWins.length, caWins: caWins.length, noCnCnt, topCn, topCa };
   }
 
   function categoriesFrom(all) {
@@ -689,12 +752,16 @@ _CLIENT_APP_JS = r"""
   function renderCard(it) {
     const isOpen = state.openSkus.has(it.sku);
     const pct = it._savingsPct;
-    let fwin = '<div class="float-win fwin-tie">基本持平</div>';
-    if (it._winner === 'CN') fwin = `<div class="float-win fwin-cn">国内省 ${pct.toFixed(0)}%</div>`;
-    else if (it._winner === 'CA') fwin = `<div class="float-win fwin-ca">LCBO 省 ${Math.abs(pct).toFixed(0)}%</div>`;
+    let fwin = '<div class="float-win fwin-none">暂无国内价</div>';
+    if (it._cnCny700 != null) {
+      fwin = '<div class="float-win fwin-tie">基本持平</div>';
+      if (it._winner === 'CN') fwin = `<div class="float-win fwin-cn">国内省 ${pct.toFixed(0)}%</div>`;
+      else if (it._winner === 'CA') fwin = `<div class="float-win fwin-ca">LCBO 省 ${Math.abs(pct).toFixed(0)}%</div>`;
+    }
 
     const ratioClass = it._ratio != null ? (it._ratio <= 1.05 ? 'great' : (it._ratio <= 1.5 ? 'good' : '')) : '';
     const discPct = (it._isOnSale && it._regPriceLocal) ? Math.round((it._discountCad / it._regPriceLocal) * 100) : 0;
+    const hasDistinctCn = Boolean(it.name_cn && it.name_cn.trim().toLowerCase() !== (it.label_en || '').trim().toLowerCase());
 
     return `
       <article class="bcard ${isOpen ? 'open' : ''} ${it._isOnSale ? 'is-sale' : ''}">
@@ -705,15 +772,15 @@ _CLIENT_APP_JS = r"""
           </div>
           ${fwin}
           ${it._isOnSale ? `<div class="float-sale mono">${ICONS.tag} LCBO 立减 $${it._discountCad.toFixed(0)}${discPct > 0 ? ' (-' + discPct + '%)' : ''}</div>` : ''}
-          <img src="${esc(it.thumbnail_url || BOTTLE_SVG)}" alt="${esc(it.name_cn)}" loading="lazy" onerror="this.onerror=null;this.src='${BOTTLE_SVG}'" />
+          <img src="${esc(it.thumbnail_url || BOTTLE_SVG)}" alt="${esc(it.label_en)}" loading="lazy" onerror="this.onerror=null;this.src='${BOTTLE_SVG}'" />
         </div>
 
         <div class="bcard-body">
           <div class="bcard-head">
-            <div class="bcard-cn">${esc(it.name_cn)}</div>
+            <div class="bcard-cn">${esc(it.label_en)}</div>
             ${it._ratio != null ? `<span class="ratio-badge mono ${ratioClass}" title="LCBO 750ml 折算价 / 国内 750ml 折算价">${it._ratio.toFixed(2)}×</span>` : ''}
           </div>
-          <div class="bcard-en">${esc(it.label_en)} · SKU #${esc(it.sku)}${it._sellRank ? ' · 月销 #' + it._sellRank : ''}${it.lcbo && it.lcbo.rating != null ? ` · <span class="rating-chip">★ ${it.lcbo.rating.toFixed(1)}${it.lcbo.review_count ? ' (' + it.lcbo.review_count + '评)' : ''}</span>` : ''}</div>
+          <div class="bcard-en">${hasDistinctCn ? esc(it.name_cn) + ' · ' : ''}SKU #${esc(it.sku)}${it._sellRank ? ' · 月销 #' + it._sellRank : ''}${it.lcbo && it.lcbo.rating != null ? ` · <span class="rating-chip">★ ${it.lcbo.rating.toFixed(1)}${it.lcbo.review_count ? ' (' + it.lcbo.review_count + '评)' : ''}</span>` : ''}</div>
 
           <div class="price-split">
             <div class="ps-col ${it._isOnSale ? 'on-sale' : ''}">
@@ -737,8 +804,9 @@ _CLIENT_APP_JS = r"""
           </div>
 
           <div class="bcard-ref mono">
-            <span>打平线: 国内 ≤ ¥${it._breakEvenCny ? it._breakEvenCny.toFixed(0) : '—'}</span>
-            <span>${it.cn && it.cn.low_cny ? '区间 ¥' + it.cn.low_cny.toFixed(0) + '~' + it.cn.high_cny.toFixed(0) : ''}</span>
+            ${it._cnCny700 != null
+              ? `<span>打平线: 国内 ≤ ¥${it._breakEvenCny ? it._breakEvenCny.toFixed(0) : '—'}</span><span>${it.cn && it.cn.low_cny ? '区间 ¥' + it.cn.low_cny.toFixed(0) + '~' + it.cn.high_cny.toFixed(0) : ''}</span>`
+              : `<span>国内暂无匹配报价 · 点下方链接直查</span><span></span>`}
           </div>
 
           <div class="notes-wrap">
@@ -760,9 +828,19 @@ _CLIENT_APP_JS = r"""
                   ${it.community_reviews.map(r => `<li>${esc(r)}</li>`).join('')}
                 </ul>
               </div>
+            ` : (it.lcbo && it.lcbo.rating != null ? `
+              <div class="review-box">
+                <div class="review-head">
+                  <span class="note-sec-label" style="margin:0;color:var(--copper)">LCBO 买家评分</span>
+                  <span class="stag mono" style="background:#fff;color:#b45309">★ ${it.lcbo.rating.toFixed(1)} / 5.0</span>
+                </div>
+                <ul class="review-list">
+                  <li>安省 LCBO 实名评价 ${it.lcbo.review_count || 0} 条${it._sellRank ? ' · 月销量排名 #' + it._sellRank : ''}</li>
+                </ul>
+              </div>
             ` : (it.buzz_sources.length ? `
               <div class="social-tags">${it.buzz_sources.map(s => `<span class="stag">${esc(buzzLabel(s))}</span>`).join('')}</div>
-            ` : '')}
+            ` : ''))}
           </div>
 
           <div class="bcard-foot">
@@ -832,7 +910,9 @@ _CLIENT_APP_JS = r"""
             <div>
               <div class="gal-title-row">
                 <h1 class="gal-h1">CaskWatch</h1>
-                ${isDiscover ? `<span class="discover-badge"><span class="live-dot" aria-hidden="true"></span>LIVE DISCOVER</span>` : ''}
+                ${isDiscover
+                  ? `<span class="mode-badge mode-badge-discover"><span class="mode-dot" aria-hidden="true"></span>LIVE DISCOVER</span>`
+                  : `<span class="mode-badge mode-badge-curated"><span class="mode-dot" aria-hidden="true"></span>CURATED LIST</span>`}
               </div>
               <div class="gal-sub">${isDiscover
                 ? `LCBO 实时促销 & 热销榜自动选品 · 折扣含金量 & LCBO 贝叶斯评分筛选 · 更新于 ${esc(RAW.generated_at)}`
@@ -863,85 +943,119 @@ _CLIENT_APP_JS = r"""
 
         <section class="hero-bento" aria-label="榜单概览">
           <div class="bento-tile">
-            <div>
-              <div class="tile-head">
-                <span class="tile-tag tag-rose">LCBO 最值得买 TOP 3</span>
-                <span class="tile-sub">750ml 同口径</span>
-              </div>
-              <div class="top-list">
-                ${stats.topCa.map(x => `
-                  <div class="top-item">
-                    <span class="top-name" title="${esc(x.name_cn)}">${esc(shortCn(x.name_cn))}</span>
-                    <span class="top-val mono" style="color:var(--rose)">$${x._lcboCad750.toFixed(0)} vs ¥${x._cnCny700.toFixed(0)} (${x._ratio.toFixed(2)}×)</span>
-                  </div>
-                `).join('')}
-              </div>
+            <div class="tile-head">
+              <span class="tile-tag tag-rose">LCBO 最值得买 TOP 3</span>
+              <span class="tile-sub">750ml 同口径</span>
+            </div>
+            <div class="top-list">
+              ${stats.topCa.map((x, idx) => `
+                <button type="button" class="top-item ${state.focusedSku === x.sku ? 'active' : ''}" data-focus-sku="${esc(x.sku)}" title="点击聚焦：${esc(x.label_en)}">
+                  <span class="top-left">
+                    <span class="top-rank mono">${idx + 1}</span>
+                    <span class="top-name">${esc(x.label_en)}</span>
+                  </span>
+                  <span class="top-metrics mono">
+                    <span class="top-px">$${x._lcboCad750.toFixed(0)} · ¥${x._cnCny700.toFixed(0)}</span>
+                    <span class="top-pill top-pill-rose">${x._ratio.toFixed(2)}×</span>
+                  </span>
+                </button>
+              `).join('')}
             </div>
           </div>
 
           <div class="bento-tile">
-            <div>
-              <div class="tile-head">
-                <span class="tile-tag tag-mint">国内买差价最大 TOP 3</span>
-                <span class="tile-sub">700ml 好价中位</span>
-              </div>
-              <div class="top-list">
-                ${stats.topCn.map(x => `
-                  <div class="top-item">
-                    <span class="top-name" title="${esc(x.name_cn)}">${esc(shortCn(x.name_cn))}</span>
-                    <span class="top-val mono" style="color:var(--mint)">¥${x._cnCny700.toFixed(0)} vs $${x._lcboCad750.toFixed(0)} (-${x._savingsPct.toFixed(0)}%)</span>
-                  </div>
-                `).join('')}
-              </div>
+            <div class="tile-head">
+              <span class="tile-tag tag-mint">国内买差价最大 TOP 3</span>
+              <span class="tile-sub">700ml 好价中位</span>
+            </div>
+            <div class="top-list">
+              ${stats.topCn.map((x, idx) => `
+                <button type="button" class="top-item ${state.focusedSku === x.sku ? 'active' : ''}" data-focus-sku="${esc(x.sku)}" title="点击聚焦：${esc(x.label_en)}">
+                  <span class="top-left">
+                    <span class="top-rank mono">${idx + 1}</span>
+                    <span class="top-name">${esc(x.label_en)}</span>
+                  </span>
+                  <span class="top-metrics mono">
+                    <span class="top-px">¥${x._cnCny700.toFixed(0)} · $${x._lcboCad750.toFixed(0)}</span>
+                    <span class="top-pill top-pill-mint">-${x._savingsPct.toFixed(0)}%</span>
+                  </span>
+                </button>
+              `).join('')}
             </div>
           </div>
 
           <div class="bento-tile">
-            <div>
-              <div class="tile-head">
-                <span class="tile-tag tag-warm">${stats.total} 款威士忌跨区分布</span>
-                <span class="tile-sub mono">1 CAD ≈ ¥${(1 / state.rateCny).toFixed(2)}</span>
+            <div class="tile-head">
+              <span class="tile-tag tag-warm">${stats.total} 款威士忌跨区分布</span>
+              <span class="tile-sub mono">1 CAD ≈ ¥${(1 / state.rateCny).toFixed(2)}</span>
+            </div>
+            <div class="split-body">
+              <div class="split-nums">
+                <div class="split-stat">
+                  <span class="split-stat-num mono" style="color:var(--mint)">${stats.cnWins}</span>
+                  <span class="split-stat-lbl">国内更便宜</span>
+                </div>
+                <div class="split-stat split-stat-right">
+                  <span class="split-stat-num mono" style="color:var(--rose)">${stats.caWins}</span>
+                  <span class="split-stat-lbl">LCBO 更便宜</span>
+                </div>
               </div>
               <div class="split-meter" role="img" aria-label="国内更便宜 ${stats.cnWins} 款，LCBO 更便宜 ${stats.caWins} 款">
                 <div class="split-cn" style="width:${cnShare}%"></div>
               </div>
-              <div class="split-labels">
-                <span style="color:var(--mint)">国内更便宜 ${stats.cnWins} 款</span>
-                <span style="color:var(--rose)">LCBO 更便宜 ${stats.caWins} 款</span>
-              </div>
-              <div class="split-foot">LCBO 当前促销 ${stats.onSaleCnt} 款 · ≤1.5× 值得买 ${stats.goodValueCnt} 款</div>
             </div>
+            <div class="split-foot">LCBO 促销 ${stats.onSaleCnt} 款 · ≤1.5× 值得买 ${stats.goodValueCnt} 款</div>
           </div>
         </section>
 
-        ${stats.onSaleCnt > 0 ? `
+        ${stats.onSaleCnt > 0 ? (() => {
+          const SALE_PREVIEW_COUNT = 4;
+          const hasMoreSales = stats.onSaleItems.length > SALE_PREVIEW_COUNT;
+          const isCollapsed = hasMoreSales && !state.saleExpanded;
+          const shownSales = isCollapsed
+            ? stats.onSaleItems.slice(0, SALE_PREVIEW_COUNT * 2)
+            : stats.onSaleItems;
+          return `
         <section class="sale-ribbon" aria-label="LCBO 当前正在打折">
           <div class="sale-head">
             <span class="sale-title">${ICONS.tag} LCBO 本期正在打折（${stats.onSaleCnt} 款）</span>
-            <button type="button" class="chip chip-sale ${state.views.has('SALE') ? 'active' : ''}" data-view="SALE" aria-pressed="${state.views.has('SALE') ? 'true' : 'false'}">
-              ${state.views.has('SALE') ? '取消只看促销' : '只看这 ' + stats.onSaleCnt + ' 款促销'}
-            </button>
+            <div class="sale-head-actions">
+              <button type="button" class="chip chip-sale ${state.views.has('SALE') ? 'active' : ''}" data-view="SALE" aria-pressed="${state.views.has('SALE') ? 'true' : 'false'}">
+                ${state.views.has('SALE') ? '取消只看促销' : '只看这 ' + stats.onSaleCnt + ' 款促销'}
+              </button>
+              ${hasMoreSales ? `
+              <button type="button" class="chip ${state.saleExpanded ? 'open' : ''}" data-toggle-sale aria-expanded="${state.saleExpanded ? 'true' : 'false'}">
+                ${state.saleExpanded ? '收起' : '展开全部 ' + stats.onSaleCnt + ' 款'} ${ICONS.chevron}
+              </button>
+              ` : ''}
+            </div>
           </div>
-          <div class="sale-grid">
-            ${stats.onSaleItems.map(x => {
-              const discPct = x._regPriceLocal ? Math.round((x._discountCad / x._regPriceLocal) * 100) : 0;
-              const isFocused = state.focusedSku === x.sku;
-              return `
-                <button type="button" class="sale-chip ${isFocused ? 'active' : ''}" data-focus-sku="${esc(x.sku)}" aria-pressed="${isFocused ? 'true' : 'false'}">
-                  <div style="min-width:0">
-                    <div class="sale-chip-name">${esc(shortCn(x.name_cn))}</div>
-                    <div class="sale-chip-sub mono">$${x.lcbo.price_local.toFixed(2)} <span style="text-decoration:line-through">$${x._regPriceLocal.toFixed(2)}</span>${x._ratio ? ' · ' + x._ratio.toFixed(2) + '×' : ''}</div>
-                  </div>
-                  <div class="sale-chip-right mono">
-                    <div class="sale-chip-off">立减 $${x._discountCad.toFixed(0)}</div>
-                    ${discPct > 0 ? `<div class="sale-chip-pct">-${discPct}%</div>` : ''}
-                  </div>
-                </button>
-              `;
-            }).join('')}
+          <div class="sale-grid-wrap ${isCollapsed ? 'is-collapsed' : ''}">
+            <div class="sale-grid">
+              ${shownSales.map(x => {
+                const discPct = x._regPriceLocal ? Math.round((x._discountCad / x._regPriceLocal) * 100) : 0;
+                const isFocused = state.focusedSku === x.sku;
+                return `
+                  <button type="button" class="sale-chip ${isFocused ? 'active' : ''}" data-focus-sku="${esc(x.sku)}" aria-pressed="${isFocused ? 'true' : 'false'}">
+                    <div style="min-width:0">
+                      <div class="sale-chip-name" title="${esc(x.name_cn)}">${esc(x.label_en)}</div>
+                      <div class="sale-chip-sub mono">$${x.lcbo.price_local.toFixed(2)} <span style="text-decoration:line-through">$${x._regPriceLocal.toFixed(2)}</span>${x._ratio ? ' · ' + x._ratio.toFixed(2) + '×' : ''}</div>
+                    </div>
+                    <div class="sale-chip-right mono">
+                      <div class="sale-chip-off">立减 $${x._discountCad.toFixed(0)}</div>
+                      ${discPct > 0 ? `<div class="sale-chip-pct">-${discPct}%</div>` : ''}
+                    </div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+            ${isCollapsed ? `
+              <button type="button" class="sale-fade" data-toggle-sale title="展开全部 ${stats.onSaleCnt} 款促销" aria-label="展开全部 ${stats.onSaleCnt} 款促销"></button>
+            ` : ''}
           </div>
         </section>
-        ` : ''}
+          `;
+        })() : ''}
 
         <section class="controls-panel" aria-label="筛选与排序">
           <div class="controls-row">
@@ -1004,6 +1118,12 @@ _CLIENT_APP_JS = r"""
 
   document.addEventListener('click', e => {
     if (e.target.closest('[data-clear-filters]')) { clearFilters(); return; }
+
+    if (e.target.closest('[data-toggle-sale]')) {
+      state.saleExpanded = !state.saleExpanded;
+      render();
+      return;
+    }
 
     // List scope switch: core (小名单) vs all (大名单)
     const scopeBtn = e.target.closest('[data-scope]');
