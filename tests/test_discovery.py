@@ -313,3 +313,35 @@ async def test_hybrid_quota_discount_ranking_and_brand_cap():
     assert "DEEP" in skus
     assert "TINY" not in skus
     assert "DUP_SALE" not in [p.sku for p in non_sale_prods]
+
+
+def test_dirty_lcbo_brand_and_duplicate_label_cleanup():
+    from cask_watch.output.formatting import format_product_label
+
+    bogus_item = {
+        "title": "The Glenlivet 14 Year Old Single Malt Scotch Whisky",
+        "clickUri": "https://www.lcbo.com/en/glenlivet-14-25621",
+        "raw": {
+            "permanentid": "25621",
+            "ec_brand": "Tito'S",
+            "ec_price": 102.95,
+            "ec_final_price": 102.95,
+            "ec_rating": 4.5,
+            "avg_reviews": 42,
+            "sell_rank_monthly": 1200,
+            "lcbo_unit_volume_int": 750,
+            "is_buyable": True,
+        },
+    }
+    prod, price = coveo_item_to_product_and_price(bogus_item, source_tag="top")
+    assert "tito" not in prod.brand.lower()
+    assert format_product_label(prod) == "The Glenlivet 14 Year Old"
+    assert price is not None and price.rating == 4.5 and price.review_count == 42 and price.sell_rank_monthly == 1200
+
+    dup_prod = WhiskyProduct(
+        sku="1893",
+        brand="Pike Creek Canadian",
+        name="Pike Creek Double Barreled Whiskey Whisky",
+        category=WhiskyCategory.CANADIAN,
+    )
+    assert format_product_label(dup_prod) == "Pike Creek Double Barreled Whiskey"

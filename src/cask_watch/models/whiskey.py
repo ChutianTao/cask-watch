@@ -100,6 +100,9 @@ class PricePoint(BaseModel):
     thumbnail_url: Optional[str] = None
     regular_price_local: Optional[Decimal] = None
     is_on_sale: bool = False
+    rating: Optional[float] = None
+    review_count: Optional[int] = None
+    sell_rank_monthly: Optional[int] = None
 
     # Optional market range & sample metadata (for aggregated deal providers)
     price_low_local: Optional[Decimal] = None

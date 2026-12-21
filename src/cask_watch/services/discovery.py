@@ -20,12 +20,12 @@ from cask_watch.models.whiskey import (
     WhiskyCategory,
     WhiskyProduct,
 )
-from cask_watch.providers.lcbo import build_lcbo_thumbnail_url
-
-LCBO_COVEO_ORG = "lcboproductionx2kwygnc"
-LCBO_COVEO_URL = f"https://platform.cloud.coveo.com/rest/search/v2?organizationId={LCBO_COVEO_ORG}"
-# Public read-only search token embedded on www.lcbo.com
-LCBO_COVEO_TOKEN = "xx4463273b-5193-4f66-acb9-2ea70d470b79"
+from cask_watch.providers.lcbo import (
+    LCBO_COVEO_TOKEN,
+    LCBO_COVEO_URL,
+    build_lcbo_thumbnail_url,
+    parse_coveo_price_point,
+)
 
 # Bayesian smoothing constants for LCBO user ratings (IMDb-style weighted rating)
 LCBO_RATING_PRIOR_MEAN = 4.2
@@ -376,6 +376,19 @@ def _top_seller_score(item: dict) -> float:
     return rank_score + rating_bonus
 
 
+def _sanitize_brand(raw_brand: str, title: str) -> str:
+    """Guard against occasional mismatched LCBO ec_brand metadata (e.g. 'Tito\\'S' on Glenlivet)."""
+    brand = (raw_brand or "").strip()
+    t_low = (title or "").lower()
+    if brand and brand.lower().removeprefix("the ") in t_low:
+        return brand
+    # If raw ec_brand does not appear in title at all, try matching a known brand from title
+    for key in sorted(BRAND_CN_MAP.keys(), key=len, reverse=True):
+        if key in t_low:
+            return key.title()
+    return brand or (title.split()[0] if title else "Unknown")
+
+
 def coveo_item_to_product_and_price(
     item: dict,
     curated_by_sku: dict[str, WhiskyProduct] | None = None,
@@ -385,32 +398,25 @@ def coveo_item_to_product_and_price(
     raw = item.get("raw") or {}
     sku = str(raw.get("permanentid") or "").strip()
     title = (item.get("title") or "").strip()
-    brand = (raw.get("ec_brand") or title.split()[0] if title else "Unknown").strip()
-    volume_ml = int(raw.get("lcbo_unit_volume_int") or 750)
-    abv_val = raw.get("lcbo_alcohol_percent")
-    abv = float(abv_val) if abv_val is not None else None
-    click_uri = item.get("clickUri") or f"https://www.lcbo.com/en/catalogsearch/result/#q={sku}&tab=products"
+    brand = _sanitize_brand(str(raw.get("ec_brand") or ""), title)
+    volume_ml = _as_int(raw.get("lcbo_unit_volume_int")) or 750
+    abv = _as_float(raw.get("lcbo_alcohol_percent"))
+    default_url = f"https://www.lcbo.com/en/catalogsearch/result/#q={sku}&tab=products"
+    click_uri = item.get("clickUri") or default_url
     thumb = raw.get("ec_thumbnails") or build_lcbo_thumbnail_url(sku)
 
-    offers = raw.get("lcbo_current_offer") or []
-    reg_price = raw.get("ec_price")
-    promo_price = raw.get("ec_promo_price")
-    final_price = raw.get("ec_final_price")
-    is_on_sale = (
-        ("On Sale" in offers)
-        or (
-            reg_price is not None
-            and promo_price is not None
-            and float(promo_price) < float(reg_price)
-        )
+    price_point = parse_coveo_price_point(
+        item,
+        fallback_sku=sku,
+        fallback_name=title,
+        fallback_url=default_url,
+        fallback_volume_ml=volume_ml,
     )
-    effective_price = promo_price if (is_on_sale and promo_price is not None) else (final_price or reg_price)
-    reg_dec = Decimal(str(reg_price)).quantize(Decimal("0.01")) if reg_price is not None else None
-    eff_dec = Decimal(str(effective_price)).quantize(Decimal("0.01")) if effective_price is not None else None
-    sell_rank = raw.get("sell_rank_monthly")
-    sell_rank_int = int(sell_rank) if sell_rank is not None else None
-    lcbo_rating = _as_float(raw.get("ec_rating"))
-    lcbo_review_count = _as_int(raw.get("avg_reviews"))
+    is_on_sale = price_point.is_on_sale if price_point is not None else _is_item_on_sale(item)
+    reg_dec = price_point.regular_price_local if price_point is not None else None
+    sell_rank_int = price_point.sell_rank_monthly if price_point is not None else _as_int(raw.get("sell_rank_monthly"))
+    lcbo_rating = price_point.rating if price_point is not None else _as_float(raw.get("ec_rating"))
+    lcbo_review_count = price_point.review_count if price_point is not None else _as_int(raw.get("avg_reviews"))
 
     curated = (curated_by_sku or {}).get(sku)
     if curated is not None:
@@ -438,8 +444,7 @@ def coveo_item_to_product_and_price(
             title=title,
             age_years=age_years,
         )
-        tasting = (raw.get("lcbo_tastingnotes") or "").strip()
-        buzz_notes = tasting[:120] + ("…" if len(tasting) > 120 else "") if tasting else None
+        tasting = " ".join((raw.get("lcbo_tastingnotes") or "").split()) or None
 
         product = WhiskyProduct(
             sku=sku,
@@ -456,33 +461,14 @@ def coveo_item_to_product_and_price(
             image_url=thumb,
             lcbo_url=click_uri,
             buzz_sources=["LCBO-OnSale"] if is_on_sale else ["LCBO-TopSeller"],
-            buzz_notes=buzz_notes,
+            buzz_notes=tasting,
+            tasting_notes=tasting,
             lcbo_on_sale=is_on_sale,
             lcbo_regular_price_cad=reg_dec if is_on_sale else None,
             lcbo_sell_rank_monthly=sell_rank_int,
             lcbo_rating=lcbo_rating,
             lcbo_review_count=lcbo_review_count,
             discovery_source=source_tag,
-        )
-
-    price_point: PricePoint | None = None
-    if eff_dec is not None:
-        note = "LCBO 实时含税价"
-        if is_on_sale and reg_dec is not None and reg_dec > eff_dec:
-            save = reg_dec - eff_dec
-            note = f"LCBO 促销立减 ${save:.2f} (原价 ${reg_dec:.2f})"
-        price_point = PricePoint(
-            provider=Provider.LCBO,
-            product_name=title or product.name,
-            product_url=click_uri,
-            price_local=eff_dec,
-            currency=Currency.CAD,
-            volume_ml=volume_ml,
-            in_stock=_as_bool(raw.get("is_buyable"), True) and not _as_bool(raw.get("out_of_stock"), False),
-            thumbnail_url=thumb,
-            regular_price_local=reg_dec if (is_on_sale and reg_dec and reg_dec > eff_dec) else None,
-            is_on_sale=is_on_sale,
-            source_note=note,
         )
 
     return product, price_point

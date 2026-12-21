@@ -27,6 +27,74 @@ def build_lcbo_thumbnail_url(sku: str) -> str:
         f"{padded[0]}/{padded[1]}/{padded[2]}/{padded[3]}/{padded}.jpg.thumb.319.319.png"
     )
 
+
+def _to_float(val: object) -> float | None:
+    if val is None:
+        return None
+    try:
+        return float(val)  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+
+
+def _to_int(val: object) -> int | None:
+    if val is None:
+        return None
+    try:
+        return int(float(val))  # type: ignore[arg-type]
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_coveo_price_point(
+    item: dict,
+    *,
+    fallback_sku: str,
+    fallback_name: str,
+    fallback_url: str,
+    fallback_volume_ml: int = 750,
+) -> PricePoint | None:
+    """Parse a single LCBO Coveo search result dict into a PricePoint (shared by compare & discover)."""
+    raw = item.get("raw") or {}
+    reg_price = _to_float(raw.get("ec_price"))
+    promo_price = _to_float(raw.get("ec_promo_price"))
+    final_price = _to_float(raw.get("ec_final_price"))
+    offers = raw.get("lcbo_current_offer") or []
+    is_on_sale = (
+        ("On Sale" in offers)
+        or (reg_price is not None and promo_price is not None and promo_price < reg_price)
+    )
+    eff = promo_price if (is_on_sale and promo_price is not None) else (final_price if final_price is not None else reg_price)
+    if eff is None:
+        return None
+
+    eff_dec = Decimal(str(eff)).quantize(Decimal("0.01"))
+    reg_dec = Decimal(str(reg_price)).quantize(Decimal("0.01")) if reg_price is not None else None
+    note = "LCBO 实时含税价"
+    if is_on_sale and reg_dec is not None and reg_dec > eff_dec:
+        note = f"LCBO 促销立减 ${reg_dec - eff_dec:.2f} (原价 ${reg_dec:.2f})"
+
+    sku = str(raw.get("permanentid") or fallback_sku).strip() or fallback_sku
+    return PricePoint(
+        provider=Provider.LCBO,
+        product_name=(item.get("title") or fallback_name).strip(),
+        product_url=item.get("clickUri") or fallback_url,
+        price_local=eff_dec,
+        currency=Currency.CAD,
+        volume_ml=_to_int(raw.get("lcbo_unit_volume_int")) or fallback_volume_ml,
+        in_stock=(
+            str(raw.get("is_buyable", True)).lower() != "false"
+            and str(raw.get("out_of_stock", False)).lower() != "true"
+        ),
+        thumbnail_url=raw.get("ec_thumbnails") or build_lcbo_thumbnail_url(sku),
+        regular_price_local=reg_dec if (is_on_sale and reg_dec and reg_dec > eff_dec) else None,
+        is_on_sale=is_on_sale,
+        rating=_to_float(raw.get("ec_rating")),
+        review_count=_to_int(raw.get("avg_reviews")),
+        sell_rank_monthly=_to_int(raw.get("sell_rank_monthly")),
+        source_note=note,
+    )
+
 _PRODUCT_QUERY = """
 query($sku: String!) {
   products(filters: {sku: $sku}, pagination: {first: 1}) {
@@ -105,43 +173,12 @@ class LcboProvider(BaseProvider):
             results = resp.json().get("results") or []
             if not results:
                 return None
-            item = results[0]
-            raw = item.get("raw") or {}
-            reg_price = raw.get("ec_price")
-            promo_price = raw.get("ec_promo_price")
-            final_price = raw.get("ec_final_price")
-            offers = raw.get("lcbo_current_offer") or []
-            is_on_sale = (
-                ("On Sale" in offers)
-                or (
-                    reg_price is not None
-                    and promo_price is not None
-                    and float(promo_price) < float(reg_price)
-                )
-            )
-            eff = promo_price if (is_on_sale and promo_price is not None) else (final_price or reg_price)
-            if eff is None:
-                return None
-            eff_dec = Decimal(str(eff)).quantize(Decimal("0.01"))
-            reg_dec = Decimal(str(reg_price)).quantize(Decimal("0.01")) if reg_price is not None else None
-            note = "LCBO 实时含税价"
-            if is_on_sale and reg_dec is not None and reg_dec > eff_dec:
-                note = f"LCBO 促销立减 ${reg_dec - eff_dec:.2f} (原价 ${reg_dec:.2f})"
-            return PricePoint(
-                provider=self.provider,
-                product_name=item.get("title") or product.name,
-                product_url=item.get("clickUri") or self.build_search_url(product),
-                price_local=eff_dec,
-                currency=Currency.CAD,
-                volume_ml=int(raw.get("lcbo_unit_volume_int") or product.volume_ml),
-                in_stock=(
-                    str(raw.get("is_buyable", True)).lower() != "false"
-                    and str(raw.get("out_of_stock", False)).lower() != "true"
-                ),
-                thumbnail_url=raw.get("ec_thumbnails") or build_lcbo_thumbnail_url(product.sku),
-                regular_price_local=reg_dec if (is_on_sale and reg_dec and reg_dec > eff_dec) else None,
-                is_on_sale=is_on_sale,
-                source_note=note,
+            return parse_coveo_price_point(
+                results[0],
+                fallback_sku=product.sku,
+                fallback_name=product.name,
+                fallback_url=self.build_search_url(product),
+                fallback_volume_ml=product.volume_ml,
             )
         except Exception:
             return None

@@ -21,23 +21,31 @@ _STRIP_SUFFIXES = (
 )
 
 _AGE_IN_NAME_RE = re.compile(r"\b\d+\s*[- ]?(?:year|yr)s?\b", re.IGNORECASE)
+_DUP_WHISKY_RE = re.compile(r"\b(whisk(?:e)?y)(?:\s+whisk(?:e)?y)+\b", re.IGNORECASE)
 
 
 def clean_product_name(name: str) -> str:
-    """Strip verbose category suffixes from a product name."""
+    """Strip verbose category suffixes and duplicate 'Whiskey Whisky' tokens."""
+    cleaned = _DUP_WHISKY_RE.sub(r"\1", (name or "").strip())
     for suffix in _STRIP_SUFFIXES:
-        if name.endswith(suffix):
-            return name[: -len(suffix)].strip()
-    return name.strip()
+        if cleaned.endswith(suffix):
+            return cleaned[: -len(suffix)].strip()
+    return cleaned.strip()
 
 
 def format_product_label(product: WhiskyProduct) -> str:
-    """Build a concise English label without duplicating age (e.g. 'Glenfiddich 12 Year Old')."""
+    """Build a concise English label without duplicating brand or age."""
     short_name = clean_product_name(product.name)
-    if short_name.lower().startswith(product.brand.lower()):
-        label = short_name
-    else:
-        label = f"{product.brand} {short_name}"
+    brand_clean = (product.brand or "").strip()
+    short_low = short_name.lower().removeprefix("the ")
+    brand_low = brand_clean.lower().removeprefix("the ")
+    brand_words = brand_low.split()
+
+    already_has_brand = bool(brand_low) and (
+        short_low.startswith(brand_low)
+        or (len(brand_words) >= 2 and short_low.startswith(" ".join(brand_words[:2])))
+    )
+    label = short_name if (already_has_brand or not brand_clean) else f"{brand_clean} {short_name}"
 
     if product.age_years and not _AGE_IN_NAME_RE.search(label):
         label = f"{label} {product.age_years}yr"

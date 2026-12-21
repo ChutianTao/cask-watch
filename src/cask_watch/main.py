@@ -134,6 +134,16 @@ def compare(
             )
         )
 
+    _finalize_report(console, result, output, open_browser)
+
+
+def _finalize_report(
+    console: Console,
+    result: ComparisonResult,
+    output: Optional[Path],
+    open_browser: bool,
+) -> None:
+    """Render terminal table/summary and optionally write & open report files (shared by compare & discover)."""
     console.print(build_comparison_table(result))
     _print_summary(console, result)
 
@@ -354,17 +364,7 @@ def discover(
     elif sort_key == "rank":
         result.rows.sort(key=lambda r: r.product.lcbo_sell_rank_monthly or 999999)
 
-    console.print(build_comparison_table(result))
-    _print_summary(console, result)
-
-    if output and str(output).strip() not in ("", "."):
-        written_paths = _write_outputs(result, output)
-        for path in written_paths:
-            console.print(f"[green]✔ Report saved to:[/green] [bold]{path.resolve()}[/bold]")
-        if open_browser:
-            html_targets = [p for p in written_paths if p.suffix.lower() == ".html"]
-            for target in html_targets[:1]:
-                webbrowser.open(target.resolve().as_uri())
+    _finalize_report(console, result, output, open_browser)
 
 
 @app.command("list")
