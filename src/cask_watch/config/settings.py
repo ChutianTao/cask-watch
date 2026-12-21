@@ -22,6 +22,7 @@ class Settings(BaseSettings):
     proxy_url: Optional[str] = None
     provider_timeout: float = 20.0
     max_concurrency: int = 6
+    lcbo_coveo_token: Optional[str] = None  # Auto-extracted from lcbo.com when unset
 
     # Currency exchange rates to CAD (CAD is base = 1.0)
     rate_cny_to_cad: float = 0.19  # 1 CNY ≈ 0.19 CAD

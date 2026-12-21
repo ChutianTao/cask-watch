@@ -3,6 +3,9 @@
 from contextlib import asynccontextmanager
 import asyncio
 from decimal import Decimal
+import json
+import re
+import time
 import urllib.parse
 
 import httpx
@@ -16,7 +19,72 @@ LCBO_COVEO_URL = (
     "https://platform.cloud.coveo.com/rest/search/v2"
     "?organizationId=lcboproductionx2kwygnc"
 )
-LCBO_COVEO_TOKEN = "xx4463273b-5193-4f66-acb9-2ea70d470b79"
+LCBO_STOREFRONT_URL = "https://www.lcbo.com/en/products"
+_COVEO_TOKEN_RE = re.compile(
+    r"\b(xx[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\b",
+    re.IGNORECASE,
+)
+_TOKEN_TTL_SECONDS = 86400  # 24 hours
+_token_lock = asyncio.Lock()
+_cached_coveo_token: str | None = None
+
+
+async def resolve_lcbo_coveo_token(
+    http: httpx.AsyncClient,
+    settings: Settings | None = None,
+    *,
+    force_refresh: bool = False,
+) -> str | None:
+    """Resolve LCBO's public storefront Coveo search token dynamically (with 24h cache)."""
+    global _cached_coveo_token
+    cfg = settings or Settings()
+    if cfg.lcbo_coveo_token:
+        return cfg.lcbo_coveo_token.strip()
+
+    if not force_refresh and _cached_coveo_token:
+        return _cached_coveo_token
+
+    token_file = cfg.cache_dir / "lcbo_coveo_token.json"
+    async with _token_lock:
+        if not force_refresh and _cached_coveo_token:
+            return _cached_coveo_token
+
+        if not force_refresh and token_file.exists():
+            try:
+                data = json.loads(token_file.read_text(encoding="utf-8"))
+                tok = data.get("token")
+                ts = float(data.get("fetched_at", 0))
+                if tok and (time.time() - ts) < _TOKEN_TTL_SECONDS:
+                    _cached_coveo_token = str(tok)
+                    return _cached_coveo_token
+            except Exception:
+                pass
+
+        try:
+            resp = await http.get(
+                LCBO_STOREFRONT_URL,
+                headers={"User-Agent": "Mozilla/5.0 (compatible; CaskWatch/0.1)"},
+                follow_redirects=True,
+            )
+            if resp.status_code == 200:
+                match = _COVEO_TOKEN_RE.search(resp.text)
+                if match:
+                    _cached_coveo_token = match.group(1)
+                    try:
+                        cfg.cache_dir.mkdir(parents=True, exist_ok=True)
+                        token_file.write_text(
+                            json.dumps(
+                                {"token": _cached_coveo_token, "fetched_at": time.time()}
+                            ),
+                            encoding="utf-8",
+                        )
+                    except Exception:
+                        pass
+                    return _cached_coveo_token
+        except Exception:
+            pass
+
+        return None
 
 
 def build_lcbo_thumbnail_url(sku: str) -> str:
@@ -160,14 +228,29 @@ class LcboProvider(BaseProvider):
     ) -> PricePoint | None:
         """Query LCBO's public Coveo search endpoint by SKU (includes live On-Sale promo price)."""
         try:
+            token = await resolve_lcbo_coveo_token(http, self._settings)
+            if not token:
+                return None
+            payload = {
+                "aq": f'@source=="ProductsEN" AND @permanentid=="{product.sku}"',
+                "numberOfResults": 1,
+            }
             resp = await http.post(
                 LCBO_COVEO_URL,
-                headers={"Authorization": f"Bearer {LCBO_COVEO_TOKEN}"},
-                json={
-                    "aq": f'@source=="ProductsEN" AND @permanentid=="{product.sku}"',
-                    "numberOfResults": 1,
-                },
+                headers={"Authorization": f"Bearer {token}"},
+                json=payload,
             )
+            if resp.status_code in (401, 403):
+                token = await resolve_lcbo_coveo_token(
+                    http, self._settings, force_refresh=True
+                )
+                if not token:
+                    return None
+                resp = await http.post(
+                    LCBO_COVEO_URL,
+                    headers={"Authorization": f"Bearer {token}"},
+                    json=payload,
+                )
             if resp.status_code != 200:
                 return None
             results = resp.json().get("results") or []

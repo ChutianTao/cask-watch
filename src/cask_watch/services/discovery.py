@@ -21,10 +21,10 @@ from cask_watch.models.whiskey import (
     WhiskyProduct,
 )
 from cask_watch.providers.lcbo import (
-    LCBO_COVEO_TOKEN,
     LCBO_COVEO_URL,
     build_lcbo_thumbnail_url,
     parse_coveo_price_point,
+    resolve_lcbo_coveo_token,
 )
 
 # Bayesian smoothing constants for LCBO user ratings (IMDb-style weighted rating)
@@ -571,18 +571,28 @@ async def discover_lcbo_whiskies(
         f" AND @ec_final_price<={max_price_cad}"
     )
 
-    headers = {"Authorization": f"Bearer {LCBO_COVEO_TOKEN}"}
-
     async def _fetch(http: httpx.AsyncClient, aq: str, n: int) -> list[dict]:
+        token = await resolve_lcbo_coveo_token(http, cfg)
+        if not token:
+            raise RuntimeError("Unable to resolve LCBO storefront search token from www.lcbo.com")
+        payload = {
+            "aq": aq,
+            "sortCriteria": "@sell_rank_monthly ascending",
+            "numberOfResults": n,
+        }
         resp = await http.post(
             LCBO_COVEO_URL,
-            headers=headers,
-            json={
-                "aq": aq,
-                "sortCriteria": "@sell_rank_monthly ascending",
-                "numberOfResults": n,
-            },
+            headers={"Authorization": f"Bearer {token}"},
+            json=payload,
         )
+        if resp.status_code in (401, 403):
+            token = await resolve_lcbo_coveo_token(http, cfg, force_refresh=True)
+            if token:
+                resp = await http.post(
+                    LCBO_COVEO_URL,
+                    headers={"Authorization": f"Bearer {token}"},
+                    json=payload,
+                )
         resp.raise_for_status()
         results = resp.json().get("results") or []
         if category == "single-malt":

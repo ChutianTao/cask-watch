@@ -7,7 +7,10 @@ from pathlib import Path
 import httpx
 import pytest
 
+from cask_watch.config.settings import Settings
 from cask_watch.models.whiskey import Currency, PricePoint, Provider, WhiskyCategory, WhiskyProduct
+import cask_watch.providers.lcbo as lcbo_mod
+from cask_watch.providers.lcbo import resolve_lcbo_coveo_token
 from cask_watch.services.discovery import (
     LCBO_RATING_PRIOR_MEAN,
     bayesian_lcbo_rating,
@@ -140,7 +143,7 @@ def test_coveo_item_to_product_merges_curated_and_parses_promo():
 
 
 @pytest.mark.asyncio
-async def test_discover_lcbo_whiskies_hybrid_dedup_and_single_malt_filter():
+async def test_discover_lcbo_whiskies_hybrid_dedup_and_single_malt_filter(tmp_path):
     sale_payload = {
         "results": [
             {
@@ -199,17 +202,25 @@ async def test_discover_lcbo_whiskies_hybrid_dedup_and_single_malt_filter():
         ]
     }
 
+    fake_tok = "x" * 2 + "-".join(["a" * 8, "b" * 4, "c" * 4, "d" * 4, "e" * 12])
+    lcbo_mod._cached_coveo_token = None
+
     def _handler(request: httpx.Request) -> httpx.Response:
+        if request.method == "GET":
+            return httpx.Response(200, text=f'<script>window.token="{fake_tok}";</script>')
+        assert request.headers.get("Authorization") == f"Bearer {fake_tok}"
         body = json.loads(request.content.decode("utf-8"))
         if "On Sale" in body.get("aq", ""):
             return httpx.Response(200, json=sale_payload)
         return httpx.Response(200, json=top_payload)
 
+    cfg = Settings(cache_dir=tmp_path)
     async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
         products, preloaded = await discover_lcbo_whiskies(
             mode="hybrid",
             category="single-malt",
             limit=10,
+            settings=cfg,
             client=client,
         )
 
@@ -218,6 +229,38 @@ async def test_discover_lcbo_whiskies_hybrid_dedup_and_single_malt_filter():
     assert products[0].lcbo_on_sale is True
     assert "330803" in preloaded and preloaded["330803"].price_local == Decimal("65.95")
     assert "10831" in preloaded and preloaded["10831"].price_local == Decimal("102.95")
+
+
+@pytest.mark.asyncio
+async def test_resolve_lcbo_coveo_token_caches_and_rotates(tmp_path):
+    tok1 = "x" * 2 + "-".join(["1" * 8, "2" * 4, "3" * 4, "4" * 4, "5" * 12])
+    tok2 = "x" * 2 + "-".join(["9" * 8, "8" * 4, "7" * 4, "6" * 4, "a" * 12])
+    lcbo_mod._cached_coveo_token = None
+    calls = 0
+
+    def _handler(request: httpx.Request) -> httpx.Response:
+        nonlocal calls
+        calls += 1
+        cur = tok1 if calls == 1 else tok2
+        return httpx.Response(200, text=f'{{"accessToken":"{cur}"}}')
+
+    cfg = Settings(cache_dir=tmp_path)
+    async with httpx.AsyncClient(transport=httpx.MockTransport(_handler)) as client:
+        resolved1 = await resolve_lcbo_coveo_token(client, cfg)
+        assert resolved1 == tok1
+        assert calls == 1
+
+        # Second call hits memory/disk cache without network request
+        lcbo_mod._cached_coveo_token = None
+        resolved_cached = await resolve_lcbo_coveo_token(client, cfg)
+        assert resolved_cached == tok1
+        assert calls == 1
+
+        # force_refresh bypasses cache and picks up rotated token
+        resolved2 = await resolve_lcbo_coveo_token(client, cfg, force_refresh=True)
+        assert resolved2 == tok2
+        assert calls == 2
+    lcbo_mod._cached_coveo_token = None
 
 
 def test_curated_hot_skus_json_is_valid_and_pruned():
@@ -327,6 +370,7 @@ async def test_hybrid_quota_discount_ranking_and_brand_cap():
             mode="hybrid",
             category="all",
             limit=40,
+            settings=Settings(lcbo_coveo_token="mock-token"),
             client=client,
         )
 
