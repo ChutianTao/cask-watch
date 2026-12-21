@@ -94,7 +94,10 @@ body.mode-discover .gal-mark {
   font-size: 12.5px; font-weight: 700; white-space: nowrap;
 }
 .rating-chip {
-  color: #b45309; font-weight: 600;
+  color: #b45309; font-weight: 600; white-space: nowrap;
+}
+.rating-cnt {
+  color: var(--ink-3); font-weight: 400; margin-left: 3px;
 }
 .fwin-none {
   background: rgba(76, 69, 62, 0.86); color: #f5f2eb;
@@ -330,6 +333,9 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 .controls-row {
   display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;
 }
+.controls-row-tools {
+  padding-top: 10px; border-top: 1px solid var(--line);
+}
 .filter-group { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; }
 .filter-label {
   font-size: 11.5px; font-weight: 700; color: var(--ink-3);
@@ -444,7 +450,18 @@ button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible
 }
 .ratio-badge.great { background: var(--rose-bg); color: var(--rose); }
 .ratio-badge.good { background: var(--copper-soft); color: var(--copper); }
-.bcard-en { font-size: 12px; color: var(--ink-3); margin-top: 3px; margin-bottom: 12px; }
+.bcard-subrow {
+  display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap;
+  gap: 2px 10px; margin-top: 4px; margin-bottom: 12px;
+}
+.bcard-sub {
+  font-size: 12px; color: var(--ink-2); line-height: 1.4;
+}
+.bcard-meta {
+  font-size: 11.5px; color: var(--ink-3);
+  display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap; flex-shrink: 0;
+}
 
 /* Flat split price bar */
 .price-split {
@@ -796,7 +813,12 @@ _CLIENT_APP_JS = r"""
             <div class="bcard-cn">${esc(it.label_en)}</div>
             ${it._ratio != null ? `<span class="ratio-badge mono ${ratioClass}" title="LCBO 750ml 折算价 / 国内 750ml 折算价">${it._ratio.toFixed(2)}×</span>` : ''}
           </div>
-          <div class="bcard-en">${hasDistinctCn ? esc(it.name_cn) + ' · ' : ''}SKU #${esc(it.sku)}${it._sellRank ? ' · 月销 #' + it._sellRank : ''}${it.lcbo && it.lcbo.rating != null ? ` · <span class="rating-chip">★ ${it.lcbo.rating.toFixed(1)}${it.lcbo.review_count ? ' (' + it.lcbo.review_count + '评)' : ''}</span>` : ''}</div>
+          <div class="bcard-subrow">
+            ${hasDistinctCn ? `<span class="bcard-sub">${esc(it.name_cn)}</span>` : ''}
+            <span class="bcard-meta mono">
+              <span>SKU ${esc(it.sku)}</span>${it.lcbo && it.lcbo.rating != null ? `<span>·</span><span class="rating-chip" title="LCBO 站内评分${it.lcbo.review_count ? '（' + it.lcbo.review_count + ' 条评价）' : ''}">★ ${it.lcbo.rating.toFixed(1)}${it.lcbo.review_count ? `<span class="rating-cnt">(${it.lcbo.review_count})</span>` : ''}</span>` : ''}
+            </span>
+          </div>
 
           <div class="price-split">
             <div class="ps-col ${it._isOnSale ? 'on-sale' : ''}">
@@ -1082,12 +1104,6 @@ _CLIENT_APP_JS = r"""
                 return `<button type="button" class="chip ${isActive ? 'active' : ''}" data-cat="${esc(c)}" aria-pressed="${isActive ? 'true' : 'false'}">${c === 'ALL' ? '全部' : esc(c)}</button>`;
               }).join('')}
             </div>
-            <div class="search-sort">
-              <div class="search-wrap">
-                ${ICONS.search}
-                <input class="search-input" type="search" placeholder="搜酒名 / 品牌 / SKU..." data-search value="${esc(state.query)}" aria-label="搜索酒款" />
-              </div>
-            </div>
           </div>
 
           <div class="controls-row">
@@ -1098,6 +1114,9 @@ _CLIENT_APP_JS = r"""
               <button type="button" class="chip ${state.views.has('UNDER_90') ? 'active' : ''}" data-view="UNDER_90" aria-pressed="${state.views.has('UNDER_90') ? 'true' : 'false'}">口粮好价 (LCBO ≤$90)</button>
               <button type="button" class="chip chip-rose ${state.views.has('CA_WIN') ? 'active' : ''}" data-view="CA_WIN" aria-pressed="${state.views.has('CA_WIN') ? 'true' : 'false'}">LCBO 更便宜</button>
             </div>
+          </div>
+
+          <div class="controls-row controls-row-tools">
             <div class="filter-group" role="group" aria-label="排序方式">
               <span class="filter-label">排序</span>
               <div class="sort-group">
@@ -1105,6 +1124,12 @@ _CLIENT_APP_JS = r"""
                 <button type="button" class="sort-btn ${state.sort === 'discount_desc' ? 'active' : ''}" data-sort="discount_desc" aria-pressed="${state.sort === 'discount_desc' ? 'true' : 'false'}">促销立减优先</button>
                 <button type="button" class="sort-btn ${state.sort === 'lcbo_asc' ? 'active' : ''}" data-sort="lcbo_asc" aria-pressed="${state.sort === 'lcbo_asc' ? 'true' : 'false'}">LCBO 价格 ↑</button>
                 <button type="button" class="sort-btn ${state.sort === 'age_desc' ? 'active' : ''}" data-sort="age_desc" aria-pressed="${state.sort === 'age_desc' ? 'true' : 'false'}">年份 ↓</button>
+              </div>
+            </div>
+            <div class="search-sort">
+              <div class="search-wrap">
+                ${ICONS.search}
+                <input class="search-input" type="search" placeholder="搜酒名 / 品牌 / SKU..." data-search value="${esc(state.query)}" aria-label="搜索酒款" />
               </div>
             </div>
           </div>
