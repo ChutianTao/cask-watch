@@ -7,6 +7,7 @@ deduplicates reposts, and computes the median 700ml street transaction price.
 """
 
 from contextlib import asynccontextmanager
+from datetime import date, datetime
 from decimal import Decimal
 import html
 import re
@@ -36,25 +37,30 @@ _DEFAULT_HEADERS = {
     "Accept-Language": "zh-CN,zh;q=0.9,en;q=0.8",
 }
 
-_NON_LIQUOR_KEYWORDS = (
+_HARD_NON_LIQUOR_KEYWORDS = (
     "乌龙茶",
     "绿茶",
     "红茶",
     "饮料",
     "咖啡",
+    "空瓶",
+    "青稞酒",
+    "啤酒",
+    "巧克力",
+)
+
+_MINI_OR_ACCESSORY_KEYWORDS = (
     "酒杯",
     "闻香杯",
     "冰球",
-    "空瓶",
     "酒版",
     "小酒版",
     "小样",
     "试饮",
     "分享瓶",
-    "青稞酒",
-    "啤酒",
-    "巧克力",
 )
+
+_GIFT_PREFIX_KEYWORDS = ("赠", "送", "附", "配", "含", "礼盒")
 
 _TITLE_RE = re.compile(r'class="goodname"[^>]*title="([^"]+)"')
 _PRICE_TAG_RE = re.compile(r'class="emphricepart"[^>]*>([^<]+)<')
@@ -67,7 +73,8 @@ _PRICE_TAIL_RE = re.compile(r"\d+(?:\.\d+)?\s*元.*$|[¥￥]\s*\d+(?:\.\d+)?.*$"
 _QTY_RE = re.compile(
     r"(?:[×xX\*]\s*(\d+)\s*(?:瓶|件|盒)?|(?<!\d)(\d+)\s*瓶(?:装)?)"
 )
-_VOL_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ml|l|升|毫升)\b", re.IGNORECASE)
+_VOL_RE = re.compile(r"(\d+(?:\.\d+)?)\s*(ml|l|升|毫升)(?![a-zA-Z])", re.IGNORECASE)
+_EXPLICIT_DATE_RE = re.compile(r"\b(\d{4})-(\d{1,2})-(\d{1,2})\b")
 
 
 class CnMarketProvider(BaseProvider):
@@ -230,13 +237,26 @@ def parse_guangdiu_deals(raw_html: str, product: WhiskyProduct) -> list[DealSamp
         price_str = html.unescape(m_price.group(1)).strip()
         t_low = title.lower()
 
-        # 1. Reject non-whisky items, miniatures, and multi-SKU umbrella/combo listings
-        if any(bad in t_low for bad in _NON_LIQUOR_KEYWORDS):
+        # 1. Reject hard non-whisky items and multi-SKU slash umbrellas
+        if any(bad in t_low for bad in _HARD_NON_LIQUOR_KEYWORDS):
             continue
         t_no_qc = t_low.replace("1/4", "")
         if "/" in t_no_qc and ("年/" in t_no_qc or "牌/" in t_no_qc):
             continue
-        if "+" in t_low and "ml+" in t_low:
+
+        # Strip trailing price text before parsing bottle volume & bundle quantity
+        clean_title = _PRICE_TAIL_RE.sub("", title).strip()
+        clean_low = clean_title.lower()
+        vols = _extract_volumes(clean_low)
+
+        # Reject multi-bottle '+' combo kits of full bottles (e.g. 700ml+700ml, 500ml+500ml),
+        # while allowing full bottle + miniature gift (e.g. 700ml+50ml).
+        if "+" in clean_low and sum(1 for v, _, _ in vols if v >= 350) >= 2:
+            continue
+
+        # Reject standalone miniatures / glassware / accessories; keep full-size bottles
+        # (>= 500ml) with gift-with-purchase minis or glasses.
+        if _has_disqualifying_mini_or_accessory(t_low, vols):
             continue
 
         # 2. Match brand / expression required groups & exclusions
@@ -260,9 +280,6 @@ def parse_guangdiu_deals(raw_html: str, product: WhiskyProduct) -> list[DealSamp
         if raw_price <= 0:
             continue
 
-        # Strip trailing price text before parsing bottle volume & bundle quantity
-        clean_title = _PRICE_TAIL_RE.sub("", title).strip()
-
         qty = 1
         m_qty = _QTY_RE.search(clean_title)
         if m_qty:
@@ -270,12 +287,7 @@ def parse_guangdiu_deals(raw_html: str, product: WhiskyProduct) -> list[DealSamp
             if 1 <= parsed_qty <= 24:
                 qty = parsed_qty
 
-        vol_ml = 700
-        m_vol = _VOL_RE.search(clean_title)
-        if m_vol:
-            v_num = float(m_vol.group(1))
-            unit = m_vol.group(2).lower()
-            vol_ml = int(round(v_num * 1000)) if unit in ("l", "升") else int(round(v_num))
+        vol_ml = max((v for v, _, _ in vols), default=700)
         if vol_ml < 350 or vol_ml > 2000:
             continue
 
@@ -318,7 +330,63 @@ def parse_guangdiu_deals(raw_html: str, product: WhiskyProduct) -> list[DealSamp
             )
         )
 
+    fresh = [c for c in candidates if not _is_stale_deal(c.published_at)]
+    if len(fresh) >= 2:
+        candidates = fresh
+
     return _filter_outliers(candidates)
+
+
+def _extract_volumes(text: str) -> list[tuple[int, int, int]]:
+    """Extract all (volume_ml, start, end) matches from a deal title."""
+    vols: list[tuple[int, int, int]] = []
+    for m in _VOL_RE.finditer(text):
+        v_num = float(m.group(1))
+        unit = m.group(2).lower()
+        vol_ml = int(round(v_num * 1000)) if unit in ("l", "升") else int(round(v_num))
+        vols.append((vol_ml, m.start(), m.end()))
+    return vols
+
+
+def _has_disqualifying_mini_or_accessory(
+    title_low: str, vols: list[tuple[int, int, int]]
+) -> bool:
+    """Return True if miniature/accessory keywords indicate a non-full-bottle listing.
+
+    Allows genuine full-size bottle listings (>= 500ml) that bundle a gift miniature
+    or glassware (e.g. "700ml 赠50ml小酒版", "700ml 礼盒送闻香杯").
+    """
+    matched_positions = [
+        title_low.find(kw) for kw in _MINI_OR_ACCESSORY_KEYWORDS if kw in title_low
+    ]
+    if not matched_positions:
+        return False
+
+    full_vols = [v for v in vols if v[0] >= 500]
+    if not full_vols:
+        return True
+
+    main_vol_start = max(full_vols, key=lambda v: v[0])[1]
+    for kw_pos in matched_positions:
+        if kw_pos < main_vol_start:
+            prefix = title_low[:kw_pos]
+            if not any(g in prefix for g in _GIFT_PREFIX_KEYWORDS):
+                return True
+    return False
+
+
+def _is_stale_deal(published_at: str, max_age_days: int = 400) -> bool:
+    """Return True if published_at contains an explicit YYYY-MM-DD date older than max_age_days."""
+    if not published_at:
+        return False
+    m = _EXPLICIT_DATE_RE.search(published_at)
+    if not m:
+        return False
+    try:
+        pub_date = date(int(m.group(1)), int(m.group(2)), int(m.group(3)))
+    except ValueError:
+        return False
+    return (datetime.now().date() - pub_date).days > max_age_days
 
 
 def _fallback_must_groups(product: WhiskyProduct) -> list[list[str]]:

@@ -3,7 +3,7 @@
 from decimal import Decimal
 
 from cask_watch.models.whiskey import WhiskyCategory, WhiskyProduct
-from cask_watch.providers.cn_market import parse_guangdiu_deals
+from cask_watch.providers.cn_market import _is_stale_deal, parse_guangdiu_deals
 
 
 def _make_card(
@@ -115,3 +115,75 @@ def test_parse_guangdiu_deals_removes_statistical_outliers():
     samples = parse_guangdiu_deals(html_doc, product)
     assert all(s.price_cny_per_700ml < Decimal("400") for s in samples)
     assert len(samples) == 4
+
+
+def test_parse_guangdiu_deals_keeps_gift_with_purchase_and_rejects_standalone_minis_and_combos():
+    product = _glenfiddich_12()
+    html_doc = "".join(
+        [
+            # KEPT: full bottle + gift miniature, normalized to 700ml
+            _make_card("4001", "格兰菲迪 12年 700ml 赠50ml小酒版 215元", "215元", "京东", "·自营"),
+            # KEPT: full bottle + gift glassware in gift box, normalized to 700ml
+            _make_card("4002", "格兰菲迪 12年 700ml 礼盒送闻香杯 220元", "220元", "天猫", ""),
+            # KEPT: full bottle + 50ml mini via '+'
+            _make_card("4003", "格兰菲迪 12年 700ml+50ml 225元", "225元", "拼多多", ""),
+            # KEPT: gift phrase before main volume (after 礼盒/送)
+            _make_card("4004", "格兰菲迪 12年 礼盒送闻香杯 700ml 230元", "230元", "淘宝", ""),
+            # REJECTED: standalone miniature
+            _make_card("4005", "格兰菲迪 12年 50ml 小酒版 35元", "35元", "京东", ""),
+            # REJECTED: standalone glassware
+            _make_card("4006", "威士忌闻香杯 29元", "29元", "天猫", ""),
+            # REJECTED: glassware mentioning bottle size without gift prefix
+            _make_card("4007", "格兰菲迪 12年 闻香杯 700ml款 85元", "85元", "京东", ""),
+            # REJECTED: multi-bottle '+' combo kits of full bottles
+            _make_card("4008", "格兰菲迪 12年 700ml+700ml 420元", "420元", "京东", ""),
+            _make_card("4009", "格兰菲迪 12年 500ml+500ml 380元", "380元", "天猫", ""),
+        ]
+    )
+
+    samples = parse_guangdiu_deals(html_doc, product)
+    assert len(samples) == 4
+    assert all(s.volume_ml == 700 for s in samples)
+    prices_700 = sorted(s.price_cny_per_700ml for s in samples)
+    assert prices_700 == [
+        Decimal("215.00"),
+        Decimal("220.00"),
+        Decimal("225.00"),
+        Decimal("230.00"),
+    ]
+
+
+def test_parse_guangdiu_deals_recency_filtering():
+    assert _is_stale_deal("2023-06-01") is True
+    assert _is_stale_deal("刚刚") is False
+    assert _is_stale_deal("10分钟前") is False
+    assert _is_stale_deal("昨天17:23") is False
+    assert _is_stale_deal("12-12 10:00") is False
+
+    product = _glenfiddich_12()
+
+    # Case 1: >= 2 recent deals exist -> stale deal is excluded
+    html_with_fresh = "".join(
+        [
+            _make_card("5001", "格兰菲迪 12年 700ml 210元", "210元", "京东", "", pub_time="昨天17:23"),
+            _make_card("5002", "格兰菲迪 12年 700ml 220元", "220元", "天猫", "", pub_time="12-12 10:00"),
+            _make_card("5003", "格兰菲迪 12年 700ml 160元", "160元", "拼多多", "", pub_time="2023-06-01"),
+        ]
+    )
+    fresh_samples = parse_guangdiu_deals(html_with_fresh, product)
+    assert len(fresh_samples) == 2
+    assert all(s.published_at != "2023-06-01" for s in fresh_samples)
+
+    # Case 2: no recent deals exist -> stale deals kept as fallback
+    html_only_stale = "".join(
+        [
+            _make_card("5004", "格兰菲迪 12年 700ml 160元", "160元", "京东", "", pub_time="2023-06-01"),
+            _make_card("5005", "格兰菲迪 12年 700ml 175元", "175元", "天猫", "", pub_time="2023-06-01"),
+        ]
+    )
+    fallback_samples = parse_guangdiu_deals(html_only_stale, product)
+    assert len(fallback_samples) == 2
+    assert sorted(s.price_cny_per_700ml for s in fallback_samples) == [
+        Decimal("160.00"),
+        Decimal("175.00"),
+    ]

@@ -281,6 +281,8 @@ def test_curated_hot_skus_json_is_valid_and_pruned():
     for over_2_5x in ("249680", "468116", "292615"):
         assert over_2_5x not in skus
     assert all(p.tasting_notes and len(p.community_reviews) >= 2 for p in products)
+    assert all(p.cn_ref_cny is not None and p.cn_ref_range_cny is not None for p in products)
+    assert all("buzz_notes" not in item for item in raw)
 
 
 def test_bayesian_lcbo_rating_shrinks_low_review_counts():
