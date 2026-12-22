@@ -8,8 +8,8 @@ wheels/
 
 # Generated output
 /output/
-*report*.html
-cask_watch_*.html
+/*report*.html
+/cask_watch_*.html
 /_site/
 
 # Virtual environments
