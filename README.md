@@ -16,10 +16,10 @@ Auto-updated every **Monday & Friday at 14:30 UTC** via GitHub Actions (aligned 
 
 ## Overview
 
-- **Upstream Pricing**: Queries LCBO's Coveo API (`api.lcbo.dev` GraphQL fallback) for live retail/promo prices, stock, sales rank, and user ratings; aggregates verified buyer deals across 京东自营, 天猫国际, and 拼多多 (`guangdiu.com`) using IQR outlier filtering to compute the **median `700 mL` street price**.
-- **Normalization**: Converts currencies via daily **Bank of Canada Valet API** exchange rates, scales `500 mL` / `700 mL` / `1 L` bottlings to `CAD / 750 mL`, and computes `700 mL` CNY break-even thresholds.
+- **Upstream Pricing**: Batch-queries LCBO's Coveo API (auto-resolving & 24h-caching the public storefront token, with `api.lcbo.dev` GraphQL fallback) for live retail/promo prices, stock, sales rank, and user ratings; aggregates verified buyer deals across 京东自营, 天猫国际, and 拼多多 (`guangdiu.com`) with recency & IQR outlier filtering to compute the **median `700 mL` street price** (backed by full 90-SKU reference fallbacks).
+- **Normalization**: Converts currencies via daily **Bank of Canada Valet API** exchange rates, scales `500 mL` / `700 mL` / `1 L` bottlings to `CAD / 750 mL`, and computes `700 mL` CNY / GBP / EUR break-even thresholds.
 - **Tiered Watchlist (`hot_skus.json`)**: Ships with a **30-SKU Core** list (`<2.0×` CN price) and a **90-SKU Extended** catalog (`≤2.5×` CN price) spanning Single Malt, Japanese, Irish, Blended, Blended Malt, and Canadian whiskies.
-- **Single-File HTML Reports**: Zero-dependency interactive reports sharing a unified warm-parchment gallery design with English-first bottle titles, LCBO star ratings & monthly sales ranks, active LTO promo spotlights, multi-select filters, tasting & community notes, deal-sample drawers, and `localStorage` price/FX overrides (`compare` adds a Core/Extended scope toggle; `discover` adds a `LIVE DISCOVER` badge & promo/top-seller breakdown).
+- **Single-File HTML Reports**: Zero-dependency interactive reports built from static `output/assets/` templates with English-first bottle titles, LCBO star ratings & monthly sales ranks, active LTO promo spotlights, multi-select filters, tasting & community notes, expandable deal-sample & UK/EU break-even drawers (`TWE` / `MoM` / `FineDrams`), and `localStorage` price/FX overrides (`compare` adds a Core/Extended scope toggle; `discover` adds a `LIVE DISCOVER` badge & promo/top-seller breakdown).
 
 ## How `discover` Selects Bottles
 
@@ -66,6 +66,7 @@ Override defaults via `CASK_WATCH_*` environment variables or `.env`:
 | `CASK_WATCH_CACHE_TTL_SECONDS` | `21600` | Price cache TTL (6 hours) |
 | `CASK_WATCH_MAX_CONCURRENCY` | `6` | Max concurrent HTTP requests |
 | `CASK_WATCH_PROXY_URL` | `None` | Optional HTTP/SOCKS proxy URL |
+| `CASK_WATCH_LCBO_COVEO_TOKEN` | `None` | Optional Coveo token override (auto-resolved from `lcbo.com` & cached 24h when unset) |
 | `CASK_WATCH_RATE_CNY_TO_CAD` | `0.19` | Offline fallback CNY→CAD rate |
 
 ## Development
