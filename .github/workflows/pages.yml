@@ -40,7 +40,10 @@ jobs:
         run: uv python install 3.12
 
       - name: Install dependencies
-        run: uv sync --frozen --no-dev
+        run: uv sync --frozen
+
+      - name: Run unit tests
+        run: uv run pytest -q
 
       - name: Generate live HTML reports
         run: |
@@ -48,6 +51,33 @@ jobs:
           uv run cask-watch compare -o _site/index.html
           uv run cask-watch discover -o _site/discover.html
           touch _site/.nojekyll
+
+      - name: Verify generated HTML reports
+        run: |
+          uv run python - <<'PY'
+          import json
+          import re
+          from pathlib import Path
+
+          for path_str in ("_site/index.html", "_site/discover.html"):
+              p = Path(path_str)
+              assert p.exists(), f"Missing report: {p}"
+              size = p.stat().st_size
+              assert size > 10_240, f"Report too small ({size} bytes): {p}"
+              html = p.read_text(encoding="utf-8")
+              m = re.search(
+                  r'<script[^>]+id="whisky-data"[^>]*>(.*?)</script>',
+                  html,
+                  re.DOTALL,
+              )
+              assert m, f"Missing embedded JSON payload in {p}"
+              data = json.loads(m.group(1))
+              items = data.get("items")
+              assert isinstance(items, list) and len(items) > 0, (
+                  f"Empty items list in {p}"
+              )
+              print(f"OK {p}: {size:,} bytes, {len(items)} items")
+          PY
 
       - name: Upload GitHub Pages artifact
         uses: actions/upload-pages-artifact@v3
