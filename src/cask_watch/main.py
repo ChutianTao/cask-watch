@@ -59,7 +59,7 @@ def _root_callback(ctx: typer.Context) -> None:
         compare(
             data_file=None,
             providers=None,
-            output=Path("cask_watch_report.html"),
+            output=Settings().default_report_path,
             open_browser=False,
             no_cache=False,
             no_color=False,
@@ -81,10 +81,10 @@ def compare(
         help=f"Comma-separated providers to query (default: all). Options: {', '.join(p.value for p in Provider)}",
     ),
     output: Optional[Path] = typer.Option(
-        Path("cask_watch_report.html"),
+        None,
         "--output",
         "-o",
-        help="Report file path (.html, .md, or .json). Pass '' to skip file output.",
+        help="Report file path (.html, .md, or .json; default: cask_watch_report.html). Pass '' to skip file output.",
     ),
     open_browser: bool = typer.Option(
         False,
@@ -134,7 +134,8 @@ def compare(
             )
         )
 
-    _finalize_report(console, result, output, open_browser)
+    target_output = settings.default_report_path if output is None else output
+    _finalize_report(console, result, target_output, open_browser)
 
 
 def _finalize_report(
@@ -420,11 +421,17 @@ def show(
 def cache_stats() -> None:
     """Show price cache statistics."""
     console = _make_console()
-    with PriceCache() as cache:
+    settings = Settings()
+    ttl_label = (
+        f"{settings.cache_ttl_seconds // 3600}h"
+        if settings.cache_ttl_seconds >= 3600
+        else f"{settings.cache_ttl_seconds}s"
+    )
+    with PriceCache(settings) as cache:
         stats = cache.stats()
         console.print("[bold]Price Cache[/bold]")
         console.print(f"  Total entries: {stats['total']}")
-        console.print(f"  Fresh (<1h):   {stats['fresh']}")
+        console.print(f"  Fresh (<{ttl_label}):   {stats['fresh']}")
         console.print(f"  Expired:       {stats['expired']}")
         console.print(f"  Location:      {cache.db_path}")
 

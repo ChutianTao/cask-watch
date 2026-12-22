@@ -22,6 +22,8 @@ from cask_watch.models.whiskey import (
 )
 from cask_watch.providers.lcbo import (
     LCBO_COVEO_URL,
+    _to_float as _as_float,
+    _to_int as _as_int,
     build_lcbo_thumbnail_url,
     parse_coveo_price_point,
     resolve_lcbo_coveo_token,
@@ -331,24 +333,6 @@ def _as_bool(val: object, default: bool = False) -> bool:
     if isinstance(val, str):
         return val.strip().lower() in ("true", "1", "yes")
     return bool(val)
-
-
-def _as_float(val: object) -> float | None:
-    if val is None:
-        return None
-    try:
-        return float(val)  # type: ignore[arg-type]
-    except (TypeError, ValueError):
-        return None
-
-
-def _as_int(val: object) -> int | None:
-    if val is None:
-        return None
-    try:
-        return int(float(val))  # type: ignore[arg-type]
-    except (TypeError, ValueError):
-        return None
 
 
 def bayesian_lcbo_rating(

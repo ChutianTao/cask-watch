@@ -266,18 +266,99 @@ class LcboProvider(BaseProvider):
         except Exception:
             return None
 
+    async def batch_search_coveo(
+        self,
+        products: list[WhiskyProduct],
+        http: httpx.AsyncClient,
+        *,
+        chunk_size: int = 45,
+    ) -> dict[str, PricePoint]:
+        """Batch-query LCBO Coveo search for multiple SKUs in chunked POST requests.
+
+        Returns a mapping of `{sku: PricePoint}` for all matched SKUs. Never raises
+        on network or JSON errors so missing SKUs fall back cleanly to individual
+        lookup / GraphQL.
+        """
+        if not products:
+            return {}
+
+        try:
+            token = await resolve_lcbo_coveo_token(http, self._settings)
+        except Exception:
+            return {}
+        if not token:
+            return {}
+
+        found: dict[str, PricePoint] = {}
+        step = max(1, chunk_size)
+        for i in range(0, len(products), step):
+            chunk = products[i : i + step]
+            sku_clause = ",".join(f'"{p.sku}"' for p in chunk)
+            payload = {
+                "aq": f'@source=="ProductsEN" AND @permanentid==({sku_clause})',
+                "numberOfResults": len(chunk),
+            }
+            try:
+                resp = await http.post(
+                    LCBO_COVEO_URL,
+                    headers={"Authorization": f"Bearer {token}"},
+                    json=payload,
+                )
+                if resp.status_code in (401, 403):
+                    refreshed = await resolve_lcbo_coveo_token(
+                        http, self._settings, force_refresh=True
+                    )
+                    if not refreshed:
+                        return found
+                    token = refreshed
+                    resp = await http.post(
+                        LCBO_COVEO_URL,
+                        headers={"Authorization": f"Bearer {token}"},
+                        json=payload,
+                    )
+                if resp.status_code != 200:
+                    continue
+                results = resp.json().get("results") or []
+            except Exception:
+                continue
+
+            by_sku = {p.sku: p for p in chunk}
+            for item in results:
+                try:
+                    raw = item.get("raw") or {}
+                    sku = str(raw.get("permanentid") or "").strip()
+                    product = by_sku.get(sku)
+                    if product is None:
+                        continue
+                    price = parse_coveo_price_point(
+                        item,
+                        fallback_sku=product.sku,
+                        fallback_name=product.name,
+                        fallback_url=self.build_search_url(product),
+                        fallback_volume_ml=product.volume_ml,
+                    )
+                    if price is not None:
+                        found[product.sku] = price
+                except Exception:
+                    continue
+
+        return found
+
     async def search(
         self,
         product: WhiskyProduct,
         client: httpx.AsyncClient | None = None,
+        *,
+        skip_coveo: bool = False,
     ) -> SearchResult:
         """Fetch LCBO price for a specific SKU (Coveo primary, GraphQL fallback)."""
         last_err = ""
         try:
             async with self._get_client(client) as http:
-                coveo_price = await self._search_coveo(product, http)
-                if coveo_price is not None:
-                    return SearchResult(prices=[coveo_price], errors=[])
+                if not skip_coveo:
+                    coveo_price = await self._search_coveo(product, http)
+                    if coveo_price is not None:
+                        return SearchResult(prices=[coveo_price], errors=[])
 
                 data = None
                 for attempt in range(2):

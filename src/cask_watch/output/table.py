@@ -75,8 +75,14 @@ def build_comparison_table(result: ComparisonResult) -> Table:
         label = format_product_label(row.product)
         if row.product.name_cn:
             label = f"{row.product.name_cn}\n[dim]{label}[/dim]"
-        if row.product.lcbo_sell_rank_monthly:
-            label += f" [dim](#{row.product.lcbo_sell_rank_monthly})[/dim]"
+        lcbo_pt = row.prices.get(Provider.LCBO)
+        sell_rank = (
+            lcbo_pt.sell_rank_monthly
+            if (lcbo_pt is not None and lcbo_pt.sell_rank_monthly is not None)
+            else row.product.lcbo_sell_rank_monthly
+        )
+        if sell_rank:
+            label += f" [dim](#{sell_rank})[/dim]"
 
         cheapest = row.cheapest if show_cheapest else None
         cells = [

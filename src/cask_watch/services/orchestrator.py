@@ -14,7 +14,7 @@ from cask_watch.models.whiskey import (
     WhiskyProduct,
 )
 from cask_watch.providers.base import BaseProvider, SearchResult
-from cask_watch.providers.lcbo import build_lcbo_thumbnail_url
+from cask_watch.providers.lcbo import LcboProvider, build_lcbo_thumbnail_url
 from cask_watch.providers.registry import build_default_providers
 from cask_watch.services.cache import PriceCache
 from cask_watch.services.fx import refresh_exchange_rates
@@ -31,7 +31,7 @@ async def run_comparison(
     preloaded_lcbo_prices: dict[str, PricePoint] | None = None,
 ) -> ComparisonResult:
     """Run comparison concurrently across selected providers for all products."""
-    cfg = settings or Settings()
+    cfg = settings.model_copy() if settings is not None else Settings()
     all_providers = (
         provider_instances
         if provider_instances is not None
@@ -72,16 +72,43 @@ async def run_comparison(
                 for p in url_providers:
                     row.search_urls[p.provider] = p.build_search_url(row.product)
 
+            # Pre-batch uncached LCBO SKUs in a single Coveo search request when supported
+            batch_lcbo: dict[str, PricePoint] = dict(preloaded_lcbo_prices or {})
+            batch_queried_lcbo_skus: set[str] = set()
+            lcbo_provider = next(
+                (p for p in live_selected if p.provider == Provider.LCBO),
+                None,
+            )
+            if lcbo_provider is not None and callable(
+                getattr(lcbo_provider, "batch_search_coveo", None)
+            ):
+                uncached_lcbo_products: list[WhiskyProduct] = []
+                seen_skus: set[str] = set()
+                for row in rows:
+                    sku = row.product.sku
+                    if sku in batch_lcbo or sku in seen_skus:
+                        continue
+                    if cache is not None and cache.get(sku, Provider.LCBO) is not None:
+                        continue
+                    seen_skus.add(sku)
+                    uncached_lcbo_products.append(row.product)
+                if len(uncached_lcbo_products) >= 2:
+                    batch_queried_lcbo_skus = {p.sku for p in uncached_lcbo_products}
+                    fetched = await lcbo_provider.batch_search_coveo(
+                        uncached_lcbo_products, client
+                    )
+                    if fetched:
+                        batch_lcbo.update(fetched)
+
             # Build concurrent tasks for live price providers
             tasks = []
             for row in rows:
                 for provider in live_selected:
                     if (
                         provider.provider == Provider.LCBO
-                        and preloaded_lcbo_prices
-                        and row.product.sku in preloaded_lcbo_prices
+                        and row.product.sku in batch_lcbo
                     ):
-                        pre = normalize_price(preloaded_lcbo_prices[row.product.sku], cfg)
+                        pre = normalize_price(batch_lcbo[row.product.sku], cfg)
                         row.prices[Provider.LCBO] = pre
                         if cache is not None:
                             cache.set(row.product.sku, Provider.LCBO, pre)
@@ -100,6 +127,10 @@ async def run_comparison(
                             cache=cache,
                             client=client,
                             sem=sem,
+                            skip_coveo=(
+                                provider.provider == Provider.LCBO
+                                and row.product.sku in batch_queried_lcbo_skus
+                            ),
                         )
                     )
 
@@ -110,6 +141,7 @@ async def run_comparison(
         rows=rows,
         rate_cny_to_cad=cfg.rate_cny_to_cad,
         rate_gbp_to_cad=cfg.rate_gbp_to_cad,
+        rate_eur_to_cad=cfg.rate_eur_to_cad,
     )
 
 
@@ -120,6 +152,8 @@ async def _populate_price(
     cache: PriceCache | None,
     client: httpx.AsyncClient,
     sem: asyncio.Semaphore,
+    *,
+    skip_coveo: bool = False,
 ) -> None:
     """Resolve price from cache or network for a single (product, provider) pair."""
     sku = row.product.sku
@@ -135,7 +169,9 @@ async def _populate_price(
             return
 
     async with sem:
-        result = await _safe_search(provider, row.product, client)
+        result = await _safe_search(
+            provider, row.product, client, skip_coveo=skip_coveo
+        )
 
     if result.prices:
         best = normalize_price(result.prices[0], settings)
@@ -163,8 +199,12 @@ async def _safe_search(
     provider: BaseProvider,
     product: WhiskyProduct,
     client: httpx.AsyncClient,
+    *,
+    skip_coveo: bool = False,
 ) -> SearchResult:
     try:
+        if skip_coveo and isinstance(provider, LcboProvider):
+            return await provider.search(product, client=client, skip_coveo=True)
         return await provider.search(product, client=client)
     except Exception as e:
         return SearchResult(prices=[], errors=[str(e)])
