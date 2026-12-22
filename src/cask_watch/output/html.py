@@ -16,6 +16,7 @@ def build_report_payload(result: ComparisonResult) -> dict:
         "generated_at": result.generated_at.strftime("%Y-%m-%d %H:%M UTC"),
         "rate_cny_to_cad": round(float(result.rate_cny_to_cad), 4),
         "rate_gbp_to_cad": round(float(result.rate_gbp_to_cad), 4),
+        "rate_eur_to_cad": round(float(result.rate_eur_to_cad), 4),
         "standard_volume_ml": 750,
         "overseas_volume_ml": 700,
         "is_discovery": is_discovery,
@@ -106,6 +107,7 @@ def _serialize_row(rank: int, row: ComparisonRow) -> dict:
             "smzdm": row.search_urls.get(Provider.SMZDM, ""),
             "twe": row.search_urls.get(Provider.WHISKY_EXCHANGE, ""),
             "mom": row.search_urls.get(Provider.MASTER_OF_MALT, ""),
+            "finedrams": row.search_urls.get(Provider.FINEDRAMS, ""),
         },
     }
 

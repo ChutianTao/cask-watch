@@ -13,7 +13,7 @@ from cask_watch.models.whiskey import (
 )
 from cask_watch.output.formatting import format_money, format_product_label
 from cask_watch.providers.lcbo import build_lcbo_thumbnail_url
-from cask_watch.providers.links import jd, master_of_malt, smzdm, taobao, whisky_exchange
+from cask_watch.providers.links import finedrams, jd, master_of_malt, smzdm, taobao, whisky_exchange
 
 
 def _sample_product() -> WhiskyProduct:
@@ -36,6 +36,7 @@ def test_link_providers_use_correct_language_and_url_encoding():
     smzdm_url = smzdm.build_search_url(p)
     twe_url = whisky_exchange.build_search_url(p)
     mom_url = master_of_malt.build_search_url(p)
+    eu_url = finedrams.build_search_url(p)
 
     # Chinese sites must use encoded Chinese query
     expected_cn = urllib.parse.quote_plus("格兰菲迪 12年")
@@ -47,6 +48,7 @@ def test_link_providers_use_correct_language_and_url_encoding():
     expected_en = urllib.parse.quote_plus("Glenfiddich 12 Year Old")
     assert expected_en in twe_url
     assert expected_en in mom_url
+    assert expected_en in eu_url
     assert "格兰菲迪" not in urllib.parse.unquote(twe_url)
 
 

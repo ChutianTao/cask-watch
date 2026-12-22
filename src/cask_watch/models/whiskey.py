@@ -31,6 +31,7 @@ class Provider(str, Enum):
     SMZDM = "smzdm"
     WHISKY_EXCHANGE = "whisky_exchange"
     MASTER_OF_MALT = "master_of_malt"
+    FINEDRAMS = "finedrams"
 
 
 class Currency(str, Enum):
@@ -198,3 +199,4 @@ class ComparisonResult(BaseModel):
     generated_at: datetime = Field(default_factory=_utc_now)
     rate_cny_to_cad: float = 0.19
     rate_gbp_to_cad: float = 1.72
+    rate_eur_to_cad: float = 1.47

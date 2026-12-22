@@ -78,7 +78,12 @@ def _sample_result() -> ComparisonResult:
             Provider.JD: "https://search.jd.com/Search?keyword=test",
         },
     )
-    return ComparisonResult(rows=[row], rate_cny_to_cad=0.20, rate_gbp_to_cad=1.75)
+    return ComparisonResult(
+        rows=[row],
+        rate_cny_to_cad=0.20,
+        rate_gbp_to_cad=1.75,
+        rate_eur_to_cad=1.50,
+    )
 
 
 def test_build_comparison_table_renders_without_error():
@@ -101,6 +106,9 @@ def test_to_html_renders_gallery_and_escapes_script_closing_tag():
     assert "CaskWatch" in html_out
     assert "data-view=" in html_out
     assert "data-focus-sku=" in html_out
+    assert 'data-fx="eur"' in html_out
+    assert "英淘 ≤ £" in html_out
+    assert "欧淘 ≤ €" in html_out
     # Ensure raw </script> inside buzz_notes is escaped inside embedded JSON
     assert "</script> XSS测试" not in html_out
 
@@ -113,6 +121,7 @@ def test_to_html_renders_gallery_and_escapes_script_closing_tag():
     payload = json.loads(m.group(1).replace("<\\/", "</"))
     assert len(payload["items"]) == 1
     assert payload["is_discovery"] is False
+    assert payload["rate_eur_to_cad"] == 1.5
     assert payload["items"][0]["sku"] == "12385"
     assert payload["items"][0]["cn"]["price_cny"] == 220.0
 

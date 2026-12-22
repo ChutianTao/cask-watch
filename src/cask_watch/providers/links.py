@@ -9,31 +9,13 @@ import urllib.parse
 import httpx
 
 from cask_watch.models.whiskey import Currency, Provider, WhiskyProduct
+from cask_watch.output.formatting import clean_product_name
 from cask_watch.providers.base import BaseProvider, SearchResult
-
-_STRIP_SUFFIXES = (
-    " Single Malt Scotch Whisky",
-    " Single Malt Scotch Whiskey",
-    " Single Malt Whisky",
-    " Single Malt Whiskey",
-    " Blended Scotch Whisky",
-    " Blended Malt Scotch Whisky",
-    " Blended Japanese Whisky",
-    " Blended Malt",
-    " Scotch Whisky",
-    " Irish Whiskey",
-    " Canadian Whisky",
-    " Japanese Whisky",
-)
 
 
 def clean_english_query(product: WhiskyProduct) -> str:
     """Build a concise English search query (brand + expression name)."""
-    name = product.name
-    for suffix in _STRIP_SUFFIXES:
-        if name.endswith(suffix):
-            name = name[: -len(suffix)]
-            break
+    name = clean_product_name(product.name)
     if name.lower().startswith(product.brand.lower()):
         return name.strip()
     return f"{product.brand} {name}".strip()
@@ -148,5 +130,14 @@ master_of_malt = LinkProvider(
     "MoM",
     Currency.GBP,
     "https://www.masterofmalt.com/search/?q={query}",
+    use_chinese=False,
+)
+
+finedrams = LinkProvider(
+    Provider.FINEDRAMS,
+    "FineDrams (EU)",
+    "EU",
+    Currency.EUR,
+    "https://www.finedrams.com/search?q={query}",
     use_chinese=False,
 )
